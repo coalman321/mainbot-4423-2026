@@ -1,6 +1,6 @@
 package frc.robot.subsystems.elevator;
 
-import frc.mw_lib.mechanisms.FxMotorConfig;
+import frc.mw_lib.util.FxMotorConfig;
 import frc.mw_lib.subsystem.MwConstants;
 
 public class ElevatorConstants extends MwConstants {

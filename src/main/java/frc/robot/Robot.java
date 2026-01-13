@@ -14,7 +14,7 @@ import frc.robot.subsystems.elevator.ElevatorSubsystem;
 import frc.robot.subsystems.elevator.ElevatorConstants.ElevatorStates;
 import frc.robot.subsystems.superstructure.Superstructure;
 import frc.robot.subsystems.superstructure.SuperstructureConstants.SuperstructureStates;
-import frc.robot.subsystems.swerve.Swerve;
+import frc.robot.subsystems.swerve.SwerveSubsystem;
 import frc.robot.subsystems.swerve.SwerveConstants;
 import java.util.Optional;
 import org.ironmaple.simulation.SimulatedArena;
@@ -60,7 +60,7 @@ public class Robot extends TimedRobot {
 
       if (alliance.get() != alliance_) {
         alliance_ = alliance.get();
-        Swerve.getInstance()
+        SwerveSubsystem.getInstance()
             .setOperatorForwardDirection(
                 alliance_ == Alliance.Blue
                     ? SwerveConstants.OperatorPerspective.BLUE_ALLIANCE

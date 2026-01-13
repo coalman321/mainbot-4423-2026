@@ -1,7 +1,7 @@
 package frc.robot.subsystems.arm;
 
 import edu.wpi.first.math.util.Units;
-import frc.mw_lib.mechanisms.FxMotorConfig;
+import frc.mw_lib.util.FxMotorConfig;
 import frc.mw_lib.subsystem.MwConstants;
 
 public class ArmConstants extends MwConstants {

@@ -3,10 +3,10 @@ package frc.robot.subsystems.shooter;
 import java.util.List;
 import java.util.Arrays;
 import dev.doglog.DogLog;
-import frc.mw_lib.mechanisms.FlywheelMech;
-import frc.mw_lib.mechanisms.RollerMech;
-import frc.mw_lib.subsystem.MwSubsystem;
-import frc.mw_lib.subsystem.SubsystemIoBase;
+import com.marswars.mechanisms.FlywheelMech;
+import com.marswars.mechanisms.RollerMech;
+import com.marswars.subsystem.MwSubsystem;
+import com.marswars.subsystem.SubsystemIoBase;
 import frc.robot.subsystems.shooter.ShooterConstants.ShooterStates;
 
 public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstants> {
@@ -23,12 +23,8 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
 
     public ShooterSubsystem() {
         super(ShooterStates.IDLE, new ShooterConstants());
-        indexer_ = new RollerMech(getSubsystemKey(), CONSTANTS.INDEX_MOTOR_CONFIG);
-        flywheel_ = new FlywheelMech(getSubsystemKey(), CONSTANTS.SHOOTER_MOTOR_CONFIGS, CONSTANTS.SHOOTER_GEAR_RATIO, CONSTANTS.SHOOTER_WHEEL_INERTIA, CONSTANTS.SHOOTER_WHEEL_RADIUS_METERS);
-
-        indexer_.setLoggingPrefix(getSubsystemKey());
-        flywheel_.setLoggingPrefix(getSubsystemKey());
-
+        indexer_ = new RollerMech(getSubsystemKey(), List.of(CONSTANTS.INDEX_MOTOR_CONFIG), CONSTANTS.INDEXER_GEAR_RATIO);
+        flywheel_ = new FlywheelMech(getSubsystemKey(), List.of(CONSTANTS.SHOOTER_MOTOR_CONFIG), CONSTANTS.SHOOTER_GEAR_RATIO, CONSTANTS.SHOOTER_WHEEL_INERTIA, CONSTANTS.SHOOTER_WHEEL_RADIUS_METERS);
     }
 
     // @Override

@@ -4,10 +4,10 @@ import java.util.Arrays;
 import java.util.List;
 
 import dev.doglog.DogLog;
-import frc.mw_lib.mechanisms.ArmMech;
-import frc.mw_lib.mechanisms.RollerMech;
-import frc.mw_lib.subsystem.MwSubsystem;
-import frc.mw_lib.subsystem.SubsystemIoBase;
+import com.marswars.mechanisms.ArmMech;
+import com.marswars.mechanisms.RollerMech;
+import com.marswars.subsystem.MwSubsystem;
+import com.marswars.subsystem.SubsystemIoBase;
 import frc.robot.subsystems.intake.IntakeConstants.IntakeStates;
 
 public class IntakeSubsystem extends MwSubsystem<IntakeStates, IntakeConstants> {
@@ -24,7 +24,7 @@ public class IntakeSubsystem extends MwSubsystem<IntakeStates, IntakeConstants> 
 
     public IntakeSubsystem() {
         super(IntakeStates.IDLE, new IntakeConstants());
-        Roller_ = new RollerMech(getSubsystemKey(), CONSTANTS.INTAKE_MOTOR_CONFIG);
+        Roller_ = new RollerMech(getSubsystemKey(), List.of(CONSTANTS.INTAKE_MOTOR_CONFIG), CONSTANTS.INTAKE_GEAR_RATIO);
         Arm_ = new ArmMech(getSubsystemKey(), null, CONSTANTS.INTAKE_GEAR_RATIO, CONSTANTS.ARM_LENGTH, CONSTANTS.ARM_MASS, CONSTANTS.ARM_MIN_ANGLE, CONSTANTS.ARM_MAX_ANGLE);
     }
 

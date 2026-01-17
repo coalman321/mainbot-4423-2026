@@ -3,9 +3,9 @@ package frc.robot.subsystems.shooter;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 
 import edu.wpi.first.math.util.Units;
-import frc.mw_lib.subsystem.MwConstants;
-import frc.mw_lib.util.FxMotorConfig;
-import frc.mw_lib.util.FxMotorConfig.FxMotorType;
+import com.marswars.subsystem.MwConstants;
+import com.marswars.util.FxMotorConfig;
+import com.marswars.util.FxMotorConfig.FxMotorType;
 
 public class ShooterConstants extends MwConstants {
 
@@ -22,7 +22,7 @@ public class ShooterConstants extends MwConstants {
     public final double SHOOTER_WHEEL_RADIUS_METERS = Units.inchesToMeters(3);
     public final double SHOOTER_WHEEL_MASS_KG = 2.3; // kg, approximate
     public final double SHOOTER_WHEEL_INERTIA = 0.5 * SHOOTER_WHEEL_MASS_KG * Math.pow(SHOOTER_WHEEL_RADIUS_METERS, 2.0); // kg m^2, approximate
-    public final FxMotorConfig SHOOTER_MOTOR_CONFIGS = new FxMotorConfig();
+    public final FxMotorConfig SHOOTER_MOTOR_CONFIG = new FxMotorConfig();
 
     // Indexer Mech Config
     public final int INDEXER_ID = 11;

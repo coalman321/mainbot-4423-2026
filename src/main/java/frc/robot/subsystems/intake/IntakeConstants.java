@@ -2,9 +2,9 @@ package frc.robot.subsystems.intake;
 
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 
-import frc.mw_lib.subsystem.MwConstants;
-import frc.mw_lib.util.FxMotorConfig;
-import frc.mw_lib.util.FxMotorConfig.FxMotorType;
+import com.marswars.subsystem.MwConstants;
+import com.marswars.util.FxMotorConfig;
+import com.marswars.util.FxMotorConfig.FxMotorType;
 
 public class IntakeConstants extends MwConstants  {
     

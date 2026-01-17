@@ -9,106 +9,97 @@ import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
-import com.marswars.proxy_server.ProxyServer;
-import frc.robot.subsystems.swerve.SwerveSubsystem;
 import frc.robot.subsystems.swerve.SwerveConstants;
+import frc.robot.subsystems.swerve.SwerveSubsystem;
 import java.util.Optional;
 import org.ironmaple.simulation.SimulatedArena;
 
 public class Robot extends TimedRobot {
 
-  private Alliance alliance_ = Alliance.Blue; // Current alliance, used to set driver perspective
-  private RobotContainer robot_container_;
+    private Alliance alliance_ = Alliance.Blue; // Current alliance, used to set driver perspective
+    private RobotContainer robot_container_;
 
-  public Robot() {
-    // Load the subsystems
-    robot_container_ = RobotContainer.getInstance();
+    public Robot() {
+        // Load the subsystems
+        robot_container_ = RobotContainer.getInstance();
 
-    // Configure External Interfaces
-    OI.configureBindings();
-  }
-
-  @Override
-  public void robotInit() {
-  }
-
-  @Override
-  public void robotPeriodic() {
-    // updates data from chassis proxy server
-    // Call the scheduler so that commands work for buttons
-    CommandScheduler.getInstance().run();
-
-    // run the main robot loop for each subsystem
-    robot_container_.doControlLoop();
-  }
-
-  @Override
-  public void disabledInit() {
-  }
-
-  @Override
-  public void disabledPeriodic() {
-    Optional<Alliance> alliance = DriverStation.getAlliance();
-    if (alliance.isPresent()) {
-
-      if (alliance.get() != alliance_) {
-        alliance_ = alliance.get();
-        SwerveSubsystem.getInstance()
-            .setOperatorForwardDirection(
-                alliance_ == Alliance.Blue
-                    ? SwerveConstants.OperatorPerspective.BLUE_ALLIANCE
-                    : SwerveConstants.OperatorPerspective.RED_ALLIANCE);
-      }
+        // Configure External Interfaces
+        OI.configureBindings();
     }
-  }
 
-  @Override
-  public void autonomousInit() {
-  }
+    @Override
+    public void robotInit() {}
 
-  @Override
-  public void autonomousPeriodic() {
-  }
+    @Override
+    public void robotPeriodic() {
+        // updates data from chassis proxy server
+        // Call the scheduler so that commands work for buttons
+        CommandScheduler.getInstance().run();
 
-  @Override
-  public void autonomousExit() {
-  }
+        // run the main robot loop for each subsystem
+        robot_container_.doControlLoop();
+    }
 
-  @Override
-  public void teleopInit() {
-    CommandScheduler.getInstance().cancelAll();
-  }
+    @Override
+    public void disabledInit() {}
 
-  @Override
-  public void teleopPeriodic() {
-  }
+    @Override
+    public void disabledPeriodic() {
+        Optional<Alliance> alliance = DriverStation.getAlliance();
+        if (alliance.isPresent()) {
 
-  @Override
-  public void testInit() {
-    CommandScheduler.getInstance().cancelAll();
-  
-  }
+            if (alliance.get() != alliance_) {
+                alliance_ = alliance.get();
+                SwerveSubsystem.getInstance()
+                        .setOperatorForwardDirection(
+                                alliance_ == Alliance.Blue
+                                        ? SwerveConstants.OperatorPerspective.BLUE_ALLIANCE
+                                        : SwerveConstants.OperatorPerspective.RED_ALLIANCE);
+            }
+        }
+    }
 
-  @Override
-  public void testPeriodic() {
-  }
+    @Override
+    public void autonomousInit() {}
 
-  @Override
-  public void testExit() {
+    @Override
+    public void autonomousPeriodic() {}
 
-  }
+    @Override
+    public void autonomousExit() {}
 
-  @Override
-  public void simulationInit() {
-    SimulatedArena.getInstance().resetFieldForAuto();
-  }
+    @Override
+    public void teleopInit() {
+        CommandScheduler.getInstance().cancelAll();
+    }
 
-  @Override
-  public void simulationPeriodic() {
-    SimulatedArena.getInstance().simulationPeriodic();
-    DogLog.log(
-        "FieldSimulation/Coral", SimulatedArena.getInstance().getGamePiecesArrayByType("Coral"));
-    DogLog.log(
-        "FieldSimulation/Algae", SimulatedArena.getInstance().getGamePiecesArrayByType("Algae"));
-  }
+    @Override
+    public void teleopPeriodic() {}
+
+    @Override
+    public void testInit() {
+        CommandScheduler.getInstance().cancelAll();
+    }
+
+    @Override
+    public void testPeriodic() {}
+
+    @Override
+    public void testExit() {}
+
+    @Override
+    public void simulationInit() {
+        SimulatedArena.getInstance().resetFieldForAuto();
+    }
+
+    @Override
+    public void simulationPeriodic() {
+        SimulatedArena.getInstance().simulationPeriodic();
+        DogLog.log(
+                "FieldSimulation/Coral",
+                SimulatedArena.getInstance().getGamePiecesArrayByType("Coral"));
+        DogLog.log(
+                "FieldSimulation/Algae",
+                SimulatedArena.getInstance().getGamePiecesArrayByType("Algae"));
+    }
 }

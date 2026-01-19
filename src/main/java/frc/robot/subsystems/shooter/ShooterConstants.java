@@ -11,7 +11,8 @@ public class ShooterConstants extends MwConstants {
     public enum ShooterStates {
         IDLE,
         SPIN_UP,
-        SHOOTING
+        READY,
+        SHOOT
     }
 
     // Shooter Mech Configs
@@ -20,10 +21,7 @@ public class ShooterConstants extends MwConstants {
     public final double SHOOTER_GEAR_RATIO = 1.0;
     public final double SHOOTER_WHEEL_RADIUS_METERS = Units.inchesToMeters(3);
     public final double SHOOTER_WHEEL_MASS_KG = 2.3; // kg, approximate
-    public final double SHOOTER_WHEEL_INERTIA =
-            0.5
-                    * SHOOTER_WHEEL_MASS_KG
-                    * Math.pow(SHOOTER_WHEEL_RADIUS_METERS, 2.0); // kg m^2, approximate
+    public final double SHOOTER_WHEEL_INERTIA = 0.5 * SHOOTER_WHEEL_MASS_KG * Math.pow(SHOOTER_WHEEL_RADIUS_METERS, 2.0); // kg m^2, approximate
     public final FxMotorConfig SHOOTER_MOTOR_CONFIG = new FxMotorConfig();
 
     // Indexer Mech Config
@@ -41,5 +39,9 @@ public class ShooterConstants extends MwConstants {
         INDEX_MOTOR_CONFIG.motor_type = FxMotorType.X60;
         INDEX_MOTOR_CONFIG.canbus_name = "rio";
         INDEX_MOTOR_CONFIG.config = new TalonFXConfiguration();
+        SHOOTER_MOTOR_CONFIG.can_id = SHOOTER_ID;
+        SHOOTER_MOTOR_CONFIG.motor_type = FxMotorType.X60;
+        SHOOTER_MOTOR_CONFIG.canbus_name = "rio";
+        SHOOTER_MOTOR_CONFIG.config = new TalonFXConfiguration();
     }
 }

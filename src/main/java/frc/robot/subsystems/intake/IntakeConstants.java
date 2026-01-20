@@ -1,6 +1,7 @@
 package frc.robot.subsystems.intake;
 
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
+import com.ctre.phoenix6.hardware.TalonFX;
 import com.marswars.subsystem.MwConstants;
 import com.marswars.util.FxMotorConfig;
 import com.marswars.util.FxMotorConfig.FxMotorType;
@@ -10,9 +11,15 @@ public class IntakeConstants extends MwConstants {
     public enum IntakeStates {
         IDLE,
         DEPLOY,
+        AUTO_PICKUP,
         PICKUP,
         RETRACT;
     }
+
+    // motors
+    public TalonFX roller_motor = new TalonFX(1); //NEEDS TO BE CHANGED TO ID
+     public TalonFX arm_motor = new TalonFX(1); //NEEDS TO BE CHANGED TO ID
+
 
     // Intake Constants
     public final int INTAKE_ID = 1; // ID here;
@@ -27,6 +34,7 @@ public class IntakeConstants extends MwConstants {
                     * Math.pow(INTAKE_WHEEL_RADIUS_METERS, 2.0); // kg m^2, approximate
     public final FxMotorConfig INTAKE_MOTOR_CONFIG = new FxMotorConfig();
 
+
     // Arm Constants
     public final int ARMID = 1; // ID here;
     public final double ARM_LENGTH = 1; // in meters
@@ -35,9 +43,12 @@ public class IntakeConstants extends MwConstants {
     public final double ARM_MAX_ANGLE = 0; // in radians
     public final boolean ARM_INVERTED = false; // true or false;
     public final double ARM_GEAR_RATIO = 1; // gear ratio here ex 1.0;
+    
 
     // Control Setpoints
-    public final double INTAKE_DUTY_CYCLE = 1; // power here; // 50% power for shooting
+    public final double ARM_RETRACT_POSITION = 0; //IN RADIANS
+    public final double ARM_PICKUP_POSITION = 1; //IN RADIANS
+    public final double INTAKE_DUTY_CYCLE = 0.5; // power here; // 50% power for shooting
     public final double ARM_DUTY_CYCLE = 1; // power here;
 
     public IntakeConstants() {

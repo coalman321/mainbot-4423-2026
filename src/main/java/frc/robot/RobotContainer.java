@@ -22,7 +22,7 @@ public class RobotContainer extends SubsystemManager {
     public RobotContainer() {
         super(BuildConstants.class);
         // !!!!!! ALL SUBSYSTEMS MUST BE REGISTERED HERE TO RUN !!!!!!!
-        registerSubsystem(SwerveSubsystem.getInstance());
+        //registerSubsystem(SwerveSubsystem.getInstance());
         registerSubsystem(ShooterSubsystem.getInstance());
         registerSubsystem(LocalizationSubsystem.getInstance());
 

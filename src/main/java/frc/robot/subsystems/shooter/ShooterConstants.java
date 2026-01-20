@@ -1,18 +1,22 @@
 package frc.robot.subsystems.shooter;
 
+import com.ctre.phoenix6.configs.SlotConfigs;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.marswars.subsystem.MwConstants;
 import com.marswars.util.FxMotorConfig;
 import com.marswars.util.FxMotorConfig.FxMotorType;
+import edu.wpi.first.math.geometry.Translation3d;
 import edu.wpi.first.math.util.Units;
 
 public class ShooterConstants extends MwConstants {
 
     public enum ShooterStates {
         IDLE,
+        REDUCED_SPEED,
         SPIN_UP,
-        READY,
-        SHOOT
+        SCORING,
+        PASSING,
+        TUNING
     }
 
     // Shooter Mech Configs
@@ -21,8 +25,18 @@ public class ShooterConstants extends MwConstants {
     public final double SHOOTER_GEAR_RATIO = 1.0;
     public final double SHOOTER_WHEEL_RADIUS_METERS = Units.inchesToMeters(3);
     public final double SHOOTER_WHEEL_MASS_KG = 2.3; // kg, approximate
-    public final double SHOOTER_WHEEL_INERTIA = 0.5 * SHOOTER_WHEEL_MASS_KG * Math.pow(SHOOTER_WHEEL_RADIUS_METERS, 2.0); // kg m^2, approximate
+    public final double SHOOTER_WHEEL_INERTIA =
+            0.5
+                    * SHOOTER_WHEEL_MASS_KG
+                    * Math.pow(SHOOTER_WHEEL_RADIUS_METERS, 2.0); // kg m^2, approximate
     public final FxMotorConfig SHOOTER_MOTOR_CONFIG = new FxMotorConfig();
+    public final Translation3d HUB =
+            new Translation3d(
+                    Units.inchesToMeters(182.11),
+                    Units.inchesToMeters(158.84),
+                    Units.inchesToMeters(58));
+    public final double LAUNCH_HIEGHT = 0.2;
+    public final double LAUNCH_ANGLE = Units.degreesToRadians(45);
 
     // Indexer Mech Config
     public final int INDEXER_ID = 11;
@@ -31,8 +45,17 @@ public class ShooterConstants extends MwConstants {
     public final FxMotorConfig INDEX_MOTOR_CONFIG = new FxMotorConfig();
 
     // Control Setpoints
-    public final double SHOOT_DUTY_CYCLE = 0.5; // 50% power for shooting
-    public final double INDEXER_DUTY_CYCLE = 0.3; // 30% power for indexing
+    public final double SHOOT_DUTY_CYCLE_REDUCED = 0.5; // 50% power for shooting
+    public final double INDEXER_DUTY_CYCLE = 0.5; // 30% power for indexing
+
+    public final SlotConfigs SHOOTER_VELOCITY_GAINS =
+            new SlotConfigs()
+                    .withKP(0.0)
+                    .withKI(0.0)
+                    .withKD(0.0)
+                    .withKS(0.0)
+                    .withKV(0.0)
+                    .withKA(0.0);
 
     public ShooterConstants() {
         INDEX_MOTOR_CONFIG.can_id = INDEXER_ID;

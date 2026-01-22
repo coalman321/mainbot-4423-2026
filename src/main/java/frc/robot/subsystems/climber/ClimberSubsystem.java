@@ -56,5 +56,6 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
 
   @Override
   public void reset() {
+    system_state_ = ClimberStates.IDLE;
   }
 }

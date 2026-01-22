@@ -1,7 +1,6 @@
 package frc.robot.subsystems.intake;
 
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
-import com.ctre.phoenix6.hardware.TalonFX;
 import com.marswars.subsystem.MwConstants;
 import com.marswars.util.FxMotorConfig;
 import com.marswars.util.FxMotorConfig.FxMotorType;
@@ -13,47 +12,50 @@ public class IntakeConstants extends MwConstants {
         DEPLOY,
         AUTO_PICKUP,
         PICKUP,
-        RETRACT;
+        RETRACT,
+        REVERSE;
     }
 
-    // motors
-    public TalonFX roller_motor = new TalonFX(1); //NEEDS TO BE CHANGED TO ID
-     public TalonFX arm_motor = new TalonFX(1); //NEEDS TO BE CHANGED TO ID
-
-
     // Intake Constants
+    public final String INTAKE_LOGGING_PREFIX = "Roller";
     public final int INTAKE_ID = 1; // ID here;
     public final boolean INTAKE_INVERTED = false; // true or false;
-    public final double INTAKE_GEAR_RATIO = 1; // gear ratio here ex 1.0;
+    public final double INTAKE_GEAR_RATIO = 1.0; // gear ratio here ex 1.0;
     public final double INTAKE_WHEEL_RADIUS_METERS =
-            1; // must be in meters ex:Units.inchesToMeters(3);
-    public final double INTAKE_WHEEL_MASS_KG = 1; // kg, approximate;
+            0.0572; // must be in meters ex:Units.inchesToMeters(3);
+    public final double INTAKE_WHEEL_MASS_KG = 1.0; // kg, approximate;
     public final double INTAKE_WHEEL_INERTIA =
             0.5
                     * INTAKE_WHEEL_MASS_KG
                     * Math.pow(INTAKE_WHEEL_RADIUS_METERS, 2.0); // kg m^2, approximate
     public final FxMotorConfig INTAKE_MOTOR_CONFIG = new FxMotorConfig();
 
-
     // Arm Constants
+    public final String ARM_LOGGING_PREFIX = "Arm";
     public final int ARMID = 1; // ID here;
-    public final double ARM_LENGTH = 1; // in meters
-    public final double ARM_MASS = 1; // in kg
+    public final double ARM_LENGTH = 0.28702; // in meters
+    public final double ARM_MASS = 1.41203305; // in kg
     public final double ARM_MIN_ANGLE = 0; // in radians
     public final double ARM_MAX_ANGLE = 0; // in radians
     public final boolean ARM_INVERTED = false; // true or false;
     public final double ARM_GEAR_RATIO = 1; // gear ratio here ex 1.0;
-    
+    public final FxMotorConfig ARM_MOTOR_CONFIG = new FxMotorConfig();
 
     // Control Setpoints
-    public final double ARM_RETRACT_POSITION = 0; //IN RADIANS
-    public final double ARM_PICKUP_POSITION = 1; //IN RADIANS
+    public final double ARM_RETRACT_POSITION = 0; // IN RADIANS
+    public final double ARM_PICKUP_POSITION = 1; // IN RADIANS
     public final double INTAKE_DUTY_CYCLE = 0.5; // power here; // 50% power for shooting
-    public final double ARM_DUTY_CYCLE = 1; // power here;
+    public final double ARM_DUTY_CYCLE = 0.5; // power here;
 
     public IntakeConstants() {
+        // RollerConstants
         INTAKE_MOTOR_CONFIG.can_id = INTAKE_ID;
-        INTAKE_MOTOR_CONFIG.motor_type = FxMotorType.X60;
+        INTAKE_MOTOR_CONFIG.motor_type = FxMotorType.X60; // NEEDS TO BE CHANGED
+        INTAKE_MOTOR_CONFIG.canbus_name = "rio";
+        INTAKE_MOTOR_CONFIG.config = new TalonFXConfiguration();
+        // ArmConstants
+        ARM_MOTOR_CONFIG.can_id = ARMID;
+        ARM_MOTOR_CONFIG.motor_type = FxMotorType.X60;
         INTAKE_MOTOR_CONFIG.canbus_name = "rio";
         INTAKE_MOTOR_CONFIG.config = new TalonFXConfiguration();
     }

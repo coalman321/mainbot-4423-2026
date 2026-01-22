@@ -5,6 +5,7 @@ import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.marswars.subsystem.MwConstants;
 import com.marswars.util.FxMotorConfig;
 import com.marswars.util.FxMotorConfig.FxMotorType;
+import com.marswars.util.PhoenixUtil;
 import edu.wpi.first.math.geometry.Translation3d;
 import edu.wpi.first.math.util.Units;
 
@@ -16,7 +17,8 @@ public class ShooterConstants extends MwConstants {
         SPIN_UP,
         SCORING,
         PASSING,
-        TUNING
+        DUMP,
+        PROFILE
     }
 
     // Shooter Mech Configs
@@ -36,7 +38,7 @@ public class ShooterConstants extends MwConstants {
                     Units.inchesToMeters(158.84),
                     Units.inchesToMeters(58));
     public final double LAUNCH_HIEGHT = 0.2;
-    public final double LAUNCH_ANGLE = Units.degreesToRadians(45);
+    public final double LAUNCH_ANGLE = Units.degreesToRadians(70);
 
     // Indexer Mech Config
     public final int INDEXER_ID = 11;
@@ -50,11 +52,11 @@ public class ShooterConstants extends MwConstants {
 
     public final SlotConfigs SHOOTER_VELOCITY_GAINS =
             new SlotConfigs()
-                    .withKP(0.0)
+                    .withKP(3.0)
                     .withKI(0.0)
                     .withKD(0.0)
                     .withKS(0.0)
-                    .withKV(0.0)
+                    .withKV(0.12)
                     .withKA(0.0);
 
     public ShooterConstants() {
@@ -66,5 +68,7 @@ public class ShooterConstants extends MwConstants {
         SHOOTER_MOTOR_CONFIG.motor_type = FxMotorType.X60;
         SHOOTER_MOTOR_CONFIG.canbus_name = "rio";
         SHOOTER_MOTOR_CONFIG.config = new TalonFXConfiguration();
+        SHOOTER_MOTOR_CONFIG.config.MotorOutput.Inverted =
+                PhoenixUtil.toInvertedValue(SHOOTER_INVERTED);
     }
 }

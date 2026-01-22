@@ -7,7 +7,8 @@ import edu.wpi.first.math.util.Units;
 public class ClimberConstants extends MwConstants {
 
     public enum ClimberStates {
-        CLIMBING,
+        CLIMBING_UP,
+        CLIMBING_DOWN,
         IDLE
     }
 

@@ -29,6 +29,7 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
     private FlywheelMech flywheel_;
     private LaunchTrajectory trajectory;
     private double shootingSpeed = 0.0;
+    private double headingAngle = 0.0;
 
     public ShooterSubsystem() {
         super(ShooterStates.IDLE, new ShooterConstants());
@@ -59,14 +60,16 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
 
         TrajectorySol solution =
                 trajectory.getSolution(LocalizationSubsystem.getInstance().getFieldPose());
+        headingAngle = solution.heading_angle;
         SwerveSubsystem.getInstance()
-                .setDesiredRotationLock(Rotation2d.fromRadians(solution.heading_angle));
+                .setDesiredRotationLock(Rotation2d.fromRadians(headingAngle));
 
         if (solution.valid) {
             shootingSpeed =
                     solution.velocity
                             / CONSTANTS.SHOOTER_WHEEL_RADIUS_METERS
                             * CONSTANTS.TRACTION_EFF_SHOOTER;
+            headingAngle = solution.heading_angle;
         }
 
         switch (system_state_) {
@@ -109,6 +112,15 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                 getSubsystemKey() + "TrajectorySolver/Path",
                 trajectory.getTrajectoryVisualization(
                         solution, LocalizationSubsystem.getInstance().getFieldPose()));
+    }
+
+
+    public void adjustAngle(double adjustment){
+        headingAngle = adjustment + headingAngle;
+    }
+
+    public void adjustSpeed(double adjustment){
+        shootingSpeed= shootingSpeed + adjustment;
     }
 
     @Override

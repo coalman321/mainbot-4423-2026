@@ -13,13 +13,23 @@ public class ClimberConstants extends MwConstants {
     }
 
     // Climber Mech Configs
-    public final int CLIMBER_ID = 1;
     public final boolean CLIMBER_INVERTED = false;
-    public final double CLIMBER_GEAR_RATIO = 1.0;
-    public final double DRUM_RADIUS_METERS = Units.inchesToMeters(1.0);
-    public final double CARRIAGE_MASSS_KG = Units.lbsToKilograms(1.0);
-    public final double MAX_EXTENSION = 1.0;
-    public final double RIGGING_RATIO = 1.0;
+    public final double CLIMBER_GEAR_RATIO = 20.0;
+    public final double DRUM_RADIUS_METERS = Units.inchesToMeters(0.5);
+    public final double CARRIAGE_MASSS_KG = Units.lbsToKilograms(115.0);
+    public final double MAX_EXTENSION = Units.inchesToMeters(25.0);
+    public final double RIGGING_RATIO = 1.0; // Unknown
 
     public final FxMotorConfig CLIMBER_MOTOR_CONFIG = new FxMotorConfig();
+
+    // Climber Target
+    public final double CLIMB_TARGET_HEIGHT_METERS = Units.inchesToMeters(27.0);
+    public final double CLIMB_TOLERANCE_METERS = Units.inchesToMeters(1.0); // Unknown
+
+    // Climber PID Values
+    public ClimberConstants() {
+        CLIMBER_MOTOR_CONFIG.config.Slot0.kP = 0.0; // Unknown
+        CLIMBER_MOTOR_CONFIG.config.Slot0.kI = 0.0;
+        CLIMBER_MOTOR_CONFIG.config.Slot0.kD = 0.0; // Unknown
+    }
 }

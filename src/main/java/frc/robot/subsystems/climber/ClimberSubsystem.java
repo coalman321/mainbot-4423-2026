@@ -34,22 +34,35 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
   }
 
   @Override
-  public List<SubsystemIoBase> getIos() {
-    return Arrays.asList(climber_mech_);
+  public void handleStateTransition(ClimberStates wanted) {
+    switch (wanted) {
+      case CLIMBING_UP:
+      case CLIMBING_DOWN:
+      case IDLE:
+        // All transitions are always allowed
+        system_state_ = wanted;
+        break;
+
+      default:
+        break;
+    }
   }
 
   @Override
   public void updateLogic(double timestamp) {
     switch (system_state_) {
       case CLIMBING_UP:
-        // Insert climbing up code here
+        // Go to climb height AND hold it there with PID
+        climber_mech_.setTargetPosition(CONSTANTS.CLIMB_TARGET_HEIGHT_METERS);
         break;
+
       case CLIMBING_DOWN:
-        // Insert climbing down code here
+        climber_mech_.setTargetPosition(0.0);
         break;
+
       case IDLE:
       default:
-        // Insert idle code here
+        climber_mech_.setTargetDutyCycle(0.0);
         break;
     }
   }
@@ -57,5 +70,17 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
   @Override
   public void reset() {
     system_state_ = ClimberStates.IDLE;
+  }
+
+  @Override
+  public List<SubsystemIoBase> getIos() {
+    return Arrays.asList(climber_mech_);
+  }
+
+  // Helper Functions
+
+  private boolean isAtClimbHeight() {
+    return Math.abs(
+        climber_mech_.getCurrentPosition() - CONSTANTS.CLIMB_TARGET_HEIGHT_METERS) <= CONSTANTS.CLIMB_TOLERANCE_METERS;
   }
 }

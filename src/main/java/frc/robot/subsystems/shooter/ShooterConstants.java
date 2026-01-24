@@ -49,6 +49,8 @@ public class ShooterConstants extends MwConstants {
     // Control Setpoints
     public final double SHOOT_DUTY_CYCLE_REDUCED = 0.5; // 50% power for shooting
     public final double INDEXER_DUTY_CYCLE = 0.5; // 30% power for indexing
+    public final double INDEXER_DUTY_CYCLE_DUMP = -0.7;
+    public final double TRACTION_EFF_SHOOTER = 1.0;
 
     public final SlotConfigs SHOOTER_VELOCITY_GAINS =
             new SlotConfigs()

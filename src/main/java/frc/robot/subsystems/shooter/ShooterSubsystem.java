@@ -6,11 +6,12 @@ import com.marswars.mechanisms.FlywheelMech;
 import com.marswars.mechanisms.RollerMech;
 import com.marswars.subsystem.MwSubsystem;
 import com.marswars.subsystem.SubsystemIoBase;
-
 import dev.doglog.DogLog;
+import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.util.Units;
 import frc.robot.subsystems.localization.LocalizationSubsystem;
 import frc.robot.subsystems.shooter.ShooterConstants.ShooterStates;
+import frc.robot.subsystems.swerve.SwerveSubsystem;
 import java.util.Arrays;
 import java.util.List;
 
@@ -58,10 +59,15 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
 
         TrajectorySol solution =
                 trajectory.getSolution(LocalizationSubsystem.getInstance().getFieldPose());
-        if(solution.valid){
-            shootingSpeed = solution.velocity/CONSTANTS.SHOOTER_WHEEL_RADIUS_METERS;
+        SwerveSubsystem.getInstance()
+                .setDesiredRotationLock(Rotation2d.fromRadians(solution.heading_angle));
+
+        if (solution.valid) {
+            shootingSpeed =
+                    solution.velocity
+                            / CONSTANTS.SHOOTER_WHEEL_RADIUS_METERS
+                            * CONSTANTS.TRACTION_EFF_SHOOTER;
         }
-        
 
         switch (system_state_) {
             case IDLE:
@@ -86,25 +92,23 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                 break;
             case DUMP:
                 flywheel_.setTargetVelocity(shootingSpeed);
-                indexer_.setTargetDutyCycle(-CONSTANTS.INDEXER_DUTY_CYCLE);
+                indexer_.setTargetDutyCycle(CONSTANTS.INDEXER_DUTY_CYCLE_DUMP);
                 break;
             case PROFILE:
                 break; // does nothing
-
         }
-         DogLog.log(
-                getSubsystemKey() + "TrajectorySolver/Valid",
-                solution.valid);
+        DogLog.log(getSubsystemKey() + "TrajectorySolver/Valid", solution.valid);
         DogLog.log(
                 getSubsystemKey() + "TrajectorySolver/LaunchAngle",
                 Units.radiansToDegrees(solution.exit_angle));
         DogLog.log(
                 getSubsystemKey() + "TrajectorySolver/LaunchHeading",
                 Units.radiansToDegrees(solution.heading_angle));
+        DogLog.log(getSubsystemKey() + "TrajectorySolver/LaunchVelocity", solution.velocity);
         DogLog.log(
-                getSubsystemKey() + "TrajectorySolver/LaunchVelocity",
-                solution.velocity);
-        DogLog.log(getSubsystemKey() + "TrajectorySolver/Path", trajectory.getTrajectoryVisualization(solution, LocalizationSubsystem.getInstance().getFieldPose()));
+                getSubsystemKey() + "TrajectorySolver/Path",
+                trajectory.getTrajectoryVisualization(
+                        solution, LocalizationSubsystem.getInstance().getFieldPose()));
     }
 
     @Override

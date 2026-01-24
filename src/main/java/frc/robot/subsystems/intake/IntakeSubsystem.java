@@ -42,33 +42,59 @@ public class IntakeSubsystem extends MwSubsystem<IntakeStates, IntakeConstants> 
                         CONSTANTS.ARM_MAX_ANGLE);
     }
 
-    // @Override
-    // public void handleStateTransition(ShooterStates wanted) {
-    // }
+    public void handleStateTransitions(IntakeStates wanted) {
+        if (wanted == IntakeStates.PICKUP && system_state_ == IntakeStates.DEPLOY) {
+            system_state_ = wanted;
+        } else {
+            system_state_ = IntakeStates.DEPLOY;
+        }
+
+        if (wanted == IntakeStates.IDLE && system_state_ == IntakeStates.RETRACT) {
+            system_state_ = wanted;
+        } else {
+            system_state_ = IntakeStates.RETRACT;
+        }
+
+        if (wanted == IntakeStates.DEPLOY && system_state_ == IntakeStates.RETRACT) {
+            system_state_ = IntakeStates.DEPLOY;
+        } else {
+            system_state_ = wanted;
+        }
+
+        if (wanted == IntakeStates.DEPLOY && system_state_ == IntakeStates.IDLE) {
+            system_state_ = IntakeStates.DEPLOY;
+        } else if (wanted == IntakeStates.DEPLOY && system_state_ == IntakeStates.RETRACT) {
+            system_state_ = IntakeStates.DEPLOY;
+        } else {
+            system_state_ = wanted;
+        }
+    }
 
     @Override
     public void updateLogic(double timestamp) {
         switch (system_state_) {
             case DEPLOY:
-                Arm_.setTargetPosition(CONSTANTS.ARM_PICKUP_POSITION);
+                detectHardStopDeploy();
                 Roller_.setTargetDutyCycle(CONSTANTS.INTAKE_DUTY_CYCLE);
                 break;
             case RETRACT:
-                Arm_.setTargetPosition(CONSTANTS.ARM_RETRACT_POSITION);
-                Roller_.setTargetDutyCycle(0);
+                detectHardStopRetract();
+                Roller_.setTargetVelocity(0);
                 break;
             default:
             case IDLE:
                 Arm_.setTargetDutyCycle(0);
-                Roller_.setTargetDutyCycle(0);
+                Roller_.setTargetVelocity(0);
                 break;
             case PICKUP:
                 Roller_.setTargetDutyCycle(CONSTANTS.INTAKE_DUTY_CYCLE);
                 Arm_.setTargetPosition(CONSTANTS.ARM_PICKUP_POSITION);
+                Arm_.setTargetDutyCycle(CONSTANTS.ARM_HOLD_DOWN_DUTY_CYCLE);
                 break;
             case REVERSE:
                 Roller_.setTargetDutyCycle(-CONSTANTS.INTAKE_DUTY_CYCLE);
                 Arm_.setTargetPosition(CONSTANTS.ARM_PICKUP_POSITION);
+                Arm_.setTargetDutyCycle(CONSTANTS.ARM_HOLD_DOWN_DUTY_CYCLE);
                 break;
         }
     }
@@ -95,20 +121,21 @@ public class IntakeSubsystem extends MwSubsystem<IntakeStates, IntakeConstants> 
         Arm_.setCurrentPosition(0);
     }
 
-    public void detectHardStopReatract() {
-        Arm_.setTargetVelocity(0.2);
-        if (Arm_.getCurrentVelocity() > 0.5) {
-            Arm_.setTargetDutyCycle(-CONSTANTS.ARM_DUTY_CYCLE);
+    public void detectHardStopDeploy() {
+        Arm_.setTargetDutyCycle(CONSTANTS.ARM_DUTY_CYCLE);
+        if (Arm_.getCurrentVelocity() < 0.05) {
+            Arm_.setTargetDutyCycle(CONSTANTS.ARM_HOLD_DOWN_DUTY_CYCLE);
         } else {
-            Arm_.setTargetVelocity(0);
+            Arm_.setTargetDutyCycle(CONSTANTS.ARM_DUTY_CYCLE);
         }
     }
 
-    public void detectHardStopDeploy() {
-        if (Arm_.getCurrentVelocity() > 0.5) {
-            Arm_.setTargetDutyCycle(CONSTANTS.ARM_DUTY_CYCLE);
+    public void detectHardStopRetract() {
+        Arm_.setTargetDutyCycle(-CONSTANTS.ARM_DUTY_CYCLE);
+        if (Arm_.getCurrentVelocity() < 0.05) {
+            Arm_.setTargetDutyCycle(CONSTANTS.ARM_HOLD_UP_DUTY_CYCLE);
         } else {
-            Arm_.setTargetVelocity(0);
+            Arm_.setTargetDutyCycle(-CONSTANTS.ARM_DUTY_CYCLE);
         }
     }
 }

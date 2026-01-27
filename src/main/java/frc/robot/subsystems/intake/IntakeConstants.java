@@ -8,24 +8,28 @@ import com.marswars.util.FxMotorConfig.FxMotorType;
 public class IntakeConstants extends MwConstants {
 
     public enum IntakeStates {
-        IDLE,
-        DEPLOY,
-        AUTO_PICKUP,
-        PICKUP,
-        RETRACT,
-        REVERSE;
-    }  
+        IDLE, // Retracted and rollers off
+        DEPLOY, // deploying
+        DEPLOYED,
+        AUTO_PICKUP, // auto pick up NOT MADE YET
+        PICKUP, // roller on deployed
+        RETRACT, // retracting rollers off
+        RETRACTED,
+        REVERSE; // roller reversed deployed
+    }
 
     // Intake Constants
     public final String INTAKE_LOGGING_PREFIX = "Roller";
     public final int INTAKE_ID = 1; // ID here;
     public final boolean INTAKE_INVERTED = false; // true or false;
     public final double INTAKE_GEAR_RATIO = 1.0; // gear ratio here ex 1.0;
-    public final double INTAKE_WHEEL_RADIUS_METERS = 0.0572; // must be in meters ex:Units.inchesToMeters(3);
+    public final double INTAKE_WHEEL_RADIUS_METERS =
+            0.0572; // must be in meters ex:Units.inchesToMeters(3);
     public final double INTAKE_WHEEL_MASS_KG = 1.0; // kg, approximate;
-    public final double INTAKE_WHEEL_INERTIA = 0.5
-            * INTAKE_WHEEL_MASS_KG
-            * Math.pow(INTAKE_WHEEL_RADIUS_METERS, 2.0); // kg m^2, approximate
+    public final double INTAKE_WHEEL_INERTIA =
+            0.5
+                    * INTAKE_WHEEL_MASS_KG
+                    * Math.pow(INTAKE_WHEEL_RADIUS_METERS, 2.0); // kg m^2, approximate
     public final FxMotorConfig INTAKE_MOTOR_CONFIG = new FxMotorConfig();
 
     // Arm Constants

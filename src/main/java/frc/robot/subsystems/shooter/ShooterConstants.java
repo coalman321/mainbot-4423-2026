@@ -16,6 +16,7 @@ public class ShooterConstants extends MwConstants {
         REDUCED_SPEED,
         SPIN_UP,
         SCORING,
+        SHOOT,
         PASSING,
         DUMP,
         PROFILE
@@ -23,7 +24,9 @@ public class ShooterConstants extends MwConstants {
 
     // Shooter Mech Configs
     public final int SHOOTER_ID = 10;
+    public final int SHOOTER_ID_FOLLOWER = 11;
     public final boolean SHOOTER_INVERTED = false;
+    public final boolean SHOOTER_INVERTED_FOLLOWER = true;
     public final double SHOOTER_GEAR_RATIO = 1.0;
     public final double SHOOTER_WHEEL_RADIUS_METERS = Units.inchesToMeters(3);
     public final double SHOOTER_WHEEL_MASS_KG = 2.3; // kg, approximate
@@ -32,6 +35,7 @@ public class ShooterConstants extends MwConstants {
                     * SHOOTER_WHEEL_MASS_KG
                     * Math.pow(SHOOTER_WHEEL_RADIUS_METERS, 2.0); // kg m^2, approximate
     public final FxMotorConfig SHOOTER_MOTOR_CONFIG = new FxMotorConfig();
+    public final FxMotorConfig SHOOTER_MOTOR_CONFIG_FOLLOWER = new FxMotorConfig();
     public final Translation3d HUB =
             new Translation3d(
                     Units.inchesToMeters(182.11),
@@ -51,6 +55,12 @@ public class ShooterConstants extends MwConstants {
     public final double INDEXER_DUTY_CYCLE = 0.5; // 30% power for indexing
     public final double INDEXER_DUTY_CYCLE_DUMP = -0.7;
     public final double TRACTION_EFF_SHOOTER = 1.0;
+
+    //Adjustments
+    public final double SHOOTER_ADJUSTMENTS_SPEED = 2.0; // adjustments(intial guess)
+    public final double SHOOTER_ADJUSTMENTS_ANGLE = 2.0;
+    public final double SHOOTER_ADJUSTMENTS_ANGLE_MAX = 20;// needs change later
+    public final double SHOOTER_ADJUSTMENTS_SPEED_MAX = 20; // needs changed later
 
     public final SlotConfigs SHOOTER_VELOCITY_GAINS =
             new SlotConfigs()
@@ -72,5 +82,10 @@ public class ShooterConstants extends MwConstants {
         SHOOTER_MOTOR_CONFIG.config = new TalonFXConfiguration();
         SHOOTER_MOTOR_CONFIG.config.MotorOutput.Inverted =
                 PhoenixUtil.toInvertedValue(SHOOTER_INVERTED);
+        SHOOTER_MOTOR_CONFIG_FOLLOWER.can_id = SHOOTER_ID_FOLLOWER;
+        SHOOTER_MOTOR_CONFIG_FOLLOWER.motor_type = FxMotorType.X60;
+        SHOOTER_MOTOR_CONFIG_FOLLOWER.canbus_name = "rio";
+        SHOOTER_MOTOR_CONFIG_FOLLOWER.config = new TalonFXConfiguration();
+        SHOOTER_MOTOR_CONFIG_FOLLOWER.config.MotorOutput.Inverted = PhoenixUtil.toInvertedValue(SHOOTER_INVERTED_FOLLOWER);
     }
 }

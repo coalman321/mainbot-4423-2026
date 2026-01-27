@@ -12,6 +12,8 @@ import edu.wpi.first.math.util.Units;
 import frc.robot.subsystems.localization.LocalizationSubsystem;
 import frc.robot.subsystems.shooter.ShooterConstants.ShooterStates;
 import frc.robot.subsystems.swerve.SwerveSubsystem;
+import frc.robot.subsystems.swerve.SwerveConstants.SwerveStates;
+
 import java.util.Arrays;
 import java.util.List;
 
@@ -30,6 +32,9 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
     private LaunchTrajectory trajectory;
     private double shootingSpeed = 0.0;
     private double headingAngle = 0.0;
+    private double headingAngleTotalAdj = 0.0;
+    private double shootingSpeedTotalAdj = 0.0;
+    private boolean autoShoot = false;
 
     public ShooterSubsystem() {
         super(ShooterStates.IDLE, new ShooterConstants());
@@ -41,7 +46,7 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
         flywheel_ =
                 new FlywheelMech(
                         getSubsystemKey(),
-                        List.of(CONSTANTS.SHOOTER_MOTOR_CONFIG),
+                        List.of(CONSTANTS.SHOOTER_MOTOR_CONFIG, CONSTANTS.SHOOTER_MOTOR_CONFIG_FOLLOWER),
                         CONSTANTS.SHOOTER_GEAR_RATIO,
                         CONSTANTS.SHOOTER_WHEEL_INERTIA,
                         CONSTANTS.SHOOTER_WHEEL_RADIUS_METERS);
@@ -51,9 +56,19 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
         trajectory.addVelocityPoint(3, 5);
     }
 
-    // @Override
-    // public void handleStateTransition(ShooterStates wanted) {
-    // }
+     @Override
+     public void handleStateTransition(ShooterStates wanted) {
+        if(wanted == ShooterStates.PASSING && flywheel_.getCurrentVelocity() < shootingSpeed - 5){
+            system_state_ = ShooterStates.SPIN_UP;
+        }
+        if(wanted == ShooterStates.SCORING && flywheel_.getCurrentVelocity() < shootingSpeed - 5){
+            system_state_ = ShooterStates.SPIN_UP;
+        }
+        if(wanted == ShooterStates.SHOOT && flywheel_.getCurrentVelocity() < shootingSpeed - 5){
+            system_state_ = ShooterStates.SPIN_UP;
+        }
+        
+     }
 
     @Override
     public void updateLogic(double timestamp) {
@@ -61,16 +76,16 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
         TrajectorySol solution =
                 trajectory.getSolution(LocalizationSubsystem.getInstance().getFieldPose());
         headingAngle = solution.heading_angle;
-        SwerveSubsystem.getInstance()
-                .setDesiredRotationLock(Rotation2d.fromRadians(headingAngle));
 
         if (solution.valid) {
             shootingSpeed =
-                    solution.velocity
+                    solution.velocity * 2.0
                             / CONSTANTS.SHOOTER_WHEEL_RADIUS_METERS
-                            * CONSTANTS.TRACTION_EFF_SHOOTER;
+                            / CONSTANTS.TRACTION_EFF_SHOOTER;
             headingAngle = solution.heading_angle;
         }
+        SwerveSubsystem.getInstance()
+                .setDesiredRotationLock(Rotation2d.fromRadians(headingAngle + headingAngleTotalAdj));
 
         switch (system_state_) {
             case IDLE:
@@ -83,18 +98,23 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                 break;
             case SPIN_UP:
                 indexer_.setTargetDutyCycle(0);
-                flywheel_.setTargetVelocity(shootingSpeed);
+                flywheel_.setTargetVelocity(shootingSpeed + shootingSpeedTotalAdj);
                 break;
             case PASSING:
                 indexer_.setTargetDutyCycle(CONSTANTS.INDEXER_DUTY_CYCLE);
-                flywheel_.setTargetVelocity(shootingSpeed);
+                flywheel_.setTargetVelocity(shootingSpeed + shootingSpeedTotalAdj);
+                SwerveSubsystem.getInstance().setWantedState(SwerveStates.ROTATION_LOCK);
                 break;
             case SCORING:
-                flywheel_.setTargetVelocity(shootingSpeed);
+                flywheel_.setTargetVelocity(shootingSpeed + shootingSpeedTotalAdj);
                 indexer_.setTargetDutyCycle(CONSTANTS.INDEXER_DUTY_CYCLE);
+                SwerveSubsystem.getInstance().setWantedState(SwerveStates.ROTATION_LOCK);
                 break;
+            case SHOOT:
+                flywheel_.setTargetVelocity(shootingSpeed + shootingSpeedTotalAdj);
+                indexer_.setTargetDutyCycle(CONSTANTS.INDEXER_DUTY_CYCLE);
             case DUMP:
-                flywheel_.setTargetVelocity(shootingSpeed);
+                flywheel_.setTargetVelocity(shootingSpeed + shootingSpeedTotalAdj);
                 indexer_.setTargetDutyCycle(CONSTANTS.INDEXER_DUTY_CYCLE_DUMP);
                 break;
             case PROFILE:
@@ -115,12 +135,33 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
     }
 
 
-    public void adjustAngle(double adjustment){
-        headingAngle = adjustment + headingAngle;
+    public void adjustAnglePos(){
+        headingAngleTotalAdj = headingAngleTotalAdj + CONSTANTS.SHOOTER_ADJUSTMENTS_ANGLE;
+        if(headingAngleTotalAdj > CONSTANTS.SHOOTER_ADJUSTMENTS_ANGLE_MAX){
+            headingAngleTotalAdj = CONSTANTS.SHOOTER_ADJUSTMENTS_ANGLE_MAX; 
+        }
+    }
+    public void adjustAngleNeg(){
+        headingAngleTotalAdj = headingAngleTotalAdj - CONSTANTS.SHOOTER_ADJUSTMENTS_ANGLE;
+         if(headingAngleTotalAdj < -CONSTANTS.SHOOTER_ADJUSTMENTS_ANGLE_MAX){
+            headingAngleTotalAdj = -CONSTANTS.SHOOTER_ADJUSTMENTS_ANGLE_MAX; 
+        }
     }
 
-    public void adjustSpeed(double adjustment){
-        shootingSpeed= shootingSpeed + adjustment;
+    public void adjustSpeedPos(){
+        shootingSpeedTotalAdj = shootingSpeedTotalAdj + CONSTANTS.SHOOTER_ADJUSTMENTS_SPEED;
+        if(shootingSpeedTotalAdj > CONSTANTS.SHOOTER_ADJUSTMENTS_SPEED_MAX){
+            shootingSpeedTotalAdj = CONSTANTS.SHOOTER_ADJUSTMENTS_SPEED_MAX;
+        }
+    }
+    public void adjustSpeedNeg(){
+        shootingSpeedTotalAdj = shootingSpeedTotalAdj + CONSTANTS.SHOOTER_ADJUSTMENTS_SPEED;
+        if(shootingSpeedTotalAdj < -CONSTANTS.SHOOTER_ADJUSTMENTS_SPEED_MAX){
+            shootingSpeedTotalAdj = -CONSTANTS.SHOOTER_ADJUSTMENTS_SPEED_MAX;
+        }
+    }
+    public void setAutoShoot(boolean condition){
+        autoShoot = condition;
     }
 
     @Override

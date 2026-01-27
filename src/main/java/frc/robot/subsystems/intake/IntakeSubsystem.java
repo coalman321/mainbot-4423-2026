@@ -43,30 +43,40 @@ public class IntakeSubsystem extends MwSubsystem<IntakeStates, IntakeConstants> 
     }
 
     public void handleStateTransitions(IntakeStates wanted) {
-        if (wanted == IntakeStates.PICKUP && system_state_ == IntakeStates.DEPLOY) {
+        if (wanted == IntakeStates.PICKUP && system_state_ == IntakeStates.DEPLOYED) {
             system_state_ = wanted;
         } else {
             system_state_ = IntakeStates.DEPLOY;
         }
 
-        if (wanted == IntakeStates.IDLE && system_state_ == IntakeStates.RETRACT) {
+        if (wanted == IntakeStates.IDLE && system_state_ == IntakeStates.RETRACTED) {
             system_state_ = wanted;
         } else {
             system_state_ = IntakeStates.RETRACT;
         }
 
-        if (wanted == IntakeStates.DEPLOY && system_state_ == IntakeStates.RETRACT) {
+        if (wanted == IntakeStates.RETRACTED && system_state_ == IntakeStates.IDLE) {
+            system_state_ = wanted;
+        } else if (wanted == IntakeStates.RETRACTED && system_state_ == IntakeStates.RETRACTED) {
+            system_state_ = wanted;
+        } else {
+            system_state_ = IntakeStates.RETRACT;
+        }
+
+        if (wanted == IntakeStates.DEPLOYED && system_state_ == IntakeStates.IDLE) {
+            system_state_ = IntakeStates.DEPLOY;
+        } else if (wanted == IntakeStates.DEPLOY && system_state_ == IntakeStates.RETRACTED) {
             system_state_ = IntakeStates.DEPLOY;
         } else {
             system_state_ = wanted;
         }
 
-        if (wanted == IntakeStates.DEPLOY && system_state_ == IntakeStates.IDLE) {
-            system_state_ = IntakeStates.DEPLOY;
-        } else if (wanted == IntakeStates.DEPLOY && system_state_ == IntakeStates.RETRACT) {
-            system_state_ = IntakeStates.DEPLOY;
-        } else {
+        if (wanted == IntakeStates.REVERSE && system_state_ == IntakeStates.PICKUP) {
             system_state_ = wanted;
+        } else if (wanted == IntakeStates.REVERSE && system_state_ == IntakeStates.DEPLOYED) {
+            system_state_ = wanted;
+        } else {
+            system_state_ = IntakeStates.DEPLOYED;
         }
     }
 
@@ -75,12 +85,17 @@ public class IntakeSubsystem extends MwSubsystem<IntakeStates, IntakeConstants> 
         switch (system_state_) {
             case DEPLOY:
                 detectHardStopDeploy();
-                Roller_.setTargetDutyCycle(CONSTANTS.INTAKE_DUTY_CYCLE);
+                Roller_.setTargetDutyCycle(0);
+                break;
+            case DEPLOYED:
+                Arm_.setTargetDutyCycle(CONSTANTS.ARM_HOLD_DOWN_DUTY_CYCLE);
                 break;
             case RETRACT:
                 detectHardStopRetract();
                 Roller_.setTargetVelocity(0);
                 break;
+            case RETRACTED:
+                Arm_.setTargetDutyCycle(CONSTANTS.ARM_HOLD_UP_DUTY_CYCLE);
             default:
             case IDLE:
                 Arm_.setTargetDutyCycle(0);
@@ -88,12 +103,10 @@ public class IntakeSubsystem extends MwSubsystem<IntakeStates, IntakeConstants> 
                 break;
             case PICKUP:
                 Roller_.setTargetDutyCycle(CONSTANTS.INTAKE_DUTY_CYCLE);
-                Arm_.setTargetPosition(CONSTANTS.ARM_PICKUP_POSITION);
                 Arm_.setTargetDutyCycle(CONSTANTS.ARM_HOLD_DOWN_DUTY_CYCLE);
                 break;
             case REVERSE:
                 Roller_.setTargetDutyCycle(-CONSTANTS.INTAKE_DUTY_CYCLE);
-                Arm_.setTargetPosition(CONSTANTS.ARM_PICKUP_POSITION);
                 Arm_.setTargetDutyCycle(CONSTANTS.ARM_HOLD_DOWN_DUTY_CYCLE);
                 break;
         }

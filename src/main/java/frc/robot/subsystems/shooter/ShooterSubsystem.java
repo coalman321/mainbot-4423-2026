@@ -58,13 +58,16 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
 
      @Override
      public void handleStateTransition(ShooterStates wanted) {
-        if(wanted == ShooterStates.PASSING && flywheel_.getCurrentVelocity() < shootingSpeed - 5){
+        if(wanted == ShooterStates.PASSING && flywheel_.getCurrentVelocity() < shootingSpeed - CONSTANTS.SHOOTING_SPEED_MINUM_VELOCITY){
             system_state_ = ShooterStates.SPIN_UP;
         }
-        if(wanted == ShooterStates.SCORING && flywheel_.getCurrentVelocity() < shootingSpeed - 5){
+        if(wanted == ShooterStates.SCORING && flywheel_.getCurrentVelocity() < shootingSpeed - CONSTANTS.SHOOTING_SPEED_MINUM_VELOCITY){
             system_state_ = ShooterStates.SPIN_UP;
         }
-        if(wanted == ShooterStates.SHOOT && flywheel_.getCurrentVelocity() < shootingSpeed - 5){
+        if(wanted == ShooterStates.SHOOT && autoShoot == true){ // need to add a identical one that goes to SCORING when zone location on field is avalible and add zone to this one
+            system_state_ = ShooterStates.PASSING;
+        }
+        if(wanted == ShooterStates.SHOOT && flywheel_.getCurrentVelocity() < shootingSpeed - CONSTANTS.SHOOTING_SPEED_MINUM_VELOCITY){
             system_state_ = ShooterStates.SPIN_UP;
         }
         

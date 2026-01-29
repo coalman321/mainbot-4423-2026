@@ -1,5 +1,4 @@
 package frc.robot.subsystems.intake;
-
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.marswars.subsystem.MwConstants;
 import com.marswars.util.FxMotorConfig;
@@ -60,7 +59,7 @@ public class IntakeConstants extends MwConstants {
         // ArmConstants
         ARM_MOTOR_CONFIG.can_id = ARMID;
         ARM_MOTOR_CONFIG.motor_type = FxMotorType.X60;
-        INTAKE_MOTOR_CONFIG.canbus_name = "rio";
-        INTAKE_MOTOR_CONFIG.config = new TalonFXConfiguration();
+        ARM_MOTOR_CONFIG.canbus_name = "rio";
+        ARM_MOTOR_CONFIG.config = new TalonFXConfiguration();
     }
 }

@@ -7,8 +7,10 @@ import edu.wpi.first.math.util.Units;
 public class ClimberConstants extends MwConstants {
 
     public enum ClimberStates {
+        EXTENDING,
         CLIMBING_UP,
         CLIMBING_DOWN,
+        RETRACTING,
         IDLE
     }
 
@@ -24,9 +26,15 @@ public class ClimberConstants extends MwConstants {
 
     // Climber Target
     public final double CLIMB_TARGET_HEIGHT_METERS = Units.inchesToMeters(27.0);
-    public final double CLIMB_TOLERANCE_METERS = Units.inchesToMeters(1.0); // Unknown
+
+    // Tolerances
+    public final double CLIMB_TOLERANCE_METERS = Units.inchesToMeters(1.0); // Probably incorrect
+    public final double EXTENSION_TOLERANCE_METERS = Units.inchesToMeters(1.0); // Probably incorrect
+    public final double HANG_TOLERANCE_METERS = Units.inchesToMeters(1.0); // Probably incorrect
+    public final double RETRACT_TOLERANCE_METERS = Units.inchesToMeters(1.0); // Probably incorrect
 
     // Climber PID Values
+
     public ClimberConstants() {
         CLIMBER_MOTOR_CONFIG.config.Slot0.kP = 0.0; // Unknown
         CLIMBER_MOTOR_CONFIG.config.Slot0.kI = 0.0;

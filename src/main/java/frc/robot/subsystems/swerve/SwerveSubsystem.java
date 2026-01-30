@@ -32,7 +32,6 @@ import frc.robot.subsystems.swerve.SwerveConstants.SwerveStates;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
-import org.ironmaple.simulation.drivesims.SwerveDriveSimulation;
 
 public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> {
 
@@ -93,11 +92,7 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
     public SwerveSubsystem() {
         super(SwerveStates.IDLE, new SwerveConstants());
 
-        swerve_mech_ =
-                new SwerveMech(
-                        getSubsystemKey(),
-                        CONSTANTS.SWERVE_DRIVE_CONFIG,
-                        CONSTANTS.SIM_SWERVE_DRIVE_CONFIG);
+        swerve_mech_ = new SwerveMech(getSubsystemKey(), CONSTANTS.SWERVE_DRIVE_CONFIG);
 
         // Initialize drive mode requests
         field_centric_request_ =
@@ -293,6 +288,7 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
      */
     public void setDesiredChoreoTrajectory(Trajectory<SwerveSample> trajectory) {
         desired_choreo_traj_ = trajectory;
+        DogLog.log(getSubsystemKey() + "Choreo/Trajectory", desired_choreo_traj_.getPoses());
     }
 
     /**
@@ -302,7 +298,7 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
      */
     public void setDesiredTractorBeamPose(Pose2d pose) {
         desired_tractor_beam_pose_ = pose;
-        max_lin_vel_for_tractor_beam_ = Double.NaN;
+        max_lin_vel_for_tractor_beam_ = CONSTANTS.MAX_TRANSLATION_RATE;
         max_ang_vel_for_tractor_beam_ = Double.NaN;
     }
 
@@ -314,7 +310,7 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
      */
     public void setDesiredTractorBeamPoseWithMaxLinVel(Pose2d pose, double max_lin_vel) {
         max_lin_vel_for_tractor_beam_ = max_lin_vel;
-        max_lin_vel_for_tractor_beam_ = Double.NaN;
+        max_ang_vel_for_tractor_beam_ = Double.NaN;
         desired_tractor_beam_pose_ = pose;
     }
 
@@ -325,8 +321,8 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
      * @param max_ang_vel maximum angular velocity for the robot to reach the target pose
      */
     public void setDesiredTractorBeamPoseWithMaxAngVel(Pose2d pose, double max_ang_vel) {
-        max_lin_vel_for_tractor_beam_ = max_ang_vel;
-        max_lin_vel_for_tractor_beam_ = Double.NaN;
+        max_lin_vel_for_tractor_beam_ = CONSTANTS.MAX_TRANSLATION_RATE;
+        max_ang_vel_for_tractor_beam_ = max_ang_vel;
         desired_tractor_beam_pose_ = pose;
     }
 
@@ -555,15 +551,6 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
     /** Returns the raw gyro rotation */
     public Rotation2d getGyroRotation() {
         return swerve_mech_.getRawGyroRotation();
-    }
-
-    /**
-     * Returns the swerve drive simulation instance.
-     *
-     * @return SwerveDriveSimulation object representing the swerve drive simulation
-     */
-    public SwerveDriveSimulation getSwerveSimulation() {
-        return swerve_mech_.getSwerveSimulation();
     }
 
     /**

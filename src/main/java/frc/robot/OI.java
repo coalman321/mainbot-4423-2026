@@ -20,9 +20,11 @@ public abstract class OI {
         DriverStation.silenceJoystickConnectionWarning(true);
 
         driver_controller_.rightStick().onTrue(SwerveSubsystem.getInstance().toggleFieldCentric());
-        SmartDashboard.putData("Set Wheel Offsets",
+        SmartDashboard.putData(
+                "Set Wheel Offsets",
                 SwerveSubsystem.getInstance().setModuleOffsets().ignoringDisable(true));
-        SmartDashboard.putData("Zero Yaw", SwerveSubsystem.getInstance().zeroGyro().ignoringDisable(true));
+        SmartDashboard.putData(
+                "Zero Yaw", SwerveSubsystem.getInstance().zeroGyro().ignoringDisable(true));
         // driver_controller_.a().whileTrue(Commands.startEnd(() ->
         // Superstructure.getInstance().requestMove(Targets.L3), () ->
         // Superstructure.getInstance().requestMove(Targets.CORAL_INTAKE)));
@@ -50,8 +52,7 @@ public abstract class OI {
     }
 
     /**
-     * @return driver controller joystick pov angle in degs. empty if nothing is
-     *         pressed
+     * @return driver controller joystick pov angle in degs. empty if nothing is pressed
      */
     public static Optional<Rotation2d> getDriverJoystickPOV() {
         int pov = driver_controller_.getHID().getPOV();

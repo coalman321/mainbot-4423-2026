@@ -4,14 +4,17 @@
 
 package frc.robot;
 
-import dev.doglog.DogLog;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import frc.robot.subsystems.swerve.SwerveConstants;
 import frc.robot.subsystems.swerve.SwerveSubsystem;
+import frc.robot.subsystems.swerve.SwerveConstants.SwerveStates;
+
 import java.util.Optional;
+
+import org.ejml.sparse.FillReducing;
 import org.ironmaple.simulation.SimulatedArena;
 
 public class Robot extends TimedRobot {
@@ -71,6 +74,7 @@ public class Robot extends TimedRobot {
     @Override
     public void teleopInit() {
         CommandScheduler.getInstance().cancelAll();
+        SwerveSubsystem.getInstance().setWantedState(SwerveStates.FIELD_CENTRIC);
     }
 
     @Override
@@ -89,17 +93,8 @@ public class Robot extends TimedRobot {
 
     @Override
     public void simulationInit() {
-        SimulatedArena.getInstance().resetFieldForAuto();
     }
 
     @Override
-    public void simulationPeriodic() {
-        SimulatedArena.getInstance().simulationPeriodic();
-        DogLog.log(
-                "FieldSimulation/Coral",
-                SimulatedArena.getInstance().getGamePiecesArrayByType("Coral"));
-        DogLog.log(
-                "FieldSimulation/Algae",
-                SimulatedArena.getInstance().getGamePiecesArrayByType("Algae"));
-    }
+    public void simulationPeriodic() {}
 }

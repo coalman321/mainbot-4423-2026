@@ -8,15 +8,13 @@ import dev.doglog.DogLog;
 import edu.wpi.first.math.estimator.SwerveDrivePoseEstimator;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.math.kinematics.SwerveDriveKinematics;
 import edu.wpi.first.math.kinematics.SwerveModulePosition;
-import frc.robot.Robot;
 import frc.robot.subsystems.localization.LocalizationConstants.LocalizationStates;
 import frc.robot.subsystems.swerve.SwerveSubsystem;
 import java.util.Arrays;
 import java.util.List;
-import org.ironmaple.simulation.SimulatedArena;
-import org.ironmaple.simulation.drivesims.SwerveDriveSimulation;
 
 public class LocalizationSubsystem extends MwSubsystem<LocalizationStates, LocalizationConstants> {
     private static LocalizationSubsystem instance_ = null;
@@ -33,9 +31,6 @@ public class LocalizationSubsystem extends MwSubsystem<LocalizationStates, Local
     private SwerveDrivePoseEstimator field_pose_estimator_;
     private List<SwerveMeasurement> swerve_measurements_;
 
-    private final boolean IS_SIM = Robot.isSimulation();
-    private SwerveDriveSimulation swerve_sim_;
-
     public LocalizationSubsystem() {
         // (Default State, Constants Class)
         super(LocalizationStates.ACTIVE, new LocalizationConstants());
@@ -51,11 +46,6 @@ public class LocalizationSubsystem extends MwSubsystem<LocalizationStates, Local
         field_pose_estimator_ =
                 new SwerveDrivePoseEstimator(
                         kinematics, gyro_angle, module_positions, CONSTANTS.START_POSE);
-
-        if (IS_SIM) {
-            swerve_sim_ = SwerveSubsystem.getInstance().getSwerveSimulation();
-            swerve_sim_.setSimulationWorldPose(CONSTANTS.START_POSE);
-        }
     }
 
     @Override
@@ -81,7 +71,7 @@ public class LocalizationSubsystem extends MwSubsystem<LocalizationStates, Local
                             swerve_measurements_.get(i).module_positions);
                     // DO NOT ADD ANY VISION MEASUREMENTS TO THIS ESTIMATOR
 
-                    // Update Field Post Estimator
+                    // Update Field Pose Estimator
                     field_pose_estimator_.updateWithTime(
                             swerve_measurements_.get(i).timestamp,
                             swerve_measurements_.get(i).gyro_yaw,
@@ -91,9 +81,6 @@ public class LocalizationSubsystem extends MwSubsystem<LocalizationStates, Local
                 break;
         }
 
-        if (IS_SIM) {
-            simulateArena();
-        }
         DogLog.log(getSubsystemKey() + "SmoothPose", getSmoothPose());
         DogLog.log(getSubsystemKey() + "FieldPose", getFieldPose());
     }
@@ -117,18 +104,8 @@ public class LocalizationSubsystem extends MwSubsystem<LocalizationStates, Local
         return field_pose_estimator_.getEstimatedPosition();
     }
 
-    // Private Helper Methods
-
-    /** Simulate the Arena and log game pieces */
-    private void simulateArena() {
-        DogLog.log(
-                getSubsystemKey() + "FieldSimulation/Coral",
-                SimulatedArena.getInstance().getGamePiecesArrayByType("Coral"));
-        DogLog.log(
-                getSubsystemKey() + "FieldSimulation/Algae",
-                SimulatedArena.getInstance().getGamePiecesArrayByType("Algae"));
-        DogLog.log(
-                getSubsystemKey() + "FieldSimulation/RobotPose",
-                swerve_sim_.getSimulatedDriveTrainPose());
+    public ChassisSpeeds getChassisSpeedsFieldRelative() {
+        return ChassisSpeeds.fromRobotRelativeSpeeds(
+                SwerveSubsystem.getInstance().getChassisSpeeds(), getFieldPose().getRotation());
     }
 }

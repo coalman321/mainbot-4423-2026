@@ -17,6 +17,7 @@ public class ShooterConstants extends MwConstants {
         SPIN_UP,
         SCORING,
         SHOOT,
+        PICKING_UP_BALLS,
         PASSING,
         DUMP,
         PROFILE
@@ -36,11 +37,16 @@ public class ShooterConstants extends MwConstants {
                     * Math.pow(SHOOTER_WHEEL_RADIUS_METERS, 2.0); // kg m^2, approximate
     public final FxMotorConfig SHOOTER_MOTOR_CONFIG = new FxMotorConfig();
     public final FxMotorConfig SHOOTER_MOTOR_CONFIG_FOLLOWER = new FxMotorConfig();
+    
+    
+    // trajectory stuff
     public final Translation3d HUB =
             new Translation3d(
                     Units.inchesToMeters(182.11),
                     Units.inchesToMeters(158.84),
                     Units.inchesToMeters(58));
+    public final Translation3d RIGHT_PASS = new Translation3d(3.06, 1.617, 0);
+    public final Translation3d LEFT_PASS = new Translation3d(2.993, 5.838, 0);
     public final double LAUNCH_HIEGHT = 0.2;
     public final double LAUNCH_ANGLE = Units.degreesToRadians(70);
 
@@ -56,13 +62,13 @@ public class ShooterConstants extends MwConstants {
     public final double INDEXER_DUTY_CYCLE_DUMP = -0.7;
     public final double TRACTION_EFF_SHOOTER = 1.0;
 
-    //Adjustments
+    // Adjustments
     public final double SHOOTER_ADJUSTMENTS_SPEED = 2.0; // adjustments(intial guess)
     public final double SHOOTER_ADJUSTMENTS_ANGLE = 2.0;
-    public final double SHOOTER_ADJUSTMENTS_ANGLE_MAX = 20;// needs change later
+    public final double SHOOTER_ADJUSTMENTS_ANGLE_MAX = 20; // needs change later
     public final double SHOOTER_ADJUSTMENTS_SPEED_MAX = 20; // needs changed later
-    public final double SHOOTING_SPEED_MINUM_VELOCITY = 5; // number subtracted from shooting speed for range flywheel speed can be
-    
+    public final double SHOOTING_SPEED_MINUM_VELOCITY =
+            5; // number subtracted from shooting speed for range flywheel speed can be
 
     public final SlotConfigs SHOOTER_VELOCITY_GAINS =
             new SlotConfigs()
@@ -88,6 +94,7 @@ public class ShooterConstants extends MwConstants {
         SHOOTER_MOTOR_CONFIG_FOLLOWER.motor_type = FxMotorType.X60;
         SHOOTER_MOTOR_CONFIG_FOLLOWER.canbus_name = "rio";
         SHOOTER_MOTOR_CONFIG_FOLLOWER.config = new TalonFXConfiguration();
-        SHOOTER_MOTOR_CONFIG_FOLLOWER.config.MotorOutput.Inverted = PhoenixUtil.toInvertedValue(SHOOTER_INVERTED_FOLLOWER);
+        SHOOTER_MOTOR_CONFIG_FOLLOWER.config.MotorOutput.Inverted =
+                PhoenixUtil.toInvertedValue(SHOOTER_INVERTED_FOLLOWER);
     }
 }

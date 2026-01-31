@@ -5,32 +5,46 @@ import edu.wpi.first.wpilibj2.command.Commands;
 import frc.robot.subsystems.shooter.ShooterConstants.ShooterStates;
 
 public class ShooterCommands {
- 
-    public static Command AdjustAnglePos(){
-     return Commands.runOnce(() -> ShooterSubsystem.getInstance().adjustAnglePos());
-    } 
-    public static Command AdjustAngleNeg(){
-     return Commands.runOnce(() -> ShooterSubsystem.getInstance().adjustAngleNeg());
-    } 
-    public static Command AdjustSpeedPos(){
-     return Commands.runOnce(() -> ShooterSubsystem.getInstance().adjustSpeedPos());
-    } 
-     public static Command AdjustSpeedNeg(){
-     return Commands.runOnce(() -> ShooterSubsystem.getInstance().adjustSpeedNeg());
+
+    public static Command AdjustAnglePos() {
+        return Commands.runOnce(() -> ShooterSubsystem.getInstance().adjustAnglePos());
     }
-    public static Command AutoShoot(){
-     return Commands.startEnd(() -> ShooterSubsystem.getInstance().setAutoShoot(true), ()-> ShooterSubsystem.getInstance().setAutoShoot(false));
+
+    public static Command AdjustAngleNeg() {
+        return Commands.runOnce(() -> ShooterSubsystem.getInstance().adjustAngleNeg());
     }
-    public static Command Shoot(){
-        return Commands.runOnce(() -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SHOOT));
+
+    public static Command AdjustSpeedPos() {
+        return Commands.runOnce(() -> ShooterSubsystem.getInstance().adjustSpeedPos());
     }
-    public static Command Dump(){
-        return Commands.runOnce(() -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.DUMP));
+
+    public static Command AdjustSpeedNeg() {
+        return Commands.runOnce(() -> ShooterSubsystem.getInstance().adjustSpeedNeg());
     }
-    public static Command ReduceSpeed(){
-        return Commands.runOnce(() -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.REDUCED_SPEED));
+
+    public static Command AutoShoot() {
+        return Commands.startEnd(
+                () -> ShooterSubsystem.getInstance().setAutoShoot(true),
+                () -> ShooterSubsystem.getInstance().setAutoShoot(false));
     }
-    public static Command shooterIdle(){
-        return Commands.runOnce(() -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.IDLE));
+
+    public static Command Shoot() {
+        return Commands.runOnce(
+                () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SHOOT));
     }
-} 
+
+    public static Command Dump() {
+        return Commands.runOnce(
+                () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.DUMP));
+    }
+
+    public static Command ReduceSpeed() {
+        return Commands.runOnce(
+                () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.REDUCED_SPEED));
+    }
+
+    public static Command shooterIdle() {
+        return Commands.runOnce(
+                () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.IDLE));
+    }
+}

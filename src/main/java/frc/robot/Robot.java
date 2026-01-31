@@ -6,9 +6,11 @@ package frc.robot;
 
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
+import edu.wpi.first.wpilibj.RobotBase;
 import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import frc.robot.subsystems.swerve.SwerveConstants;
+import frc.robot.subsystems.swerve.SwerveConstants.SwerveStates;
 import frc.robot.subsystems.swerve.SwerveSubsystem;
 import frc.robot.subsystems.swerve.SwerveConstants.SwerveStates;
 
@@ -35,7 +37,6 @@ public class Robot extends TimedRobot {
 
     @Override
     public void robotPeriodic() {
-        // updates data from chassis proxy server
         // Call the scheduler so that commands work for buttons
         CommandScheduler.getInstance().run();
 
@@ -73,6 +74,7 @@ public class Robot extends TimedRobot {
 
     @Override
     public void teleopInit() {
+        ProxyServer.syncMatchData();
         CommandScheduler.getInstance().cancelAll();
         SwerveSubsystem.getInstance().setWantedState(SwerveStates.FIELD_CENTRIC);
     }

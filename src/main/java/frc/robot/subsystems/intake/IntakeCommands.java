@@ -18,10 +18,10 @@ public class IntakeCommands {
         return Commands.runOnce(
                 () -> IntakeSubsystem.getInstance().setWantedState(IntakeStates.REVERSE));
     }
+}
 
-    public static Command pickup(){
-        if(IntakeStates.REVERSE) {
-            OI.ge
+        if(IntakeStates.PICKUP) {
+            
         }
     }
-}
+

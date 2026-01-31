@@ -30,4 +30,7 @@ public class ShooterCommands {
     public static Command ReduceSpeed(){
         return Commands.runOnce(() -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.REDUCED_SPEED));
     }
+    public static Command shooterIdle(){
+        return Commands.runOnce(() -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.IDLE));
+    }
 } 

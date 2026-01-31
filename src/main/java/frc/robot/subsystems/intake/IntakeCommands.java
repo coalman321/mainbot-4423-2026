@@ -6,17 +6,22 @@ import frc.robot.subsystems.intake.IntakeConstants.IntakeStates;
 
 public class IntakeCommands {
     public static Command setIntakeStatePickup() {
-        return Commands.run(
+        return Commands.runOnce(
                 () -> IntakeSubsystem.getInstance().setWantedState(IntakeStates.PICKUP));
     }
 
-    public static Command setIntakeStateRetract() {
-        return Commands.run(
-                () -> IntakeSubsystem.getInstance().setWantedState(IntakeStates.RETRACT));
+    public static Command setIntakeStateIdle(){
+        return Commands.runOnce(() -> IntakeSubsystem.getInstance().setWantedState(IntakeStates.IDLE));
     }
 
     public static Command setIntakeStateReverse() {
-        return Commands.run(
+        return Commands.runOnce(
                 () -> IntakeSubsystem.getInstance().setWantedState(IntakeStates.REVERSE));
+    }
+
+    public static Command pickup(){
+        if(IntakeStates.REVERSE) {
+            OI.ge
+        }
     }
 }

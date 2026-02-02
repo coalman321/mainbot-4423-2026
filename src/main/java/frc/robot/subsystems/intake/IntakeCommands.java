@@ -19,9 +19,3 @@ public class IntakeCommands {
                 () -> IntakeSubsystem.getInstance().setWantedState(IntakeStates.REVERSE));
     }
 }
-
-        if(IntakeStates.PICKUP) {
-            
-        }
-    }
-

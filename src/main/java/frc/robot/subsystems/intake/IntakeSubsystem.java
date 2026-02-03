@@ -6,7 +6,12 @@ import com.marswars.subsystem.MwSubsystem;
 import com.marswars.subsystem.SubsystemIoBase;
 
 import edu.wpi.first.wpilibj.DutyCycle;
+import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.button.Trigger;
+import frc.robot.OI;
 import frc.robot.subsystems.intake.IntakeConstants.IntakeStates;
+
+import java.lang.Thread.State;
 import java.util.Arrays;
 import java.util.List;
 
@@ -28,7 +33,7 @@ public class IntakeSubsystem extends MwSubsystem<IntakeStates, IntakeConstants> 
         super(IntakeStates.IDLE, new IntakeConstants());
         Roller_ =
                 new RollerMech(
-                        CONSTANTS.INTAKE_LOGGING_PREFIX,
+                        getSubsystemKey(),
                         List.of(CONSTANTS.INTAKE_MOTOR_CONFIG),
                         CONSTANTS.INTAKE_GEAR_RATIO);
 
@@ -69,6 +74,12 @@ public class IntakeSubsystem extends MwSubsystem<IntakeStates, IntakeConstants> 
     public double getRollerVelocity() {
         return Roller_.getCurrentVelocity();
     }
-
-
+        public void togglePickup(){
+        if(system_state_ == IntakeStates.PICKUP){
+            setWantedState(IntakeStates.IDLE);
+        }
+        else{
+            setWantedState(IntakeStates.PICKUP);
+        }
+    }
 }

@@ -29,7 +29,7 @@ public class ShooterConstants extends MwConstants {
     public final boolean SHOOTER_INVERTED = false;
     public final boolean SHOOTER_INVERTED_FOLLOWER = true;
     public final double SHOOTER_GEAR_RATIO = 1.0;
-    public final double SHOOTER_WHEEL_RADIUS_METERS = Units.inchesToMeters(3);
+    public final double SHOOTER_WHEEL_RADIUS_METERS = Units.inchesToMeters(2);
     public final double SHOOTER_WHEEL_MASS_KG = 2.3; // kg, approximate
     public final double SHOOTER_WHEEL_INERTIA =
             0.5
@@ -47,7 +47,7 @@ public class ShooterConstants extends MwConstants {
                     Units.inchesToMeters(58));
     public final Translation3d RIGHT_PASS = new Translation3d(3.06, 1.617, 0);
     public final Translation3d LEFT_PASS = new Translation3d(2.993, 5.838, 0);
-    public final double LAUNCH_HIEGHT = 0.2;
+    public final double LAUNCH_HEIGHT = 0.2;
     public final double LAUNCH_ANGLE = Units.degreesToRadians(70);
 
     // Indexer Mech Config
@@ -67,16 +67,16 @@ public class ShooterConstants extends MwConstants {
     public final double SHOOTER_ADJUSTMENTS_ANGLE = 2.0;
     public final double SHOOTER_ADJUSTMENTS_ANGLE_MAX = 20; // needs change later
     public final double SHOOTER_ADJUSTMENTS_SPEED_MAX = 20; // needs changed later
-    public final double SHOOTING_SPEED_MINUM_VELOCITY =
+    public final double SHOOTING_SPEED_MINIMUM_VELOCITY =
             5; // number subtracted from shooting speed for range flywheel speed can be
 
     public final SlotConfigs SHOOTER_VELOCITY_GAINS =
             new SlotConfigs()
-                    .withKP(3.0)
+                    .withKP(1.0)
                     .withKI(0.0)
                     .withKD(0.0)
                     .withKS(0.0)
-                    .withKV(0.12)
+                    .withKV(0.1195)
                     .withKA(0.0);
 
     public ShooterConstants() {

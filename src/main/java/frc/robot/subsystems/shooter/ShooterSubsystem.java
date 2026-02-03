@@ -55,14 +55,14 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                         CONSTANTS.SHOOTER_WHEEL_RADIUS_METERS);
         trajectory =
                 new LaunchTrajectory(
-                        CONSTANTS.HUB, CONSTANTS.LAUNCH_HIEGHT, CONSTANTS.LAUNCH_ANGLE);
+                        CONSTANTS.HUB, CONSTANTS.LAUNCH_HEIGHT, CONSTANTS.LAUNCH_ANGLE);
         trajectory.addVelocityPoint(3, 5);
     }
 
     @Override
     public void handleStateTransition(ShooterStates wanted) {
        Pose2d current_pose = LocalizationSubsystem.getInstance().getFieldPose();
-        if (wanted == ShooterStates.SHOOT && flywheel_.getCurrentVelocity() < shootingSpeed - CONSTANTS.SHOOTING_SPEED_MINUM_VELOCITY) {
+        if (wanted == ShooterStates.SHOOT && flywheel_.getCurrentVelocity() < 200 ) { //shootingSpeed - CONSTANTS.SHOOTING_SPEED_MINIMUM_VELOCITY
             system_state_ = ShooterStates.SPIN_UP;
         } else if (wanted == ShooterStates.SHOOT && autoShoot == true && FieldRegions.LEFT_PASS_REGION.contains(current_pose)) { 
             system_state_ = ShooterStates.PASSING;
@@ -74,6 +74,8 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
             system_state_ = ShooterStates.SHOOT;
         }
         system_state_ = wanted;
+
+
     } 
 
     @Override
@@ -87,7 +89,7 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
             trajectory.setTarget(CONSTANTS.HUB);
         }
         TrajectorySol solution =
-                trajectory.getSolution(LocalizationSubsystem.getInstance().getFieldPose());
+                trajectory.getSolution(current_pose);
         headingAngle = solution.heading_angle;
 
         if (solution.valid) {

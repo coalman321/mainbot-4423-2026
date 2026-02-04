@@ -62,9 +62,9 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
     @Override
     public void handleStateTransition(ShooterStates wanted) {
        Pose2d current_pose = LocalizationSubsystem.getInstance().getFieldPose();
-        if (wanted == ShooterStates.SHOOT && flywheel_.getCurrentVelocity() < 200 ) { //shootingSpeed - CONSTANTS.SHOOTING_SPEED_MINIMUM_VELOCITY
-            system_state_ = ShooterStates.SPIN_UP;
-        } else if (wanted == ShooterStates.SHOOT && autoShoot == true && FieldRegions.LEFT_PASS_REGION.contains(current_pose)) { 
+        //if (wanted == ShooterStates.SHOOT && flywheel_.getCurrentVelocity() <= 200 ) { //shootingSpeed - CONSTANTS.SHOOTING_SPEED_MINIMUM_VELOCITY
+       //     system_state_ = ShooterStates.SPIN_UP;
+        if (wanted == ShooterStates.SHOOT && autoShoot == true && FieldRegions.LEFT_PASS_REGION.contains(current_pose)) { 
             system_state_ = ShooterStates.PASSING;
         }else if(wanted == ShooterStates.SHOOT && autoShoot == true && FieldRegions.RIGHT_PASS_REGION.contains(current_pose)){
             system_state_ = ShooterStates.PASSING;
@@ -149,6 +149,8 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                 getSubsystemKey() + "TrajectorySolver/Path",
                 trajectory.getTrajectoryVisualization(
                         solution, LocalizationSubsystem.getInstance().getFieldPose()));
+        DogLog.log(getSubsystemKey() + "test", autoShoot);
+        
     }
 
     public void adjustAnglePos() {
@@ -179,8 +181,8 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
         }
     }
 
-    public void setAutoShoot(boolean condition) {
-        autoShoot = condition;
+    public void setAutoShoot() {
+        autoShoot = true;
     }
 
     @Override

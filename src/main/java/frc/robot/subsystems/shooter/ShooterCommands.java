@@ -23,7 +23,7 @@ public class ShooterCommands {
     }
 
     public static Command AutoShoot() {
-        return Commands.runOnce( () -> ShooterSubsystem.getInstance().setAutoShoot(true));
+        return Commands.runOnce( () -> ShooterSubsystem.getInstance().setAutoShoot());
     }
 
     public static Command Shoot() {

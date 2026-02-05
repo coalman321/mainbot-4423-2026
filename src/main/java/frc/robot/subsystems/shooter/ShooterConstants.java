@@ -44,7 +44,7 @@ public class ShooterConstants extends MwConstants {
             new Translation3d(
                     Units.inchesToMeters(182.11),
                     Units.inchesToMeters(158.84),
-                    Units.inchesToMeters(58));
+                    Units.inchesToMeters(65));
     public final Translation3d RIGHT_PASS = new Translation3d(3.06, 1.617, 0);
     public final Translation3d LEFT_PASS = new Translation3d(2.993, 5.838, 0);
     public final double LAUNCH_HEIGHT = 0.2;
@@ -57,7 +57,7 @@ public class ShooterConstants extends MwConstants {
     public final FxMotorConfig INDEX_MOTOR_CONFIG = new FxMotorConfig();
 
     // Control Setpoints
-    public final double SHOOT_DUTY_CYCLE_REDUCED = 0.5; // 50% power for shooting
+    public final double SHOOT_DUTY_CYCLE_REDUCED = 0.3; // 50% power for shooting
     public final double INDEXER_DUTY_CYCLE = 0.5; // 30% power for indexing
     public final double INDEXER_DUTY_CYCLE_DUMP = -0.7;
     public final double TRACTION_EFF_SHOOTER = 1.0;

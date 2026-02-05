@@ -76,6 +76,7 @@ public class SwerveConstants extends MwConstants {
     // Swerve Module Constants
     public final FxMotorConfig DRIVE_MOTOR_CONFIG = new FxMotorConfig();
     public final FxMotorConfig STEER_MOTOR_CONFIG = new FxMotorConfig();
+    public final FxMotorConfig STEER_MOTOR_CONFIG_FRONT = new FxMotorConfig();
 
     public final SwerveModuleConfig FL_MODULE_CONFIG = new SwerveModuleConfig();
     public final SwerveModuleConfig FR_MODULE_CONFIG = new SwerveModuleConfig();
@@ -115,6 +116,7 @@ public class SwerveConstants extends MwConstants {
 
         DRIVE_MOTOR_CONFIG.loadFromConfig("swerve", "com", "drive_motor");
         STEER_MOTOR_CONFIG.loadFromConfig("swerve", "com", "steer_motor");
+        STEER_MOTOR_CONFIG_FRONT.loadFromConfig("swerve", "com", "steer_motor_front");
 
         // ---------------------------------
         // FL Swerve Module Configuration
@@ -135,7 +137,7 @@ public class SwerveConstants extends MwConstants {
                 PhoenixUtil.toInvertedValue(getBoolConstant("fl", "invert_drive"));
         FL_MODULE_CONFIG.drive_motor_config = FL_DRIVE_MOTOR_CONFIG;
         // Steer Motor Configuration
-        final FxMotorConfig FL_STEER_MOTOR_CONFIG = new FxMotorConfig(STEER_MOTOR_CONFIG);
+        final FxMotorConfig FL_STEER_MOTOR_CONFIG = new FxMotorConfig(STEER_MOTOR_CONFIG_FRONT);
         FL_STEER_MOTOR_CONFIG.can_id = getIntConstant("fl", "steer_id");
         FL_MODULE_CONFIG.steer_motor_config = FL_STEER_MOTOR_CONFIG;
         // TODO: Encoder offset
@@ -157,7 +159,7 @@ public class SwerveConstants extends MwConstants {
         FR_DRIVE_MOTOR_CONFIG.config.MotorOutput.Inverted =
                 PhoenixUtil.toInvertedValue(getBoolConstant("fr", "invert_drive"));
         FR_MODULE_CONFIG.drive_motor_config = FR_DRIVE_MOTOR_CONFIG;
-        final FxMotorConfig FR_STEER_MOTOR_CONFIG = new FxMotorConfig(STEER_MOTOR_CONFIG);
+        final FxMotorConfig FR_STEER_MOTOR_CONFIG = new FxMotorConfig(STEER_MOTOR_CONFIG_FRONT);
         FR_STEER_MOTOR_CONFIG.can_id = getIntConstant("fr", "steer_id");
         FR_MODULE_CONFIG.steer_motor_config = FR_STEER_MOTOR_CONFIG;
         // TODO: Encoder offset

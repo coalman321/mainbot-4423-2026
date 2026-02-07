@@ -10,7 +10,6 @@ import dev.doglog.DogLog;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.util.Units;
-import edu.wpi.first.wpilibj.DMASample.DMAReadStatus;
 import frc.robot.lib2026.FieldRegions;
 import frc.robot.subsystems.localization.LocalizationSubsystem;
 import frc.robot.subsystems.shooter.ShooterConstants.ShooterStates;
@@ -63,50 +62,56 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
 
     @Override
     public void handleStateTransition(ShooterStates wanted) {
-       Pose2d current_pose = LocalizationSubsystem.getInstance().getFieldPose();
-       wantedx = 0; //debug
-       if( wanted == ShooterStates.IDLE) {
-        system_state_ = ShooterStates.IDLE;
-       }else if(wanted == ShooterStates.DUMP){
-        system_state_ = ShooterStates.DUMP;
-       }
-       else if (wanted == ShooterStates.REDUCED_SPEED){
-        system_state_ = ShooterStates.REDUCED_SPEED;
-       }
-       else if (wanted == ShooterStates.SHOOT && flywheel_.getCurrentVelocity() < shootingSpeed - CONSTANTS.SHOOTING_SPEED_MINIMUM_VELOCITY ) { //shootingSpeed - CONSTANTS.SHOOTING_SPEED_MINIMUM_VELOCITY
+        Pose2d current_pose = LocalizationSubsystem.getInstance().getFieldPose();
+        wantedx = 0; // debug
+        if (wanted == ShooterStates.IDLE) {
+            system_state_ = ShooterStates.IDLE;
+        } else if (wanted == ShooterStates.DUMP) {
+            system_state_ = ShooterStates.DUMP;
+        } else if (wanted == ShooterStates.REDUCED_SPEED) {
+            system_state_ = ShooterStates.REDUCED_SPEED;
+        } else if (wanted == ShooterStates.SHOOT
+                && flywheel_.getCurrentVelocity()
+                        < shootingSpeed
+                                - CONSTANTS.SHOOTING_SPEED_MINIMUM_VELOCITY) { // shootingSpeed -
+            // CONSTANTS.SHOOTING_SPEED_MINIMUM_VELOCITY
             system_state_ = ShooterStates.SPIN_UP;
-        }
-        else if (wanted == ShooterStates.SHOOT && autoShoot && FieldRegions.LEFT_PASS_REGION.contains(current_pose)) { 
+        } else if (wanted == ShooterStates.SHOOT
+                && autoShoot
+                && FieldRegions.LEFT_PASS_REGION.contains(current_pose)) {
             system_state_ = ShooterStates.PASSING;
             wantedx = 1;
-        }else if(wanted == ShooterStates.SHOOT && autoShoot && FieldRegions.RIGHT_PASS_REGION.contains(current_pose)){
+        } else if (wanted == ShooterStates.SHOOT
+                && autoShoot
+                && FieldRegions.RIGHT_PASS_REGION.contains(current_pose)) {
             system_state_ = ShooterStates.PASSING;
             wantedx = 1;
-        }else if (wanted == ShooterStates.SHOOT && autoShoot && FieldRegions.ALLIANCE_ZONE.contains(current_pose)) { 
+        } else if (wanted == ShooterStates.SHOOT
+                && autoShoot
+                && FieldRegions.ALLIANCE_ZONE.contains(current_pose)) {
             system_state_ = ShooterStates.SCORING;
             wantedx = 2;
-        }else if (wanted == ShooterStates.SHOOT && shootingSpeed - CONSTANTS.SHOOTING_SPEED_MINIMUM_VELOCITY < flywheel_.getCurrentVelocity()){
+        } else if (wanted == ShooterStates.SHOOT
+                && shootingSpeed - CONSTANTS.SHOOTING_SPEED_MINIMUM_VELOCITY
+                        < flywheel_.getCurrentVelocity()) {
             system_state_ = ShooterStates.SHOOT;
-        }else{
+        } else {
             system_state_ = ShooterStates.SPIN_UP;
             wantedx = 3;
         }
-
-
-    } 
+    }
 
     @Override
     public void updateLogic(double timestamp) {
         Pose2d current_pose = LocalizationSubsystem.getInstance().getFieldPose();
-        if(FieldRegions.LEFT_PASS_REGION.contains(current_pose)){
+        if (FieldRegions.LEFT_PASS_REGION.contains(current_pose)) {
             trajectory.setTarget(CONSTANTS.LEFT_PASS);
-        }else if(FieldRegions.RIGHT_PASS_REGION.contains(current_pose)){
+        } else if (FieldRegions.RIGHT_PASS_REGION.contains(current_pose)) {
             trajectory.setTarget(CONSTANTS.RIGHT_PASS);
-        }else if(FieldRegions.ALLIANCE_ZONE.contains(current_pose)){
+        } else if (FieldRegions.ALLIANCE_ZONE.contains(current_pose)) {
             trajectory.setTarget(CONSTANTS.HUB);
         }
-        TrajectorySol solution =
-                trajectory.getSolution(current_pose);
+        TrajectorySol solution = trajectory.getSolution(current_pose);
         headingAngle = solution.heading_angle;
 
         if (solution.valid) {
@@ -173,7 +178,6 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                         solution, LocalizationSubsystem.getInstance().getFieldPose()));
         DogLog.log(getSubsystemKey() + "autoShoot", autoShoot);
         DogLog.log(getSubsystemKey() + "State/wanted", wantedx);
-        
     }
 
     public void adjustAnglePos() {

@@ -37,8 +37,7 @@ public class ShooterConstants extends MwConstants {
                     * Math.pow(SHOOTER_WHEEL_RADIUS_METERS, 2.0); // kg m^2, approximate
     public final FxMotorConfig SHOOTER_MOTOR_CONFIG = new FxMotorConfig();
     public final FxMotorConfig SHOOTER_MOTOR_CONFIG_FOLLOWER = new FxMotorConfig();
-    
-    
+
     // trajectory stuff
     public final Translation3d HUB =
             new Translation3d(

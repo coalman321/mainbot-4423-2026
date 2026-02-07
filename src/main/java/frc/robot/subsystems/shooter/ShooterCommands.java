@@ -23,17 +23,21 @@ public class ShooterCommands {
     }
 
     public static Command AutoShoot() {
-        return Commands.startEnd(() -> ShooterSubsystem.getInstance().setAutoShoot(true), () -> ShooterSubsystem.getInstance().setAutoShoot(false));
+        return Commands.startEnd(
+                () -> ShooterSubsystem.getInstance().setAutoShoot(true),
+                () -> ShooterSubsystem.getInstance().setAutoShoot(false));
     }
 
     public static Command Shoot() {
         return Commands.startEnd(
-                () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SHOOT), () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP));
+                () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SHOOT),
+                () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP));
     }
 
     public static Command Dump() {
         return Commands.startEnd(
-                () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.DUMP), () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP));
+                () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.DUMP),
+                () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP));
     }
 
     public static Command ReduceSpeed() {

@@ -23,7 +23,7 @@ public abstract class OI {
         driver_controller_.rightStick().onTrue(SwerveSubsystem.getInstance().toggleFieldCentric());
         driver_controller_.rightTrigger().whileTrue(ShooterCommands.Shoot());
         driver_controller_.rightBumper().toggleOnTrue(ShooterCommands.AutoShoot());
-        driver_controller_.leftBumper().whileTrue(ShooterCommands.Dump());
+        driver_controller_.leftBumper().whileTrue(ShooterCommands.releaseBalls());
         driver_controller_.a().onTrue(ShooterCommands.ReduceSpeed());
         driver_controller_.b().onTrue(ShooterCommands.shooterIdle());
         SmartDashboard.putData(

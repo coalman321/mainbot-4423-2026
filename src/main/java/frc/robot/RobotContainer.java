@@ -8,6 +8,7 @@ import com.marswars.subsystem.SubsystemManager;
 import frc.robot.subsystems.localization.LocalizationSubsystem;
 import frc.robot.subsystems.shooter.ShooterSubsystem;
 import frc.robot.subsystems.swerve.SwerveSubsystem;
+import frc.robot.subsystems.intake.IntakeSubsystem;
 
 public class RobotContainer extends SubsystemManager {
     private static RobotContainer instance;
@@ -25,7 +26,7 @@ public class RobotContainer extends SubsystemManager {
         registerSubsystem(SwerveSubsystem.getInstance());
         registerSubsystem(ShooterSubsystem.getInstance());
         registerSubsystem(LocalizationSubsystem.getInstance());
-
+        registerSubsystem(IntakeSubsystem.getInstance());
         // !!!!! LEAVE THESE LINES AS THE LAST LINE IN THE CONSTRUCTOR !!!!!!
         reset();
     }

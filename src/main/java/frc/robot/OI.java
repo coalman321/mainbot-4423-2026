@@ -9,6 +9,10 @@ import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import frc.robot.subsystems.shooter.ShooterCommands;
+import edu.wpi.first.wpilibj2.command.button.Trigger;
+import frc.robot.subsystems.intake.IntakeSubsystem;
+import frc.robot.subsystems.intake.IntakeConstants.IntakeStates;
+import frc.robot.subsystems.intake.IntakeCommands;
 import frc.robot.subsystems.swerve.SwerveSubsystem;
 import java.util.Optional;
 
@@ -26,6 +30,14 @@ public abstract class OI {
         driver_controller_.leftBumper().whileTrue(ShooterCommands.releaseBalls());
         driver_controller_.a().onTrue(ShooterCommands.ReduceSpeed());
         driver_controller_.b().onTrue(ShooterCommands.shooterIdle());
+        driver_controller_.leftBumper().toggleOnFalse(IntakeCommands.setIntakeStateIdle());
+        driver_controller_.leftBumper().toggleOnTrue(IntakeCommands.setIntakeStateReverse());
+        driver_controller_.a().toggleOnTrue(IntakeCommands.setIntakeStatePickup());
+
+
+
+
+
         SmartDashboard.putData(
                 "Set Wheel Offsets",
                 SwerveSubsystem.getInstance().setModuleOffsets().ignoringDisable(true));
@@ -57,6 +69,7 @@ public abstract class OI {
         return driver_controller_.getRightX();
     }
 
+
     /**
      * @return driver controller joystick pov angle in degs. empty if nothing is pressed
      */
@@ -64,4 +77,6 @@ public abstract class OI {
         int pov = driver_controller_.getHID().getPOV();
         return (pov != -1) ? Optional.of(Rotation2d.fromDegrees(pov)) : Optional.empty();
     }
+
 }
+

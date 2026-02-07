@@ -175,14 +175,15 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                 Units.radiansToDegrees(solution.exit_angle));
         DogLog.log(
                 getSubsystemKey() + "TrajectorySolver/LaunchHeading",
-                Units.radiansToDegrees(solution.heading_angle));
+                Rotation2d.fromRadians(solution.heading_angle));
         DogLog.log(getSubsystemKey() + "TrajectorySolver/LaunchVelocity", solution.velocity);
         DogLog.log(
                 getSubsystemKey() + "TrajectorySolver/Path",
                 trajectory.getTrajectoryVisualization(
                         solution, LocalizationSubsystem.getInstance().getFieldPose()));
         DogLog.log(getSubsystemKey() + "autoShoot", autoShoot);
-        DogLog.log(getSubsystemKey() + "State/wanted", wantedx);
+        
+
     }
 
     public void adjustAnglePos() {

@@ -31,7 +31,7 @@ public class IntakeSubsystem extends MwSubsystem<IntakeStates, IntakeConstants> 
         super(IntakeStates.IDLE, new IntakeConstants());
         Roller_ =
                 new RollerMech(
-                        CONSTANTS.INTAKE_LOGGING_PREFIX,
+                        getSubsystemKey(),
                         List.of(CONSTANTS.INTAKE_MOTOR_CONFIG),
                         CONSTANTS.INTAKE_GEAR_RATIO);
 

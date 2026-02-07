@@ -40,7 +40,7 @@ public class ClimberConstants extends MwConstants {
 
     public final SlotConfigs CLIMBER_POSITION_GAINS =
             new SlotConfigs()
-                    .withKP(20)
+                    .withKP(1)
                     .withKI(0.0)
                     .withKD(0.0)
                     .withKS(0.0)

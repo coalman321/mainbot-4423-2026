@@ -24,9 +24,9 @@ public abstract class OI {
         DriverStation.silenceJoystickConnectionWarning(true);
 
         driver_controller_.rightStick().onTrue(SwerveSubsystem.getInstance().toggleFieldCentric());
-        driver_controller_.rightTrigger().toggleOnFalse(IntakeCommands.setIntakeStateIdle());
-        driver_controller_.rightTrigger().toggleOnTrue(IntakeCommands.setIntakeStateReverse());
-        driver_controller_.y().onTrue(IntakeCommands.setIntakeStatePickup());
+        driver_controller_.leftBumper().toggleOnFalse(IntakeCommands.setIntakeStateIdle());
+        driver_controller_.leftBumper().toggleOnTrue(IntakeCommands.setIntakeStateReverse());
+        driver_controller_.a().toggleOnTrue(IntakeCommands.setIntakeStatePickup());
 
 
 

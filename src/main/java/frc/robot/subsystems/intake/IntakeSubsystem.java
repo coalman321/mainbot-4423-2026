@@ -5,17 +5,13 @@ import com.marswars.mechanisms.RollerMech;
 import com.marswars.subsystem.MwSubsystem;
 import com.marswars.subsystem.SubsystemIoBase;
 
-import edu.wpi.first.wpilibj.DutyCycle;
-import edu.wpi.first.wpilibj2.command.Command;
-import edu.wpi.first.wpilibj2.command.button.Trigger;
-import frc.robot.OI;
 
-import edu.wpi.first.wpilibj.DutyCycle;
 import frc.robot.subsystems.intake.IntakeConstants.IntakeStates;
 
-import java.lang.Thread.State;
+
 import java.util.Arrays;
 import java.util.List;
+
 
 public class IntakeSubsystem extends MwSubsystem<IntakeStates, IntakeConstants> {
     private static IntakeSubsystem instance_ = null;
@@ -72,4 +68,6 @@ public class IntakeSubsystem extends MwSubsystem<IntakeStates, IntakeConstants> 
     public void reset() {
         system_state_ = IntakeStates.IDLE;
     }
+
+    
 }

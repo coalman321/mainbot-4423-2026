@@ -5,6 +5,8 @@ import com.marswars.subsystem.MwConstants;
 import com.marswars.util.FxMotorConfig;
 import com.marswars.util.FxMotorConfig.FxMotorType;
 
+import edu.wpi.first.math.util.Units;
+
 public class IntakeConstants extends MwConstants {
 
     public enum IntakeStates {
@@ -19,8 +21,7 @@ public class IntakeConstants extends MwConstants {
     public final int INTAKE_ID = 1; // ID here;
     public final boolean INTAKE_INVERTED = false; // true or false;
     public final double INTAKE_GEAR_RATIO = 1.0; // gear ratio here ex 1.0;
-    public final double INTAKE_WHEEL_RADIUS_METERS =
-            0.0572; // must be in meters ex:Units.inchesToMeters(3);
+    public final double INTAKE_WHEEL_RADIUS_METERS = Units.inchesToMeters(1); // must be in meters ex:Units.inchesToMeters(3);
     public final double INTAKE_WHEEL_MASS_KG = 1.0; // kg, approximate;
     public final double INTAKE_WHEEL_INERTIA =
             0.5

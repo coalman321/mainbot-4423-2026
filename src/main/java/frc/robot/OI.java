@@ -12,6 +12,7 @@ import frc.robot.subsystems.shooter.ShooterCommands;
 import frc.robot.subsystems.intake.IntakeSubsystem;
 import frc.robot.subsystems.intake.IntakeConstants.IntakeStates;
 import frc.robot.subsystems.intake.IntakeCommands;
+import frc.robot.subsystems.climber.ClimberCommands;
 import frc.robot.subsystems.swerve.SwerveSubsystem;
 import java.util.Optional;
 
@@ -19,10 +20,14 @@ public abstract class OI {
 
     // Sets up both controllers
     private static CommandXboxController driver_controller_ = new CommandXboxController(0);
+    private static CommandXboxController operator_controller_ = new CommandXboxController(1);
+
+    public static boolean climbe_mode_enabled_ = false;
 
     public static void configureBindings() {
         DriverStation.silenceJoystickConnectionWarning(true);
 
+        // Swerve
         driver_controller_.rightStick().onTrue(SwerveSubsystem.getInstance().toggleFieldCentric());
         driver_controller_.rightTrigger().whileTrue(ShooterCommands.Shoot());
         driver_controller_.rightBumper().toggleOnTrue(ShooterCommands.AutoShoot());
@@ -49,6 +54,10 @@ public abstract class OI {
         // driver_controller_.a().whileTrue(Commands.startEnd(() ->
         // Superstructure.getInstance().requestMove(Targets.L3), () ->
         // Superstructure.getInstance().requestMove(Targets.CORAL_INTAKE)));
+
+        // Climber
+        driver_controller_.x().toggleOnTrue(ClimberCommands.toggleClimb());
+        
     }
 
     /**

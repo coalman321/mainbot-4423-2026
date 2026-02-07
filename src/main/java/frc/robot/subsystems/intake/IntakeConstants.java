@@ -19,8 +19,7 @@ public class IntakeConstants extends MwConstants {
 
     // Intake Constants
 
-    public final String INTAKE_LOGGING_PREFIX = "Roller";
-    public final int INTAKE_ID = 1; // ID here;
+    public final int INTAKE_ID = 50; // ID here;
     public final boolean INTAKE_INVERTED = false; // true or false;
     public final double INTAKE_GEAR_RATIO = 1.0; // gear ratio here ex 1.0;
     public final double INTAKE_WHEEL_RADIUS_METERS = Units.inchesToMeters(1); // must be in meters ex:Units.inchesToMeters(3);

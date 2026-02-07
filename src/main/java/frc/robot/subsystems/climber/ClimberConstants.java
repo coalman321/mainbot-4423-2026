@@ -41,7 +41,7 @@ public class ClimberConstants extends MwConstants {
     public final double DEPLOY_TOLERANCE_RAD = Units.degreesToRadians(2.0);
 
     public final SlotConfigs CLIMBER_POSITION_GAINS = new SlotConfigs()
-            .withKP(0.0)
+            .withKP(20)
             .withKI(0.0)
             .withKD(0.0)
             .withKS(0.0)

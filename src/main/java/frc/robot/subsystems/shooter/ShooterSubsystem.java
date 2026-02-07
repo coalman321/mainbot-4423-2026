@@ -11,6 +11,7 @@ import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.util.Units;
 import frc.robot.lib2026.FieldRegions;
+import frc.robot.subsystems.intake.IntakeSubsystem;
 import frc.robot.subsystems.localization.LocalizationSubsystem;
 import frc.robot.subsystems.shooter.ShooterConstants.ShooterStates;
 import frc.robot.subsystems.swerve.SwerveConstants.SwerveStates;
@@ -66,15 +67,14 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
         wantedx = 0; // debug
         if (wanted == ShooterStates.IDLE) {
             system_state_ = ShooterStates.IDLE;
-        } else if (wanted == ShooterStates.DUMP) {
-            system_state_ = ShooterStates.DUMP;
+        } else if (wanted == ShooterStates.RELEASE_BALLS) {
+            system_state_ = ShooterStates.RELEASE_BALLS;
         } else if (wanted == ShooterStates.REDUCED_SPEED) {
             system_state_ = ShooterStates.REDUCED_SPEED;
         } else if (wanted == ShooterStates.SHOOT
                 && flywheel_.getCurrentVelocity()
                         < shootingSpeed
-                                - CONSTANTS.SHOOTING_SPEED_MINIMUM_VELOCITY) { // shootingSpeed -
-            // CONSTANTS.SHOOTING_SPEED_MINIMUM_VELOCITY
+                                - CONSTANTS.SHOOTING_SPEED_MINIMUM_VELOCITY) {
             system_state_ = ShooterStates.SPIN_UP;
         } else if (wanted == ShooterStates.SHOOT
                 && autoShoot
@@ -156,11 +156,16 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                 flywheel_.setTargetVelocity(shootingSpeed + shootingSpeedTotalAdj);
                 indexer_.setTargetDutyCycle(CONSTANTS.INDEXER_DUTY_CYCLE);
                 SwerveSubsystem.getInstance().setWantedState(SwerveStates.FIELD_CENTRIC);
-            case DUMP:
+            case RELEASE_BALLS:
+                flywheel_.setTargetVelocity(shootingSpeed + shootingSpeedTotalAdj);
+                indexer_.setTargetDutyCycle(CONSTANTS.INDEXER_DUTY_CYCLE);
+                SwerveSubsystem.getInstance().setWantedState(SwerveStates.FIELD_CENTRIC);
+                //IntakeSubsystem.getInstance().setWantedState(REVERSE); Needs to be uncommented when intake subsystem is avalible
+                break;
+            case STORE_BALLS:
                 flywheel_.setTargetVelocity(shootingSpeed + shootingSpeedTotalAdj);
                 indexer_.setTargetDutyCycle(CONSTANTS.INDEXER_DUTY_CYCLE_DUMP);
                 SwerveSubsystem.getInstance().setWantedState(SwerveStates.FIELD_CENTRIC);
-                break;
             case PROFILE:
                 break; // does nothing
         }

@@ -34,9 +34,9 @@ public class ShooterCommands {
                 () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP));
     }
 
-    public static Command Dump() {
+    public static Command releaseBalls() {
         return Commands.startEnd(
-                () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.DUMP),
+                () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.RELEASE_BALLS),
                 () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP));
     }
 

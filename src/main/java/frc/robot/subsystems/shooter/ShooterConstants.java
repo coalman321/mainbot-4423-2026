@@ -1,5 +1,6 @@
 package frc.robot.subsystems.shooter;
 
+import com.ctre.phoenix6.configs.Slot1Configs;
 import com.ctre.phoenix6.configs.SlotConfigs;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.marswars.subsystem.MwConstants;
@@ -17,9 +18,9 @@ public class ShooterConstants extends MwConstants {
         SPIN_UP,
         SCORING,
         SHOOT,
-        PICKING_UP_BALLS,
+        STORE_BALLS,
         PASSING,
-        DUMP,
+        RELEASE_BALLS,
         PROFILE
     }
 
@@ -95,5 +96,6 @@ public class ShooterConstants extends MwConstants {
         SHOOTER_MOTOR_CONFIG_FOLLOWER.config = new TalonFXConfiguration();
         SHOOTER_MOTOR_CONFIG_FOLLOWER.config.MotorOutput.Inverted =
                 PhoenixUtil.toInvertedValue(SHOOTER_INVERTED_FOLLOWER);
+        SHOOTER_MOTOR_CONFIG.config.Slot1 = Slot1Configs.from(SHOOTER_VELOCITY_GAINS);
     }
 }

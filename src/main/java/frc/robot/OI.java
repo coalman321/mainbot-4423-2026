@@ -8,6 +8,10 @@ import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
+import frc.robot.subsystems.climber.ClimberCommands;
+import frc.robot.subsystems.intake.IntakeCommands;
+import frc.robot.subsystems.shooter.ShooterCommands;
+import frc.robot.subsystems.climber.ClimberSubsystem;
 import frc.robot.subsystems.swerve.SwerveSubsystem;
 import java.util.Optional;
 
@@ -15,11 +19,30 @@ public abstract class OI {
 
     // Sets up both controllers
     private static CommandXboxController driver_controller_ = new CommandXboxController(0);
+    private static CommandXboxController operator_controller_ = new CommandXboxController(1);
+
+    public static boolean climber_is_deployed = false;
 
     public static void configureBindings() {
         DriverStation.silenceJoystickConnectionWarning(true);
 
+        // Swerve
         driver_controller_.rightStick().onTrue(SwerveSubsystem.getInstance().toggleFieldCentric());
+        driver_controller_.rightTrigger().whileTrue(ShooterCommands.Shoot());
+        driver_controller_.rightBumper().toggleOnTrue(ShooterCommands.AutoShoot());
+        driver_controller_.leftBumper().whileTrue(ShooterCommands.releaseBalls());
+        driver_controller_.y().onTrue(ShooterCommands.ReduceSpeed());
+        driver_controller_.b().onTrue(ShooterCommands.shooterIdle());
+        driver_controller_.leftBumper().toggleOnFalse(IntakeCommands.setIntakeStateIdle());
+        driver_controller_.leftBumper().toggleOnTrue(IntakeCommands.setIntakeStateReverse());
+        driver_controller_.a().toggleOnTrue(IntakeCommands.setIntakeStatePickup());
+        driver_controller_.povDown().onTrue(ShooterCommands.AdjustSpeedNeg());
+        driver_controller_.povUp().onTrue(ShooterCommands.AdjustSpeedPos());
+        driver_controller_.povLeft().onTrue(ShooterCommands.AdjustAngleNeg());
+        driver_controller_.povRight().onTrue(ShooterCommands.AdjustSpeedPos());
+        driver_controller_.start().onTrue(ClimberCommands.deployClimber());
+        driver_controller_.x().toggleOnTrue(ClimberCommands.toggleClimb().onlyIf(ClimberSubsystem.getInstance()::isClimberDeployed));
+
         SmartDashboard.putData(
                 "Set Wheel Offsets",
                 SwerveSubsystem.getInstance().setModuleOffsets().ignoringDisable(true));
@@ -28,6 +51,7 @@ public abstract class OI {
         // driver_controller_.a().whileTrue(Commands.startEnd(() ->
         // Superstructure.getInstance().requestMove(Targets.L3), () ->
         // Superstructure.getInstance().requestMove(Targets.CORAL_INTAKE)));
+
     }
 
     /**
@@ -52,7 +76,8 @@ public abstract class OI {
     }
 
     /**
-     * @return driver controller joystick pov angle in degs. empty if nothing is pressed
+     * @return driver controller joystick pov angle in degs. empty if nothing is
+     *         pressed
      */
     public static Optional<Rotation2d> getDriverJoystickPOV() {
         int pov = driver_controller_.getHID().getPOV();

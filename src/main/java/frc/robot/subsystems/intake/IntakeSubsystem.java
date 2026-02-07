@@ -1,6 +1,5 @@
 package frc.robot.subsystems.intake;
 
-import com.marswars.mechanisms.ArmMech;
 import com.marswars.mechanisms.RollerMech;
 import com.marswars.subsystem.MwSubsystem;
 import com.marswars.subsystem.SubsystemIoBase;
@@ -18,8 +17,9 @@ public class IntakeSubsystem extends MwSubsystem<IntakeStates, IntakeConstants> 
         return instance_;
     }
 
-    private ArmMech Arm_;
-    private RollerMech Roller_;
+    public RollerMech Roller_;
+
+    // log data
 
     public IntakeSubsystem() {
         super(IntakeStates.IDLE, new IntakeConstants());
@@ -28,26 +28,28 @@ public class IntakeSubsystem extends MwSubsystem<IntakeStates, IntakeConstants> 
                         getSubsystemKey(),
                         List.of(CONSTANTS.INTAKE_MOTOR_CONFIG),
                         CONSTANTS.INTAKE_GEAR_RATIO);
-        Arm_ =
-                new ArmMech(
-                        getSubsystemKey(),
-                        null,
-                        CONSTANTS.INTAKE_GEAR_RATIO,
-                        CONSTANTS.ARM_LENGTH,
-                        CONSTANTS.ARM_MASS,
-                        CONSTANTS.ARM_MIN_ANGLE,
-                        CONSTANTS.ARM_MAX_ANGLE);
     }
 
-    // @Override
-    // public void handleStateTransition(ShooterStates wanted) {
-    // }
+    public void handleStateTransitions(IntakeStates wanted) {
+        system_state_ = wanted;
+    }
 
     @Override
     public void updateLogic(double timestamp) {
+
         switch (system_state_) {
+            default:
+            case IDLE:
+                Roller_.setTargetDutyCycle(0);
+                break;
+            case PICKUP:
+                Roller_.setTargetDutyCycle(CONSTANTS.INTAKE_DUTY_CYCLE);
+
+                break;
+            case REVERSE:
+                Roller_.setTargetDutyCycle(-CONSTANTS.INTAKE_DUTY_CYCLE);
+                break;
         }
-        // Log Data
     }
 
     @Override

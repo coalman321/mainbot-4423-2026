@@ -1,6 +1,7 @@
 package frc.robot.subsystems.intake;
 
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
+
 import com.marswars.subsystem.MwConstants;
 import com.marswars.util.FxMotorConfig;
 import com.marswars.util.FxMotorConfig.FxMotorType;
@@ -17,6 +18,7 @@ public class IntakeConstants extends MwConstants {
     }
 
     // Intake Constants
+
     public final String INTAKE_LOGGING_PREFIX = "Roller";
     public final int INTAKE_ID = 1; // ID here;
     public final boolean INTAKE_INVERTED = false; // true or false;

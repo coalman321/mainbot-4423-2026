@@ -1,6 +1,7 @@
 package frc.robot.subsystems.intake;
 
 
+import com.ctre.phoenix6.hardware.TalonFX;
 import com.marswars.mechanisms.RollerMech;
 import com.marswars.subsystem.MwSubsystem;
 import com.marswars.subsystem.SubsystemIoBase;
@@ -22,7 +23,6 @@ public class IntakeSubsystem extends MwSubsystem<IntakeStates, IntakeConstants> 
         }
         return instance_;
     }
-
     public RollerMech Roller_;
 
     // log data

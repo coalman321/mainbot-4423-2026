@@ -7,9 +7,8 @@ import frc.robot.subsystems.climber.ClimberConstants.ClimberStates;
 public class ClimberCommands {
 
     public static Command toggleClimb() {
-        return Commands.startEnd(() -> ClimberSubsystem.getInstance().setWantedState(ClimberStates.CLIMBING_UP),
+        return Commands.startEnd(
+                () -> ClimberSubsystem.getInstance().setWantedState(ClimberStates.CLIMBING_UP),
                 () -> ClimberSubsystem.getInstance().setWantedState(ClimberStates.CLIMBING_DOWN));
-
     }
-
 }

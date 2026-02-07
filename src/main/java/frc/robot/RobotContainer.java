@@ -5,11 +5,11 @@
 package frc.robot;
 
 import com.marswars.subsystem.SubsystemManager;
+import frc.robot.subsystems.climber.ClimberSubsystem;
+import frc.robot.subsystems.intake.IntakeSubsystem;
 import frc.robot.subsystems.localization.LocalizationSubsystem;
 import frc.robot.subsystems.shooter.ShooterSubsystem;
-import frc.robot.subsystems.climber.ClimberSubsystem;
 import frc.robot.subsystems.swerve.SwerveSubsystem;
-import frc.robot.subsystems.intake.IntakeSubsystem;
 
 public class RobotContainer extends SubsystemManager {
     private static RobotContainer instance;

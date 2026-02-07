@@ -1,13 +1,11 @@
 package frc.robot.subsystems.climber;
 
 import com.ctre.phoenix6.configs.Slot0Configs;
-import com.ctre.phoenix6.configs.Slot1Configs;
 import com.ctre.phoenix6.configs.SlotConfigs;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.marswars.subsystem.MwConstants;
 import com.marswars.util.FxMotorConfig;
 import com.marswars.util.FxMotorConfig.FxMotorType;
-
 import edu.wpi.first.math.util.Units;
 
 public class ClimberConstants extends MwConstants {
@@ -17,11 +15,10 @@ public class ClimberConstants extends MwConstants {
         CLIMBING_DOWN,
         IDLE
     }
-    
+
     public final boolean CLIMBER_INVERTED = false;
     public final int CLIMBER_MOTOR_ID = 1;
-    
-    
+
     // Climber Mech Configs
     public final double CLIMBER_GEAR_RATIO = 20.0;
     public final double ARM_LENGTH_METERS = Units.inchesToMeters(5.0);
@@ -41,14 +38,14 @@ public class ClimberConstants extends MwConstants {
     public final double HANG_TOLERANCE_RAD = 0.0;
     public final double RETRACT_TOLERANCE_RAD = 0.0;
 
-    public final SlotConfigs CLIMBER_POSITION_GAINS = new SlotConfigs()
-            .withKP(20)
-            .withKI(0.0)
-            .withKD(0.0)
-            .withKS(0.0)
-            .withKV(0.0)
-            .withKA(0.0);
-
+    public final SlotConfigs CLIMBER_POSITION_GAINS =
+            new SlotConfigs()
+                    .withKP(20)
+                    .withKI(0.0)
+                    .withKD(0.0)
+                    .withKS(0.0)
+                    .withKV(0.0)
+                    .withKA(0.0);
 
     public ClimberConstants() {
         CLIMBER_MOTOR_CONFIG.can_id = CLIMBER_MOTOR_ID;

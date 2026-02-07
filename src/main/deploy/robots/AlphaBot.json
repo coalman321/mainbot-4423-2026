@@ -87,7 +87,8 @@
           "enabled": true,
           "current_limit": 40
         }
-      },"steer_motor_front": {
+      },
+      "steer_motor_front": {
         "bus_name": "rio",
         "bus_id": 0,
         "type": "X44",
@@ -102,7 +103,7 @@
           "ki": 0.0,
           "kd": 0.0
         },
-      "slot1": {
+        "slot1": {
           "ks": 0.0,
           "kv": 0.0,
           "ka": 0.0,
@@ -132,8 +133,8 @@
       "drive_id": 1,
       "steer_id": 2,
       "encoder_id": 0,
-      "x_position": 10.750,
-      "y_position": 10.750,
+      "x_position": 10.75,
+      "y_position": 10.75,
       "invert_drive": false,
       "module_type": "MK4I",
       "module_gearing": "L2+"
@@ -142,8 +143,8 @@
       "drive_id": 3,
       "steer_id": 4,
       "encoder_id": 1,
-      "x_position": 10.750,
-      "y_position": -10.750,
+      "x_position": 10.75,
+      "y_position": -10.75,
       "invert_drive": false,
       "module_type": "MK4N",
       "module_gearing": "L2+"
@@ -152,8 +153,8 @@
       "drive_id": 5,
       "steer_id": 6,
       "encoder_id": 2,
-      "x_position": -10.750,
-      "y_position": 10.750,
+      "x_position": -10.75,
+      "y_position": 10.75,
       "invert_drive": false,
       "module_type": "MK4I",
       "module_gearing": "L2+"
@@ -162,8 +163,8 @@
       "drive_id": 7,
       "steer_id": 8,
       "encoder_id": 3,
-      "x_position": -10.750,
-      "y_position": -10.750,
+      "x_position": -10.75,
+      "y_position": -10.75,
       "invert_drive": false,
       "module_type": "MK4I",
       "module_gearing": "L2+"

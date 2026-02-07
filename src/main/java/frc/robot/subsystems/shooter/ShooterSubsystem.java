@@ -11,7 +11,6 @@ import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.util.Units;
 import frc.robot.lib2026.FieldRegions;
-import frc.robot.subsystems.intake.IntakeSubsystem;
 import frc.robot.subsystems.localization.LocalizationSubsystem;
 import frc.robot.subsystems.shooter.ShooterConstants.ShooterStates;
 import frc.robot.subsystems.swerve.SwerveConstants.SwerveStates;
@@ -73,8 +72,7 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
             system_state_ = ShooterStates.REDUCED_SPEED;
         } else if (wanted == ShooterStates.SHOOT
                 && flywheel_.getCurrentVelocity()
-                        < shootingSpeed
-                                - CONSTANTS.SHOOTING_SPEED_MINIMUM_VELOCITY) {
+                        < shootingSpeed - CONSTANTS.SHOOTING_SPEED_MINIMUM_VELOCITY) {
             system_state_ = ShooterStates.SPIN_UP;
         } else if (wanted == ShooterStates.SHOOT
                 && autoShoot
@@ -160,7 +158,8 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                 flywheel_.setTargetVelocity(shootingSpeed + shootingSpeedTotalAdj);
                 indexer_.setTargetDutyCycle(CONSTANTS.INDEXER_DUTY_CYCLE);
                 SwerveSubsystem.getInstance().setWantedState(SwerveStates.FIELD_CENTRIC);
-                //IntakeSubsystem.getInstance().setWantedState(REVERSE); Needs to be uncommented when intake subsystem is avalible
+                // IntakeSubsystem.getInstance().setWantedState(REVERSE); Needs to be uncommented
+                // when intake subsystem is avalible
                 break;
             case STORE_BALLS:
                 flywheel_.setTargetVelocity(shootingSpeed + shootingSpeedTotalAdj);
@@ -182,8 +181,6 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                 trajectory.getTrajectoryVisualization(
                         solution, LocalizationSubsystem.getInstance().getFieldPose()));
         DogLog.log(getSubsystemKey() + "autoShoot", autoShoot);
-        
-
     }
 
     public void adjustAnglePos() {

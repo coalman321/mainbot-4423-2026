@@ -1,11 +1,9 @@
 package frc.robot.subsystems.intake;
 
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
-
 import com.marswars.subsystem.MwConstants;
 import com.marswars.util.FxMotorConfig;
 import com.marswars.util.FxMotorConfig.FxMotorType;
-
 import edu.wpi.first.math.util.Units;
 
 public class IntakeConstants extends MwConstants {
@@ -22,15 +20,14 @@ public class IntakeConstants extends MwConstants {
     public final int INTAKE_ID = 50; // ID here;
     public final boolean INTAKE_INVERTED = false; // true or false;
     public final double INTAKE_GEAR_RATIO = 1.0; // gear ratio here ex 1.0;
-    public final double INTAKE_WHEEL_RADIUS_METERS = Units.inchesToMeters(1); // must be in meters ex:Units.inchesToMeters(3);
+    public final double INTAKE_WHEEL_RADIUS_METERS =
+            Units.inchesToMeters(1); // must be in meters ex:Units.inchesToMeters(3);
     public final double INTAKE_WHEEL_MASS_KG = 1.0; // kg, approximate;
     public final double INTAKE_WHEEL_INERTIA =
             0.5
                     * INTAKE_WHEEL_MASS_KG
                     * Math.pow(INTAKE_WHEEL_RADIUS_METERS, 2.0); // kg m^2, approximate
     public final FxMotorConfig INTAKE_MOTOR_CONFIG = new FxMotorConfig();
-
-
 
     // Control Setpoints
     public final double INTAKE_DUTY_CYCLE = 0.5; // power here; // 50% power for shooting

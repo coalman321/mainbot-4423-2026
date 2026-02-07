@@ -42,7 +42,7 @@ public class ClimberConstants extends MwConstants {
     public final double RETRACT_TOLERANCE_RAD = 0.0;
 
     public final SlotConfigs CLIMBER_POSITION_GAINS = new SlotConfigs()
-            .withKP(0.0)
+            .withKP(20)
             .withKI(0.0)
             .withKD(0.0)
             .withKS(0.0)

@@ -13,6 +13,7 @@ import frc.robot.subsystems.intake.IntakeSubsystem;
 import frc.robot.subsystems.intake.IntakeConstants.IntakeStates;
 import frc.robot.subsystems.intake.IntakeCommands;
 import frc.robot.subsystems.climber.ClimberCommands;
+import frc.robot.subsystems.climber.ClimberSubsystem;
 import frc.robot.subsystems.swerve.SwerveSubsystem;
 import java.util.Optional;
 
@@ -22,7 +23,7 @@ public abstract class OI {
     private static CommandXboxController driver_controller_ = new CommandXboxController(0);
     private static CommandXboxController operator_controller_ = new CommandXboxController(1);
 
-    public static boolean climbe_mode_enabled_ = false;
+    public static boolean climber_is_deployed = false;
 
     public static void configureBindings() {
         DriverStation.silenceJoystickConnectionWarning(true);
@@ -41,10 +42,8 @@ public abstract class OI {
         driver_controller_.povUp().onTrue(ShooterCommands.AdjustSpeedPos());
         driver_controller_.povLeft().onTrue(ShooterCommands.AdjustAngleNeg());
         driver_controller_.povRight().onTrue(ShooterCommands.AdjustSpeedPos());
-
-
-
-
+        driver_controller_.start().onTrue(ClimberCommands.deployClimber());
+        driver_controller_.x().toggleOnTrue(ClimberCommands.toggleClimb().onlyIf(ClimberSubsystem.getInstance()::isClimberDeployed));
 
         SmartDashboard.putData(
                 "Set Wheel Offsets",
@@ -55,9 +54,6 @@ public abstract class OI {
         // Superstructure.getInstance().requestMove(Targets.L3), () ->
         // Superstructure.getInstance().requestMove(Targets.CORAL_INTAKE)));
 
-        // Climber
-        driver_controller_.x().toggleOnTrue(ClimberCommands.toggleClimb());
-        
     }
 
     /**
@@ -81,9 +77,9 @@ public abstract class OI {
         return driver_controller_.getRightX();
     }
 
-
     /**
-     * @return driver controller joystick pov angle in degs. empty if nothing is pressed
+     * @return driver controller joystick pov angle in degs. empty if nothing is
+     *         pressed
      */
     public static Optional<Rotation2d> getDriverJoystickPOV() {
         int pov = driver_controller_.getHID().getPOV();
@@ -91,4 +87,3 @@ public abstract class OI {
     }
 
 }
-

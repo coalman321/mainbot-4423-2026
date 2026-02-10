@@ -7,12 +7,13 @@ import frc.robot.subsystems.climber.ClimberConstants.ClimberStates;
 public class ClimberCommands {
 
     public static Command deployClimber() {
-        return Commands.runOnce(() -> ClimberSubsystem.getInstance().setWantedState(ClimberStates.DEPLOY));
+        return Commands.startEnd(() -> ClimberSubsystem.getInstance().setWantedState(ClimberStates.READY),
+                () -> ClimberSubsystem.getInstance().setWantedState(ClimberStates.IDLE));
     }
-    
+
     public static Command toggleClimb() {
         return Commands.startEnd(
                 () -> ClimberSubsystem.getInstance().setWantedState(ClimberStates.CLIMBING_UP),
-                () -> ClimberSubsystem.getInstance().setWantedState(ClimberStates.CLIMBING_DOWN));
+                () -> ClimberSubsystem.getInstance().setWantedState(ClimberStates.READY));
     }
 }

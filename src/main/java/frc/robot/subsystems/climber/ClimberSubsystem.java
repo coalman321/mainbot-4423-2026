@@ -4,10 +4,8 @@ import com.marswars.mechanisms.ArmMech;
 import com.marswars.subsystem.MwSubsystem;
 import com.marswars.subsystem.SubsystemIoBase;
 
-import edu.wpi.first.math.MathUtil;
 import frc.robot.subsystems.climber.ClimberConstants.ClimberStates;
 
-import java.lang.constant.Constable;
 import java.util.Arrays;
 import java.util.List;
 
@@ -40,26 +38,26 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
     @Override
     public void handleStateTransition(ClimberStates wanted) {
         switch (wanted) {
-            case DEPLOY:
-                system_state_ = ClimberStates.DEPLOY;
+            case READY:
+                system_state_ = ClimberStates.READY;
                 break;
 
             case CLIMBING_UP:
-            // SAFETY CHECK
-            if (isClimberDeployed()) {
-                system_state_ = ClimberStates.CLIMBING_UP;
-            } else {
-                // Force deploy if not ready
-                system_state_ = ClimberStates.DEPLOY;
-            }
-            break;
-
-            case CLIMBING_DOWN:
-                system_state_ = ClimberStates.CLIMBING_DOWN;
+                // SAFETY CHECK
+                if (isClimberReady()) {
+                    system_state_ = ClimberStates.CLIMBING_UP;
+                } else {
+                    // Force deploy if not ready
+                    system_state_ = ClimberStates.READY;
+                }
                 break;
 
             case IDLE:
                 system_state_ = ClimberStates.IDLE;
+                break;
+
+            case PROFILE:
+                system_state_ = ClimberStates.PROFILE;
                 break;
 
             default:
@@ -68,28 +66,27 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
     }
 
     @Override
-public void updateLogic(double timestamp) {
-    switch (system_state_) {
+    public void updateLogic(double timestamp) {
+        switch (system_state_) {
 
-        case DEPLOY:
-            climber_mech_.setTargetPosition(CONSTANTS.DEPLOY_TARGET_ANGLE_RAD);
-            break;
+            case READY:
+                climber_mech_.setTargetPosition(CONSTANTS.READY_TARGET_ANGLE_RAD);
+                break;
 
-        case CLIMBING_UP:
-            climber_mech_.setTargetPosition(CONSTANTS.CLIMB_TARGET_ANGLE_RAD);
-            break;
+            case CLIMBING_UP:
+                climber_mech_.setTargetPosition(CONSTANTS.CLIMB_TARGET_ANGLE_RAD);
+                break;
 
-        case CLIMBING_DOWN:
-            climber_mech_.setTargetPosition(CONSTANTS.STOWED_ANGLE_RAD);
-            break;
+            case IDLE:
+            default:
+                climber_mech_.setTargetPosition(CONSTANTS.STOWED_ANGLE_RAD);
+                break;
 
-        case IDLE:
-        default:
-            climber_mech_.setTargetDutyCycle(0.0);
-            break;
+            case PROFILE:
+                // does nothing on purpose
+                break;
+        }
     }
-}
-
 
     @Override
     public void reset() {
@@ -101,8 +98,9 @@ public void updateLogic(double timestamp) {
         return Arrays.asList(climber_mech_);
     }
 
-
-    public boolean isClimberDeployed() {
-        return MathUtil.isNear(CONSTANTS.DEPLOY_TARGET_ANGLE_RAD, climber_mech_.getCurrentPosition(), CONSTANTS.DEPLOY_TOLERANCE_RAD);
+    public boolean isClimberReady() {
+        // return MathUtil.isNear(CONSTANTS.DEPLOY_TARGET_ANGLE_RAD,
+        // climber_mech_.getCurrentPosition(), CONSTANTS.DEPLOY_TOLERANCE_RAD); orginal
+        return -CONSTANTS.READY_TOLERANCE_RAD < climber_mech_.getCurrentPosition();
     }
 }

@@ -9,11 +9,15 @@ import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import frc.robot.subsystems.shooter.ShooterConstants.ShooterStates;
+import frc.robot.lib2026.FieldConstants;
+import frc.robot.lib2026.FieldRegions;
 import frc.robot.subsystems.shooter.ShooterSubsystem;
 import frc.robot.subsystems.swerve.SwerveConstants;
 import frc.robot.subsystems.swerve.SwerveConstants.SwerveStates;
 import frc.robot.subsystems.swerve.SwerveSubsystem;
 import java.util.Optional;
+
+import com.marswars.geometry.AllianceFlipUtil;
 
 public class Robot extends TimedRobot {
 
@@ -26,6 +30,7 @@ public class Robot extends TimedRobot {
 
         // Configure External Interfaces
         OI.configureBindings();
+        AllianceFlipUtil.configureFieldGeometry(FieldConstants.FIELD_SYMMETRY_TYPE, FieldConstants.FIELD_CENTER);
     }
 
     @Override
@@ -55,6 +60,8 @@ public class Robot extends TimedRobot {
                                 alliance_ == Alliance.Blue
                                         ? SwerveConstants.OperatorPerspective.BLUE_ALLIANCE
                                         : SwerveConstants.OperatorPerspective.RED_ALLIANCE);
+                FieldRegions.flipRegions(true);
+                ShooterSubsystem.getInstance().flipScroingTargets();
             }
         }
     }

@@ -1,5 +1,6 @@
 package frc.robot.subsystems.shooter;
 
+import com.marswars.geometry.AllianceFlipUtil;
 import com.marswars.geometry.LaunchTrajectory;
 import com.marswars.geometry.LaunchTrajectory.TrajectorySol;
 import com.marswars.mechanisms.FlywheelMech;
@@ -9,6 +10,7 @@ import com.marswars.subsystem.SubsystemIoBase;
 import dev.doglog.DogLog;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.math.geometry.Translation3d;
 import edu.wpi.first.math.util.Units;
 import frc.robot.lib2026.FieldRegions;
 import frc.robot.subsystems.localization.LocalizationSubsystem;
@@ -17,6 +19,7 @@ import frc.robot.subsystems.swerve.SwerveConstants.SwerveStates;
 import frc.robot.subsystems.swerve.SwerveSubsystem;
 import java.util.Arrays;
 import java.util.List;
+import java.util.concurrent.TransferQueue;
 
 public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstants> {
     private static ShooterSubsystem instance_ = null;
@@ -37,6 +40,9 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
     private double shootingSpeedTotalAdj = 0.0;
     private boolean autoShoot = false;
     private int wantedx;
+    private Translation3d leftPassTarget = CONSTANTS.LEFT_PASS;
+    private Translation3d rightPassTarget = CONSTANTS.RIGHT_PASS;
+    private Translation3d hubTarget = CONSTANTS.HUB;
 
     public ShooterSubsystem() {
         super(ShooterStates.IDLE, new ShooterConstants());
@@ -103,11 +109,11 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
     public void updateLogic(double timestamp) {
         Pose2d current_pose = LocalizationSubsystem.getInstance().getFieldPose();
         if (FieldRegions.LEFT_PASS_REGION.contains(current_pose)) {
-            trajectory.setTarget(CONSTANTS.LEFT_PASS);
+            trajectory.setTarget(leftPassTarget);
         } else if (FieldRegions.RIGHT_PASS_REGION.contains(current_pose)) {
-            trajectory.setTarget(CONSTANTS.RIGHT_PASS);
+            trajectory.setTarget(rightPassTarget);
         } else if (FieldRegions.ALLIANCE_ZONE.contains(current_pose)) {
-            trajectory.setTarget(CONSTANTS.HUB);
+            trajectory.setTarget(hubTarget);
         }
         TrajectorySol solution = trajectory.getSolution(current_pose);
         headingAngle = solution.heading_angle;
@@ -209,6 +215,11 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
         if (shootingSpeedTotalAdj < -CONSTANTS.SHOOTER_ADJUSTMENTS_SPEED_MAX) {
             shootingSpeedTotalAdj = -CONSTANTS.SHOOTER_ADJUSTMENTS_SPEED_MAX;
         }
+    }
+    public void flipScroingTargets(){
+        leftPassTarget = AllianceFlipUtil.apply(leftPassTarget);
+        rightPassTarget = AllianceFlipUtil.apply(rightPassTarget);
+        hubTarget = AllianceFlipUtil.apply(hubTarget);
     }
 
     public void setAutoShoot(boolean condition) {

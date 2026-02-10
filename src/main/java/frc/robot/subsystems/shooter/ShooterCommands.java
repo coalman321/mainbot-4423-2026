@@ -49,4 +49,7 @@ public class ShooterCommands {
         return Commands.runOnce(
                 () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.IDLE));
     }
+    public static Command storeBalls(){
+        return Commands.runOnce(() -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.STORE_BALLS));
+    }
 }

@@ -13,6 +13,8 @@ import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation3d;
 import edu.wpi.first.math.util.Units;
 import frc.robot.lib2026.FieldRegions;
+import frc.robot.subsystems.intake.IntakeSubsystem;
+import frc.robot.subsystems.intake.IntakeConstants.IntakeStates;
 import frc.robot.subsystems.localization.LocalizationSubsystem;
 import frc.robot.subsystems.shooter.ShooterConstants.ShooterStates;
 import frc.robot.subsystems.swerve.SwerveConstants.SwerveStates;
@@ -82,17 +84,17 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
             system_state_ = ShooterStates.SPIN_UP;
         } else if (wanted == ShooterStates.SHOOT
                 && autoShoot
-                && FieldRegions.LEFT_PASS_REGION.contains(current_pose)) {
+                && FieldRegions.LEFT_PASS_REGION.contains(current_pose) && checkNoShootDistance()) {
             system_state_ = ShooterStates.PASSING;
             wantedx = 1;
         } else if (wanted == ShooterStates.SHOOT
                 && autoShoot
-                && FieldRegions.RIGHT_PASS_REGION.contains(current_pose)) {
+                && FieldRegions.RIGHT_PASS_REGION.contains(current_pose) && checkNoShootDistance()) {
             system_state_ = ShooterStates.PASSING;
             wantedx = 1;
         } else if (wanted == ShooterStates.SHOOT
                 && autoShoot
-                && FieldRegions.ALLIANCE_ZONE.contains(current_pose)) {
+                && FieldRegions.ALLIANCE_ZONE.contains(current_pose) && checkNoShootDistance() ) {
             system_state_ = ShooterStates.SCORING;
             wantedx = 2;
         } else if (wanted == ShooterStates.SHOOT
@@ -118,14 +120,11 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
         TrajectorySol solution = trajectory.getSolution(current_pose);
         headingAngle = solution.heading_angle;
 
-        if (solution.valid) {
-            shootingSpeed =
-                    solution.velocity
+        shootingSpeed = solution.velocity
                             * 2.0
                             / CONSTANTS.SHOOTER_WHEEL_RADIUS_METERS
                             / CONSTANTS.TRACTION_EFF_SHOOTER;
-            headingAngle = solution.heading_angle;
-        }
+        
         SwerveSubsystem.getInstance()
                 .setDesiredRotationLock(
                         Rotation2d.fromRadians(headingAngle + headingAngleTotalAdj));
@@ -164,8 +163,7 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                 flywheel_.setTargetVelocity(shootingSpeed + shootingSpeedTotalAdj);
                 indexer_.setTargetDutyCycle(CONSTANTS.INDEXER_DUTY_CYCLE);
                 SwerveSubsystem.getInstance().setWantedState(SwerveStates.FIELD_CENTRIC);
-                // IntakeSubsystem.getInstance().setWantedState(REVERSE); Needs to be uncommented
-                // when intake subsystem is avalible
+            
                 break;
             case STORE_BALLS:
                 flywheel_.setTargetVelocity(shootingSpeed + shootingSpeedTotalAdj);
@@ -187,6 +185,8 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                 trajectory.getTrajectoryVisualization(
                         solution, LocalizationSubsystem.getInstance().getFieldPose()));
         DogLog.log(getSubsystemKey() + "autoShoot", autoShoot);
+        DogLog.log(getSubsystemKey() + "canShoot", checkNoShootDistance());
+        DogLog.log(getSubsystemKey() + "distanceFromHub", LocalizationSubsystem.getInstance().getFieldPose().getTranslation().getDistance(hubTarget.toTranslation2d()));
     }
 
     public void adjustAnglePos() {
@@ -224,6 +224,9 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
 
     public void setAutoShoot(boolean condition) {
         autoShoot = condition;
+    }
+    public boolean checkNoShootDistance(){
+     return CONSTANTS.DISTANCE_FROM_HUB_TO_SCORE < LocalizationSubsystem.getInstance().getFieldPose().getTranslation().getDistance(hubTarget.toTranslation2d());
     }
 
     @Override

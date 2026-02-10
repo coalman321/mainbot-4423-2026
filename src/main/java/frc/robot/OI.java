@@ -42,15 +42,14 @@ public abstract class OI {
         driver_controller_.povRight().onTrue(ShooterCommands.AdjustSpeedPos());
         driver_controller_.start().onTrue(ClimberCommands.deployClimber());
         driver_controller_.x().toggleOnTrue(ClimberCommands.toggleClimb().onlyIf(ClimberSubsystem.getInstance()::isClimberDeployed));
+        driver_controller_.leftTrigger().onTrue(ShooterCommands.storeBalls());
 
         SmartDashboard.putData(
                 "Set Wheel Offsets",
                 SwerveSubsystem.getInstance().setModuleOffsets().ignoringDisable(true));
         SmartDashboard.putData(
                 "Zero Yaw", SwerveSubsystem.getInstance().zeroGyro().ignoringDisable(true));
-        // driver_controller_.a().whileTrue(Commands.startEnd(() ->
-        // Superstructure.getInstance().requestMove(Targets.L3), () ->
-        // Superstructure.getInstance().requestMove(Targets.CORAL_INTAKE)));
+     
 
     }
 

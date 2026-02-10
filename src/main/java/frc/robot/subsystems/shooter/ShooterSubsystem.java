@@ -13,8 +13,6 @@ import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation3d;
 import edu.wpi.first.math.util.Units;
 import frc.robot.lib2026.FieldRegions;
-import frc.robot.subsystems.intake.IntakeSubsystem;
-import frc.robot.subsystems.intake.IntakeConstants.IntakeStates;
 import frc.robot.subsystems.localization.LocalizationSubsystem;
 import frc.robot.subsystems.shooter.ShooterConstants.ShooterStates;
 import frc.robot.subsystems.swerve.SwerveConstants.SwerveStates;
@@ -41,7 +39,6 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
     private double headingAngleTotalAdj = 0.0;
     private double shootingSpeedTotalAdj = 0.0;
     private boolean autoShoot = false;
-    private int wantedx;
     private Translation3d leftPassTarget = CONSTANTS.LEFT_PASS;
     private Translation3d rightPassTarget = CONSTANTS.RIGHT_PASS;
     private Translation3d hubTarget = CONSTANTS.HUB;
@@ -71,7 +68,6 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
     @Override
     public void handleStateTransition(ShooterStates wanted) {
         Pose2d current_pose = LocalizationSubsystem.getInstance().getFieldPose();
-        wantedx = 0; // debug
         if (wanted == ShooterStates.IDLE) {
             system_state_ = ShooterStates.IDLE;
         } else if (wanted == ShooterStates.RELEASE_BALLS) {
@@ -79,31 +75,27 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
         } else if (wanted == ShooterStates.REDUCED_SPEED) {
             system_state_ = ShooterStates.REDUCED_SPEED;
         } else if (wanted == ShooterStates.SHOOT
-                && flywheel_.getCurrentVelocity()
-                        < shootingSpeed - CONSTANTS.SHOOTING_SPEED_MINIMUM_VELOCITY) {
+                && (flywheel_.getCurrentVelocity()
+                        < shootingSpeed - CONSTANTS.SHOOTING_SPEED_MINIMUM_VELOCITY || flywheel_.getCurrentVelocity() > shootingSpeed + CONSTANTS.SHOOTING_SPEED_MINIMUM_VELOCITY)) {
             system_state_ = ShooterStates.SPIN_UP;
         } else if (wanted == ShooterStates.SHOOT
                 && autoShoot
                 && FieldRegions.LEFT_PASS_REGION.contains(current_pose) && checkNoShootDistance()) {
             system_state_ = ShooterStates.PASSING;
-            wantedx = 1;
         } else if (wanted == ShooterStates.SHOOT
                 && autoShoot
                 && FieldRegions.RIGHT_PASS_REGION.contains(current_pose) && checkNoShootDistance()) {
             system_state_ = ShooterStates.PASSING;
-            wantedx = 1;
         } else if (wanted == ShooterStates.SHOOT
                 && autoShoot
                 && FieldRegions.ALLIANCE_ZONE.contains(current_pose) && checkNoShootDistance() ) {
             system_state_ = ShooterStates.SCORING;
-            wantedx = 2;
         } else if (wanted == ShooterStates.SHOOT
                 && shootingSpeed - CONSTANTS.SHOOTING_SPEED_MINIMUM_VELOCITY
                         < flywheel_.getCurrentVelocity()) {
             system_state_ = ShooterStates.SHOOT;
         } else {
             system_state_ = ShooterStates.SPIN_UP;
-            wantedx = 3;
         }
     }
 

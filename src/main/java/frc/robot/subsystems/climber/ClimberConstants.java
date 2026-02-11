@@ -19,8 +19,7 @@ public class ClimberConstants extends MwConstants {
 
     public final boolean CLIMBER_INVERTED = false;
     public final int CLIMBER_MOTOR_ID = 49;
-    
-    
+
     // Climber Mech Configs
     public final double CLIMBER_GEAR_RATIO = 100.0;
     public final double ARM_LENGTH_METERS = Units.inchesToMeters(5.895);
@@ -39,13 +38,7 @@ public class ClimberConstants extends MwConstants {
     public final double DEPLOY_TOLERANCE_RAD = Units.degreesToRadians(2.0);
 
     public final SlotConfigs CLIMBER_POSITION_GAINS =
-            new SlotConfigs()
-                    .withKP(1)
-                    .withKI(0.0)
-                    .withKD(0.0)
-                    .withKS(0.0)
-                    .withKV(0.0)
-                    .withKA(0.0);
+            new SlotConfigs().withKP(1).withKI(0.0).withKD(0.0).withKS(0.0).withKV(0.0).withKA(0.0);
 
     public ClimberConstants() {
         CLIMBER_MOTOR_CONFIG.can_id = CLIMBER_MOTOR_ID;

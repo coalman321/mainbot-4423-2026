@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class FieldRegions {
-    public static  PolygonRegion ALLIANCE_ZONE =
+    public static PolygonRegion ALLIANCE_ZONE =
             new PolygonRegion(
                     new Translation2d[] {
                         new Translation2d(0, 0),
@@ -18,7 +18,7 @@ public class FieldRegions {
                     },
                     "ALLIANCE_ZONE");
 
-    public static  PolygonRegion LEFT_PASS_REGION =
+    public static PolygonRegion LEFT_PASS_REGION =
             new PolygonRegion(
                     new Translation2d[] {
                         new Translation2d(5.153, 4.021),
@@ -29,7 +29,7 @@ public class FieldRegions {
                     },
                     "LEFT_PASS_REGION");
 
-    public static  PolygonRegion RIGHT_PASS_REGION =
+    public static PolygonRegion RIGHT_PASS_REGION =
             new PolygonRegion(
                     new Translation2d[] {
                         new Translation2d(5.153, 0),
@@ -40,7 +40,7 @@ public class FieldRegions {
                     },
                     "RIGHT_PASS_REGION");
 
-    public static  PolygonRegion HUB_REGION =
+    public static PolygonRegion HUB_REGION =
             new PolygonRegion(
                     new Translation2d[] {
                         new Translation2d(4.031, 3.43),
@@ -50,7 +50,7 @@ public class FieldRegions {
                         new Translation2d(4.031, 3.43),
                     },
                     "HUB_REGION");
-    public static  PolygonRegion OPP_HUB_REGION =
+    public static PolygonRegion OPP_HUB_REGION =
             new PolygonRegion(
                     new Translation2d[] {
                         new Translation2d(11.355, 3.43),
@@ -61,7 +61,7 @@ public class FieldRegions {
                     },
                     "OPP_HUB_REGION");
 
-    public static  PolygonRegion TOWER_REGION =
+    public static PolygonRegion TOWER_REGION =
             new PolygonRegion(
                     new Translation2d[] {
                         new Translation2d(0, 3.148584),
@@ -72,7 +72,7 @@ public class FieldRegions {
                     },
                     "TOWER_REGION");
 
-    public static  PolygonRegion OPP_TOWER_REGION =
+    public static PolygonRegion OPP_TOWER_REGION =
             new PolygonRegion(
                     new Translation2d[] {
                         new Translation2d(15.466, 3.726688),
@@ -83,7 +83,7 @@ public class FieldRegions {
                     },
                     "OPP_TOWER_REGION");
 
-    public static  PolygonRegion DEPOT_REGION =
+    public static PolygonRegion DEPOT_REGION =
             new PolygonRegion(
                     new Translation2d[] {
                         new Translation2d(0, 5.42),
@@ -94,7 +94,7 @@ public class FieldRegions {
                     },
                     "DEPOT_REGION");
 
-    public static  PolygonRegion OPP_DEPOT_REGION =
+    public static PolygonRegion OPP_DEPOT_REGION =
             new PolygonRegion(
                     new Translation2d[] {
                         new Translation2d(15.851, 1.570736),
@@ -105,7 +105,7 @@ public class FieldRegions {
                     },
                     "OPP_DEPOT_REGION");
 
-    public static  PolygonRegion HOLD_ZONE =
+    public static PolygonRegion HOLD_ZONE =
             new PolygonRegion(
                     new Translation2d[] {
                         new Translation2d(4.015594, 0),
@@ -115,7 +115,7 @@ public class FieldRegions {
                         new Translation2d(4.015594, 0),
                     },
                     "HOLD_ZONE");
-    public static  PolygonRegion NEUTRAL_ZONE =
+    public static PolygonRegion NEUTRAL_ZONE =
             new PolygonRegion(
                     new Translation2d[] {
                         new Translation2d(4.625594, 0),
@@ -126,7 +126,7 @@ public class FieldRegions {
                     },
                     "NEUTRAL_ZONE");
 
-    public static  PolygonRegion OPP_HOLD_ZONE =
+    public static PolygonRegion OPP_HOLD_ZONE =
             new PolygonRegion(
                     new Translation2d[] {
                         new Translation2d(11.355, 0),
@@ -137,7 +137,7 @@ public class FieldRegions {
                     },
                     "OPP_HOLD_ZONE");
 
-    public static  PolygonRegion OPP_ALLIANCE_ZONE =
+    public static PolygonRegion OPP_ALLIANCE_ZONE =
             new PolygonRegion(
                     new Translation2d[] {
                         new Translation2d(12.516, 0),

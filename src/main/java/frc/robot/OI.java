@@ -9,9 +9,9 @@ import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import frc.robot.subsystems.climber.ClimberCommands;
+import frc.robot.subsystems.climber.ClimberSubsystem;
 import frc.robot.subsystems.intake.IntakeCommands;
 import frc.robot.subsystems.shooter.ShooterCommands;
-import frc.robot.subsystems.climber.ClimberSubsystem;
 import frc.robot.subsystems.swerve.SwerveSubsystem;
 import java.util.Optional;
 
@@ -41,7 +41,11 @@ public abstract class OI {
         driver_controller_.povLeft().onTrue(ShooterCommands.AdjustAngleNeg());
         driver_controller_.povRight().onTrue(ShooterCommands.AdjustSpeedPos());
         driver_controller_.start().onTrue(ClimberCommands.deployClimber());
-        driver_controller_.x().toggleOnTrue(ClimberCommands.toggleClimb().onlyIf(ClimberSubsystem.getInstance()::isClimberDeployed));
+        driver_controller_
+                .x()
+                .toggleOnTrue(
+                        ClimberCommands.toggleClimb()
+                                .onlyIf(ClimberSubsystem.getInstance()::isClimberDeployed));
         driver_controller_.leftTrigger().onTrue(ShooterCommands.storeBalls());
 
         SmartDashboard.putData(
@@ -49,8 +53,6 @@ public abstract class OI {
                 SwerveSubsystem.getInstance().setModuleOffsets().ignoringDisable(true));
         SmartDashboard.putData(
                 "Zero Yaw", SwerveSubsystem.getInstance().zeroGyro().ignoringDisable(true));
-     
-
     }
 
     /**
@@ -75,8 +77,7 @@ public abstract class OI {
     }
 
     /**
-     * @return driver controller joystick pov angle in degs. empty if nothing is
-     *         pressed
+     * @return driver controller joystick pov angle in degs. empty if nothing is pressed
      */
     public static Optional<Rotation2d> getDriverJoystickPOV() {
         int pov = driver_controller_.getHID().getPOV();

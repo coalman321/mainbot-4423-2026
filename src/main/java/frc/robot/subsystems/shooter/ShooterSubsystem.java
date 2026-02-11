@@ -42,6 +42,7 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
     private Translation3d leftPassTarget = CONSTANTS.LEFT_PASS;
     private Translation3d rightPassTarget = CONSTANTS.RIGHT_PASS;
     private Translation3d hubTarget = CONSTANTS.HUB;
+    private double tractionEffShooter = 1.0;
 
     public ShooterSubsystem() {
         super(ShooterStates.IDLE, new ShooterConstants());
@@ -115,7 +116,7 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
         shootingSpeed = solution.velocity
                             * 2.0
                             / CONSTANTS.SHOOTER_WHEEL_RADIUS_METERS
-                            / CONSTANTS.TRACTION_EFF_SHOOTER;
+                            / tractionEffShooter;
         
         SwerveSubsystem.getInstance()
                 .setDesiredRotationLock(
@@ -179,6 +180,7 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
         DogLog.log(getSubsystemKey() + "autoShoot", autoShoot);
         DogLog.log(getSubsystemKey() + "canShoot", checkNoShootDistance());
         DogLog.log(getSubsystemKey() + "distanceFromHub", LocalizationSubsystem.getInstance().getFieldPose().getTranslation().getDistance(hubTarget.toTranslation2d()));
+        DogLog.tunable(getSubsystemKey() + "tractionEff", tractionEffShooter);
     }
 
     public void adjustAnglePos() {

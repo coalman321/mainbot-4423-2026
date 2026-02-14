@@ -37,6 +37,7 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
     private double shootingSpeedTotalAdj = 0.0;
     private boolean autoShoot = false;
     private int wantedx;
+    private double exitVelocity = 0.0;
 
     public ShooterSubsystem() {
         super(ShooterStates.IDLE, new ShooterConstants());
@@ -111,6 +112,7 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
         }
         TrajectorySol solution = trajectory.getSolution(current_pose);
         headingAngle = solution.heading_angle;
+        exitVelocity = solution.velocity;
 
         if (solution.valid) {
             shootingSpeed =
@@ -143,12 +145,14 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
             case PASSING:
                 indexer_.setTargetDutyCycle(CONSTANTS.INDEXER_DUTY_CYCLE);
                 flywheel_.setTargetVelocity(shootingSpeed + shootingSpeedTotalAdj);
-                SwerveSubsystem.getInstance().setWantedState(SwerveStates.ROTATION_LOCK);
+                SwerveSubsystem.getInstance()
+                        .setWantedState(SwerveStates.FIELD_CENTRIC_ROTATION_LOCK);
                 break;
             case SCORING:
                 flywheel_.setTargetVelocity(shootingSpeed + shootingSpeedTotalAdj);
                 indexer_.setTargetDutyCycle(CONSTANTS.INDEXER_DUTY_CYCLE);
-                SwerveSubsystem.getInstance().setWantedState(SwerveStates.ROTATION_LOCK);
+                SwerveSubsystem.getInstance()
+                        .setWantedState(SwerveStates.FIELD_CENTRIC_ROTATION_LOCK);
                 break;
             case SHOOT:
                 flywheel_.setTargetVelocity(shootingSpeed + shootingSpeedTotalAdj);
@@ -213,6 +217,18 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
 
     public void setAutoShoot(boolean condition) {
         autoShoot = condition;
+    }
+
+    public double getLaunchVelocity() {
+        return exitVelocity;
+    }
+
+    public double getLaunchAngle() {
+        return CONSTANTS.LAUNCH_ANGLE;
+    }
+
+    public void applyLoadFromBall(double load_torque) {
+        flywheel_.applyLoadTorque(load_torque);
     }
 
     @Override

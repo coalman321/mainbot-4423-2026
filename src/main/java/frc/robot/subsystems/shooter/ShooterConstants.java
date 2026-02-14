@@ -50,6 +50,8 @@ public class ShooterConstants extends MwConstants {
     public final double LAUNCH_HEIGHT = 0.2;
     public final double LAUNCH_ANGLE = Units.degreesToRadians(70);
 
+    public final double DISTANCE_FROM_HUB_TO_SCORE = 2.0;
+
     // Indexer Mech Config
     public final int INDEXER_ID = 11;
     public final boolean INDEXER_INVERTED = false;
@@ -68,7 +70,8 @@ public class ShooterConstants extends MwConstants {
     public final double SHOOTER_ADJUSTMENTS_ANGLE_MAX = 20; // needs change later
     public final double SHOOTER_ADJUSTMENTS_SPEED_MAX = 20; // needs changed later
     public final double SHOOTING_SPEED_MINIMUM_VELOCITY =
-            5; // number subtracted from shooting speed for range flywheel speed can be
+            Units.rotationsPerMinuteToRadiansPerSecond(
+                    5); // number subtracted from shooting speed for range flywheel speed can be
 
     public final SlotConfigs SHOOTER_VELOCITY_GAINS =
             new SlotConfigs()

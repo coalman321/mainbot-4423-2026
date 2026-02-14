@@ -116,7 +116,7 @@ public class SimulationSubsystem extends MwSubsystem<SimulationStates, Simulatio
     /** Launches a fuel from the shooter in the simulation. */
     @SuppressWarnings("unused")
     public void launchFuel(double timestamp) {
-        if (ShooterSubsystem.getInstance().getSystemState() == ShooterStates.SHOOT
+        if ((ShooterSubsystem.getInstance().getSystemState() == ShooterStates.SHOOT || ShooterSubsystem.getInstance().getSystemState() == ShooterStates.SCORING || ShooterSubsystem.getInstance().getSystemState() == ShooterStates.PASSING)
                 && hopper_fuel_count_ > 0
                 && CONSTANTS.SIM_FUEL_ENABLED) {
             if (timestamp - last_shot_timestamp_ >= CONSTANTS.SECONDS_PER_SHOT) {

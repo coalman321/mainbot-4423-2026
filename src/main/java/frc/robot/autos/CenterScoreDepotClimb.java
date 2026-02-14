@@ -35,11 +35,11 @@ public class CenterScoreDepotClimb extends Auto {
         Commands.runOnce(() ->ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP)), 
         Commands.runOnce(() -> IntakeSubsystem.getInstance().setWantedState(IntakeStates.PICKUP)),
         Commands.runOnce(() ->SwerveSubsystem.getInstance().setDesiredChoreoTrajectory(getTrajectory(ChoreoTraj.MiddleScore.name()))),
+        Commands.runOnce(() -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SCORING)), 
         Commands.startEnd(() -> SwerveSubsystem.getInstance().setWantedState(SwerveStates.CHOREO_PATH),() ->SwerveSubsystem.getInstance().setWantedState(SwerveStates.FIELD_CENTRIC)).until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint).withTimeout(2),
 
 
         // scores after pullout
-        Commands.runOnce(() -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SCORING)), 
         new WaitCommand(2), 
         Commands.runOnce(() ->ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP)), 
 

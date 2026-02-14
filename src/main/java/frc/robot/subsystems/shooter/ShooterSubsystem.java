@@ -65,8 +65,9 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                 new LaunchTrajectory(
                         CONSTANTS.HUB, CONSTANTS.LAUNCH_HEIGHT, CONSTANTS.LAUNCH_ANGLE);
         trajectory.addVelocityPoint(3, 5);
+                DogLog.tunable(getSubsystemKey() + "tractionEff", tractionEffShooter, (val) -> tractionEffShooter = val);
     }
-
+    
     @Override
     public void handleStateTransition(ShooterStates wanted) {
         Pose2d current_pose = LocalizationSubsystem.getInstance().getFieldPose();
@@ -207,7 +208,7 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                         .getFieldPose()
                         .getTranslation()
                         .getDistance(hubTarget.toTranslation2d()));
-        DogLog.tunable(getSubsystemKey() + "tractionEff", tractionEffShooter);
+
     }
 
     public void adjustAnglePos() {

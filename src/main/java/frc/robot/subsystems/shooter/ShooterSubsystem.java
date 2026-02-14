@@ -43,7 +43,8 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
     private Translation3d leftPassTarget = CONSTANTS.LEFT_PASS;
     private Translation3d rightPassTarget = CONSTANTS.RIGHT_PASS;
     private Translation3d hubTarget = CONSTANTS.HUB;
-    private double tractionEffShooter = 1.0;
+    private double tractionEffShooter = 1;
+   
 
     public ShooterSubsystem() {
         super(ShooterStates.IDLE, new ShooterConstants());
@@ -65,7 +66,10 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                 new LaunchTrajectory(
                         CONSTANTS.HUB, CONSTANTS.LAUNCH_HEIGHT, CONSTANTS.LAUNCH_ANGLE);
         trajectory.addVelocityPoint(3, 5);
-                DogLog.tunable(getSubsystemKey() + "tractionEff", tractionEffShooter, (val) -> tractionEffShooter = val);
+        DogLog.tunable(
+                getSubsystemKey() + "Flywheel/EffFactor",
+                CONSTANTS.TRACTION_EFF_SHOOTER,
+                (val) -> tractionEffShooter = val);
     }
     
     @Override
@@ -122,10 +126,10 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
         exitVelocity = solution.velocity;
 
         shootingSpeed =
-                solution.velocity
-                        * 2.0
-                        / CONSTANTS.SHOOTER_WHEEL_RADIUS_METERS
-                        / tractionEffShooter;
+                        solution.velocity
+                                * 2.0
+                                / CONSTANTS.SHOOTER_WHEEL_RADIUS_METERS
+                                / tractionEffShooter;
 
         SwerveSubsystem.getInstance()
                 .setDesiredRotationLock(

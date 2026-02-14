@@ -52,6 +52,9 @@ public class ShooterConstants extends MwConstants {
 
     public final double DISTANCE_FROM_HUB_TO_SCORE = 2.0;
 
+
+
+
     // Indexer Mech Config
     public final int INDEXER_ID = 11;
     public final boolean INDEXER_INVERTED = false;

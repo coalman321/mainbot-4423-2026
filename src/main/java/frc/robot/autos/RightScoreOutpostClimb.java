@@ -34,7 +34,7 @@ public class RightScoreOutpostClimb extends Auto {
 
 
         // scores after pullout
-        Commands.run(() -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SCORING)), new WaitCommand(3), Commands.runOnce(() ->ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP),null), 
+        Commands.runOnce(() -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SCORING)), new WaitCommand(3), Commands.runOnce(() ->ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP)), 
 
         //moves to outpost
         Commands.sequence(

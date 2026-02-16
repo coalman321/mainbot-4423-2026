@@ -49,5 +49,4 @@ public class ShooterCommands {
         return Commands.runOnce(
                 () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.IDLE));
     }
-
 }

@@ -18,6 +18,7 @@ public class ShooterConstants extends MwConstants {
         SPIN_UP,
         SCORING,
         SHOOT,
+        AIMING,
         PASSING,
         RELEASE_BALLS,
         PROFILE
@@ -51,9 +52,6 @@ public class ShooterConstants extends MwConstants {
 
     public final double DISTANCE_FROM_HUB_TO_SCORE = 2.0;
 
-
-
-
     // Indexer Mech Config
     public final int INDEXER_ID = 11;
     public final boolean INDEXER_INVERTED = false;
@@ -74,6 +72,7 @@ public class ShooterConstants extends MwConstants {
     public final double SHOOTING_SPEED_MINIMUM_VELOCITY =
             Units.rotationsPerMinuteToRadiansPerSecond(
                     5); // number subtracted from shooting speed for range flywheel speed can be
+    public final double HEADING_ANGLE_TOLERANCE = Units.degreesToRadians(5);
 
     public final SlotConfigs SHOOTER_VELOCITY_GAINS =
             new SlotConfigs()

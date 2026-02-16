@@ -49,7 +49,8 @@ public class SimulationConstants extends MwConstants {
     // =============================================================================
     // SHOOTER SIMULATION
     // =============================================================================
-    public final Translation3d SHOOTER_LAUNCH_OFFSET = new Translation3d(Units.inchesToMeters(-10.625), 0, Units.inchesToMeters(8));
+    public final Translation3d SHOOTER_LAUNCH_OFFSET =
+            new Translation3d(Units.inchesToMeters(10.625), 0, Units.inchesToMeters(8));
     public final double SECONDS_PER_SHOT = 1.0 / 15.0; // balls per second
 
     // Flywheel load calculation:

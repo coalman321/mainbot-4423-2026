@@ -4,25 +4,24 @@
 
 package frc.robot;
 
+import com.marswars.auto.Auto;
+import com.marswars.auto.AutoManager;
 import com.marswars.geometry.AllianceFlipUtil;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
-import frc.robot.lib2026.FieldConstants;
-import frc.robot.lib2026.FieldRegions;
-import frc.robot.subsystems.shooter.ShooterConstants.ShooterStates;
 import frc.robot.autos.CenterScoreDepotClimb;
 import frc.robot.autos.LeftScoreDepotClimb;
 import frc.robot.autos.RightScoreOutpostClimb;
+import frc.robot.lib2026.FieldConstants;
+import frc.robot.lib2026.FieldRegions;
+import frc.robot.subsystems.shooter.ShooterConstants.ShooterStates;
 import frc.robot.subsystems.shooter.ShooterSubsystem;
 import frc.robot.subsystems.swerve.SwerveConstants;
 import frc.robot.subsystems.swerve.SwerveConstants.SwerveStates;
 import frc.robot.subsystems.swerve.SwerveSubsystem;
 import java.util.Optional;
-
-import com.marswars.auto.Auto;
-import com.marswars.auto.AutoManager;
 
 public class Robot extends TimedRobot {
 
@@ -79,7 +78,7 @@ public class Robot extends TimedRobot {
     @Override
     public void autonomousInit() {
         Auto selected_auto = AutoManager.getInstance().getSelectedAuto();
-    CommandScheduler.getInstance().schedule(selected_auto);
+        CommandScheduler.getInstance().schedule(selected_auto);
     }
 
     @Override

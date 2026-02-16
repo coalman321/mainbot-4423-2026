@@ -76,7 +76,7 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                 CONSTANTS.TRACTION_EFF_SHOOTER,
                 (val) -> tractionEffShooter = val);
     }
-
+    
     @Override
     public void handleStateTransition(ShooterStates wanted) {
         Pose2d current_pose = LocalizationSubsystem.getInstance().getFieldPose(); // makes a varible for current pose to be used in checking field regions

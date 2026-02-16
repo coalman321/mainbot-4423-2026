@@ -12,6 +12,8 @@ import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import frc.robot.lib2026.FieldConstants;
 import frc.robot.lib2026.FieldRegions;
 import frc.robot.subsystems.shooter.ShooterConstants.ShooterStates;
+import frc.robot.autos.CenterScoreDepotClimb;
+import frc.robot.autos.LeftScoreDepotClimb;
 import frc.robot.autos.RightScoreOutpostClimb;
 import frc.robot.subsystems.shooter.ShooterSubsystem;
 import frc.robot.subsystems.swerve.SwerveConstants;
@@ -19,6 +21,7 @@ import frc.robot.subsystems.swerve.SwerveConstants.SwerveStates;
 import frc.robot.subsystems.swerve.SwerveSubsystem;
 import java.util.Optional;
 
+import com.marswars.auto.Auto;
 import com.marswars.auto.AutoManager;
 
 public class Robot extends TimedRobot {
@@ -34,6 +37,8 @@ public class Robot extends TimedRobot {
         OI.configureBindings();
 
         AutoManager.getInstance().registerAutos(new RightScoreOutpostClimb());
+        AutoManager.getInstance().registerAutos(new LeftScoreDepotClimb());
+        AutoManager.getInstance().registerAutos(new CenterScoreDepotClimb());
         AllianceFlipUtil.configureFieldGeometry(
                 FieldConstants.FIELD_SYMMETRY_TYPE, FieldConstants.FIELD_CENTER);
     }
@@ -72,7 +77,10 @@ public class Robot extends TimedRobot {
     }
 
     @Override
-    public void autonomousInit() {}
+    public void autonomousInit() {
+        Auto selected_auto = AutoManager.getInstance().getSelectedAuto();
+    CommandScheduler.getInstance().schedule(selected_auto);
+    }
 
     @Override
     public void autonomousPeriodic() {}

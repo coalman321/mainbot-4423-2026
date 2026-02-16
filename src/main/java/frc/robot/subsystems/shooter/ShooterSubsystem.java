@@ -30,19 +30,24 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
         return instance_;
     }
 
+    //creates mechs
     private RollerMech indexer_;
     private FlywheelMech flywheel_;
+    //creates trajectory
     private LaunchTrajectory trajectory;
+    //makes values to store the adjustments and current angle and speed
     private double shootingSpeed = 0.0;
     private double headingAngle = 0.0;
     private double headingAngleTotalAdj = 0.0;
     private double shootingSpeedTotalAdj = 0.0;
-    private boolean autoShoot = false;
-    private int wantedx;
     private double exitVelocity = 0.0;
+    //boolean to store auto shoot state
+    private boolean autoShoot = false;
+    // targets that can be updated depending on driverstaion color
     private Translation3d leftPassTarget = CONSTANTS.LEFT_PASS;
     private Translation3d rightPassTarget = CONSTANTS.RIGHT_PASS;
     private Translation3d hubTarget = CONSTANTS.HUB;
+   
     private double tractionEffShooter = 1;
    
 
@@ -63,7 +68,7 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                         CONSTANTS.SHOOTER_WHEEL_INERTIA,
                         CONSTANTS.SHOOTER_WHEEL_RADIUS_METERS);
         trajectory =
-                new LaunchTrajectory(
+                new LaunchTrajectory(getSubsystemKey(),
                         CONSTANTS.HUB, CONSTANTS.LAUNCH_HEIGHT, CONSTANTS.LAUNCH_ANGLE);
         trajectory.addVelocityPoint(3, 5);
         DogLog.tunable(
@@ -74,7 +79,7 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
 
     @Override
     public void handleStateTransition(ShooterStates wanted) {
-        Pose2d current_pose = LocalizationSubsystem.getInstance().getFieldPose();
+        Pose2d current_pose = LocalizationSubsystem.getInstance().getFieldPose(); // makes a varible for current pose to be used in checking field regions
         if (wanted == ShooterStates.IDLE) {
             system_state_ = ShooterStates.IDLE;
         } else if (wanted == ShooterStates.RELEASE_BALLS) {
@@ -89,13 +94,11 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
             system_state_ = ShooterStates.SPIN_UP;
         } else if (wanted == ShooterStates.SHOOT
                 && autoShoot
-                && FieldRegions.LEFT_PASS_REGION.contains(current_pose)
-                && checkNoShootDistance()) {
+                && FieldRegions.LEFT_PASS_REGION.contains(current_pose)) {
             system_state_ = ShooterStates.PASSING;
         } else if (wanted == ShooterStates.SHOOT
                 && autoShoot
-                && FieldRegions.RIGHT_PASS_REGION.contains(current_pose)
-                && checkNoShootDistance()) {
+                && FieldRegions.RIGHT_PASS_REGION.contains(current_pose)) {
             system_state_ = ShooterStates.PASSING;
         } else if (wanted == ShooterStates.SHOOT
                 && autoShoot
@@ -113,7 +116,7 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
 
     @Override
     public void updateLogic(double timestamp) {
-        Pose2d current_pose = LocalizationSubsystem.getInstance().getFieldPose();
+        Pose2d current_pose = LocalizationSubsystem.getInstance().getFieldPose(); // makes a varible for current pose to be used in checking field regions
         if (FieldRegions.LEFT_PASS_REGION.contains(current_pose)) {
             trajectory.setTarget(leftPassTarget);
         } else if (FieldRegions.RIGHT_PASS_REGION.contains(current_pose)) {
@@ -121,6 +124,7 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
         } else if (FieldRegions.ALLIANCE_ZONE.contains(current_pose)) {
             trajectory.setTarget(hubTarget);
         }
+        //Does trajectory calculations
         TrajectorySol solution = trajectory.getSolution(current_pose);
         headingAngle = solution.heading_angle;
         exitVelocity = solution.velocity;
@@ -130,7 +134,7 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                                 * 2.0
                                 / CONSTANTS.SHOOTER_WHEEL_RADIUS_METERS
                                 / tractionEffShooter;
-
+        //updates the wanted target angle to the swerve subsystem
         SwerveSubsystem.getInstance()
                 .setDesiredRotationLock(
                         Rotation2d.fromRadians(headingAngle + headingAngleTotalAdj));
@@ -144,25 +148,20 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                 }
                 break;
             case REDUCED_SPEED:
-                indexer_.setTargetDutyCycle(0);
+                indexer_.setTargetDutyCycle(CONSTANTS.INDEXER_DUTY_CYCLE_STORE);
                 flywheel_.setTargetDutyCycle(CONSTANTS.SHOOT_DUTY_CYCLE_REDUCED);
                 if (SwerveSubsystem.getInstance().getSystemState() == SwerveStates.FIELD_CENTRIC_ROTATION_LOCK) {
                     SwerveSubsystem.getInstance().setWantedState(SwerveStates.FIELD_CENTRIC);
                 }
                 break;
             case SPIN_UP:
-                indexer_.setTargetDutyCycle(0);
+                indexer_.setTargetDutyCycle(CONSTANTS.INDEXER_DUTY_CYCLE_STORE);
                 flywheel_.setTargetVelocity(shootingSpeed + shootingSpeedTotalAdj);
                 if (SwerveSubsystem.getInstance().getSystemState() == SwerveStates.FIELD_CENTRIC_ROTATION_LOCK) {
                     SwerveSubsystem.getInstance().setWantedState(SwerveStates.FIELD_CENTRIC);
                 }
                 break;
             case PASSING:
-                indexer_.setTargetDutyCycle(CONSTANTS.INDEXER_DUTY_CYCLE);
-                flywheel_.setTargetVelocity(shootingSpeed + shootingSpeedTotalAdj);
-                SwerveSubsystem.getInstance()
-                        .setWantedState(SwerveStates.FIELD_CENTRIC_ROTATION_LOCK);
-                break;
             case SCORING:
                 flywheel_.setTargetVelocity(shootingSpeed + shootingSpeedTotalAdj);
                 indexer_.setTargetDutyCycle(CONSTANTS.INDEXER_DUTY_CYCLE);
@@ -183,15 +182,10 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                 }
 
                 break;
-            case STORE_BALLS:
-                flywheel_.setTargetVelocity(shootingSpeed + shootingSpeedTotalAdj);
-                indexer_.setTargetDutyCycle(CONSTANTS.INDEXER_DUTY_CYCLE_DUMP);
-                if (SwerveSubsystem.getInstance().getSystemState() == SwerveStates.FIELD_CENTRIC_ROTATION_LOCK) {
-                    SwerveSubsystem.getInstance().setWantedState(SwerveStates.FIELD_CENTRIC);
-                }
             case PROFILE:
                 break; // does nothing
         }
+        //logs data
         DogLog.log(getSubsystemKey() + "TrajectorySolver/Valid", solution.valid);
         DogLog.log(
                 getSubsystemKey() + "TrajectorySolver/LaunchAngle",
@@ -212,58 +206,58 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                         .getFieldPose()
                         .getTranslation()
                         .getDistance(hubTarget.toTranslation2d()));
-        DogLog.tunable(getSubsystemKey() + "tractionEff", tractionEffShooter);
     }
-
+    //adds positive adjsutment to shooter target angle
     public void adjustAnglePos() {
         headingAngleTotalAdj = headingAngleTotalAdj + CONSTANTS.SHOOTER_ADJUSTMENTS_ANGLE;
         if (headingAngleTotalAdj > CONSTANTS.SHOOTER_ADJUSTMENTS_ANGLE_MAX) {
             headingAngleTotalAdj = CONSTANTS.SHOOTER_ADJUSTMENTS_ANGLE_MAX;
         }
     }
-
+    //adds negative adjustment to shooter angle
     public void adjustAngleNeg() {
         headingAngleTotalAdj = headingAngleTotalAdj - CONSTANTS.SHOOTER_ADJUSTMENTS_ANGLE;
         if (headingAngleTotalAdj < -CONSTANTS.SHOOTER_ADJUSTMENTS_ANGLE_MAX) {
             headingAngleTotalAdj = -CONSTANTS.SHOOTER_ADJUSTMENTS_ANGLE_MAX;
         }
     }
-
+    //adds positive adjustment to shooter speed
     public void adjustSpeedPos() {
         shootingSpeedTotalAdj = shootingSpeedTotalAdj + CONSTANTS.SHOOTER_ADJUSTMENTS_SPEED;
         if (shootingSpeedTotalAdj > CONSTANTS.SHOOTER_ADJUSTMENTS_SPEED_MAX) {
             shootingSpeedTotalAdj = CONSTANTS.SHOOTER_ADJUSTMENTS_SPEED_MAX;
         }
     }
-
+    //adds negative adjustment to shooter speed
     public void adjustSpeedNeg() {
         shootingSpeedTotalAdj = shootingSpeedTotalAdj + CONSTANTS.SHOOTER_ADJUSTMENTS_SPEED;
         if (shootingSpeedTotalAdj < -CONSTANTS.SHOOTER_ADJUSTMENTS_SPEED_MAX) {
             shootingSpeedTotalAdj = -CONSTANTS.SHOOTER_ADJUSTMENTS_SPEED_MAX;
         }
     }
-
+    //flips scoring targets depending on alliance side
     public void flipScroingTargets() {
         leftPassTarget = AllianceFlipUtil.apply(leftPassTarget);
         rightPassTarget = AllianceFlipUtil.apply(rightPassTarget);
         hubTarget = AllianceFlipUtil.apply(hubTarget);
     }
-
+    //sets auto shoot to inputed varible
     public void setAutoShoot(boolean condition) {
         autoShoot = condition;
     }
-
+    // gets launch velosity
     public double getLaunchVelocity() {
         return exitVelocity;
     }
-
+    //gets launch angle
     public double getLaunchAngle() {
         return CONSTANTS.LAUNCH_ANGLE;
     }
-
+    // In simulation applies load to flywheel
     public void applyLoadFromBall(double load_torque) {
         flywheel_.applyLoadTorque(load_torque);
     }
+    //checks distance from hub to see if fuel can score
     public boolean checkNoShootDistance() {
         return CONSTANTS.DISTANCE_FROM_HUB_TO_SCORE
                 < LocalizationSubsystem.getInstance()

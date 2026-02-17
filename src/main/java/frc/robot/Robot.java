@@ -10,6 +10,8 @@ import com.marswars.geometry.AllianceFlipUtil;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.TimedRobot;
+import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import frc.robot.autos.CenterScoreDepotClimb;
 import frc.robot.autos.LeftScoreDepotClimb;
@@ -32,6 +34,7 @@ public class Robot extends TimedRobot {
         // Load the subsystems
         robot_container_ = RobotContainer.getInstance();
 
+        ShooterSubsystem.getInstance().completeBind();
         // Configure External Interfaces
         OI.configureBindings();
 
@@ -43,7 +46,8 @@ public class Robot extends TimedRobot {
     }
 
     @Override
-    public void robotInit() {}
+    public void robotInit() {
+    }
 
     @Override
     public void robotPeriodic() {

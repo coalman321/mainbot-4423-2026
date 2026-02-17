@@ -15,6 +15,7 @@ import frc.robot.subsystems.swerve.SwerveSubsystem;
 public class RobotContainer extends SubsystemManager {
     private static RobotContainer instance;
 
+
     public static synchronized RobotContainer getInstance() {
         if (instance == null) {
             instance = new RobotContainer();
@@ -31,6 +32,7 @@ public class RobotContainer extends SubsystemManager {
         registerSubsystem(IntakeSubsystem.getInstance());
         registerSubsystem(ClimberSubsystem.getInstance());
         registerSubsystem(SimulationSubsystem.getInstance());
+
         // !!!!! LEAVE THESE LINES AS THE LAST LINE IN THE CONSTRUCTOR !!!!!!
         reset();
     }

@@ -13,6 +13,7 @@ import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation3d;
 import edu.wpi.first.math.util.Units;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.lib2026.FieldRegions;
 import frc.robot.subsystems.localization.LocalizationSubsystem;
 import frc.robot.subsystems.shooter.ShooterConstants.ShooterStates;
@@ -20,6 +21,9 @@ import frc.robot.subsystems.swerve.SwerveConstants.SwerveStates;
 import frc.robot.subsystems.swerve.SwerveSubsystem;
 import java.util.Arrays;
 import java.util.List;
+
+import edu.wpi.first.wpilibj.DataLogManager;
+import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 
 public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstants> {
     private static ShooterSubsystem instance_ = null;
@@ -35,6 +39,8 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
     private RollerMech indexer_;
     private FlywheelMech flywheel_;
     // creates trajectory
+    private LaunchTrajectory trajectory_long_range;
+    private LaunchTrajectory trajectory_short_range;
     private LaunchTrajectory trajectory;
     // makes values to store the adjustments and current angle and speed
     private double shootingSpeed = 0.0;
@@ -51,8 +57,19 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
 
     private double tractionEffShooter = 1;
 
+    private SendableChooser<Double> selectedAngleOfShooter;
+
+    public void completeBind(){
+        selectedAngleOfShooter.onChange(this::selectTrajectory);
+        SmartDashboard.putData("Angle Of Shooter", selectedAngleOfShooter);
+    }
+
+
     public ShooterSubsystem() {
         super(ShooterStates.IDLE, new ShooterConstants());
+        selectedAngleOfShooter = new SendableChooser<Double>();
+        selectedAngleOfShooter.setDefaultOption("Scoring (70)", 70.0);
+        selectedAngleOfShooter.addOption("Passing 2 (50)", 50.0);
         indexer_ =
                 new RollerMech(
                         getSubsystemKey(),
@@ -67,17 +84,29 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                         CONSTANTS.SHOOTER_GEAR_RATIO,
                         CONSTANTS.SHOOTER_WHEEL_INERTIA,
                         CONSTANTS.SHOOTER_WHEEL_RADIUS_METERS);
-        trajectory =
+        trajectory_long_range =
                 new LaunchTrajectory(
                         getSubsystemKey(),
                         CONSTANTS.HUB,
                         CONSTANTS.LAUNCH_HEIGHT,
-                        CONSTANTS.LAUNCH_ANGLE);
-        trajectory.addVelocityPoint(3, 5);
+                        CONSTANTS.LAUNCH_ANGLE_LONG);
+        trajectory_short_range =
+                new LaunchTrajectory(
+                        getSubsystemKey(),
+                        CONSTANTS.HUB,
+                        CONSTANTS.LAUNCH_HEIGHT,
+                        CONSTANTS.LAUNCH_ANGLE_SHORT);
+        trajectory_short_range.addVelocityPoint(3, 5);
+        trajectory_long_range.addVelocityPoint(3, 5);
+        trajectory = trajectory_short_range;
+
         DogLog.tunable(
                 getSubsystemKey() + "Flywheel/EffFactor",
                 CONSTANTS.TRACTION_EFF_SHOOTER,
                 (val) -> tractionEffShooter = val);
+        
+
+        
     }
 
     @Override
@@ -149,6 +178,8 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
         } else if (FieldRegions.ALLIANCE_ZONE.contains(current_pose)) {
             trajectory.setTarget(hubTarget);
         }
+
+        
         // Does trajectory calculations
         TrajectorySol solution = trajectory.getSolution(current_pose);
         headingAngle = solution.heading_angle;
@@ -295,7 +326,7 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
 
     // gets launch angle
     public double getLaunchAngle() {
-        return CONSTANTS.LAUNCH_ANGLE;
+        return trajectory.getFixedAngle();
     }
 
     // In simulation applies load to flywheel
@@ -310,6 +341,16 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                         .getFieldPose()
                         .getTranslation()
                         .getDistance(hubTarget.toTranslation2d());
+    }
+    private void selectTrajectory(double angle){
+        if(angle == 70){
+            trajectory = trajectory_short_range;
+            DataLogManager.log("changed shooting angle to 70");
+        }else{
+            trajectory = trajectory_long_range;
+            DataLogManager.log("changed shooting angle to 50");
+        }
+    
     }
 
     @Override

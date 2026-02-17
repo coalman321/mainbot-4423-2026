@@ -48,7 +48,8 @@ public class ShooterConstants extends MwConstants {
     public final Translation3d RIGHT_PASS = new Translation3d(3.06, 1.617, 0);
     public final Translation3d LEFT_PASS = new Translation3d(2.993, 5.838, 0);
     public final double LAUNCH_HEIGHT = 0.2;
-    public final double LAUNCH_ANGLE = Units.degreesToRadians(70);
+    public final double LAUNCH_ANGLE_LONG = Units.degreesToRadians(50);
+    public final double LAUNCH_ANGLE_SHORT = Units.degreesToRadians(70);
 
     public final double DISTANCE_FROM_HUB_TO_SCORE = 2.0;
 

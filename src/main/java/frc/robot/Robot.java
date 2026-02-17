@@ -38,6 +38,8 @@ public class Robot extends TimedRobot {
 
         // run the main robot loop for each subsystem
         robot_container_.doControlLoop();
+        OI.isHubActive();
+        
     }
 
     @Override

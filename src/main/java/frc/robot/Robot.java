@@ -4,20 +4,19 @@
 
 package frc.robot;
 
-import com.marswars.auto.Auto;
 import com.marswars.auto.AutoManager;
 import com.marswars.geometry.AllianceFlipUtil;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.TimedRobot;
-import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
-import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import frc.robot.autos.CenterScoreDepotClimb;
 import frc.robot.autos.LeftScoreDepotClimb;
 import frc.robot.autos.RightScoreOutpostClimb;
 import frc.robot.lib2026.FieldConstants;
 import frc.robot.lib2026.FieldRegions;
+import frc.robot.subsystems.climber.ClimberConstants.ClimberStates;
+import frc.robot.subsystems.climber.ClimberSubsystem;
 import frc.robot.subsystems.shooter.ShooterConstants.ShooterStates;
 import frc.robot.subsystems.shooter.ShooterSubsystem;
 import frc.robot.subsystems.swerve.SwerveConstants;
@@ -46,8 +45,7 @@ public class Robot extends TimedRobot {
     }
 
     @Override
-    public void robotInit() {
-    }
+    public void robotInit() {}
 
     @Override
     public void robotPeriodic() {
@@ -81,8 +79,7 @@ public class Robot extends TimedRobot {
 
     @Override
     public void autonomousInit() {
-        Auto selected_auto = AutoManager.getInstance().getSelectedAuto();
-        CommandScheduler.getInstance().schedule(selected_auto);
+        ClimberSubsystem.getInstance().setWantedState(ClimberStates.READY);
     }
 
     @Override
@@ -95,6 +92,7 @@ public class Robot extends TimedRobot {
     public void teleopInit() {
         CommandScheduler.getInstance().cancelAll();
         SwerveSubsystem.getInstance().setWantedState(SwerveStates.FIELD_CENTRIC);
+        ClimberSubsystem.getInstance().setWantedState(ClimberStates.READY);
     }
 
     @Override
@@ -104,6 +102,7 @@ public class Robot extends TimedRobot {
     public void testInit() {
         CommandScheduler.getInstance().cancelAll();
         ShooterSubsystem.getInstance().setWantedState(ShooterStates.PROFILE);
+        ClimberSubsystem.getInstance().setWantedState(ClimberStates.PROFILE);
     }
 
     @Override

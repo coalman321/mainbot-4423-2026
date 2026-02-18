@@ -13,6 +13,8 @@ import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation3d;
 import edu.wpi.first.math.util.Units;
+import edu.wpi.first.wpilibj.DataLogManager;
+import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.lib2026.FieldRegions;
 import frc.robot.subsystems.localization.LocalizationSubsystem;
@@ -21,9 +23,6 @@ import frc.robot.subsystems.swerve.SwerveConstants.SwerveStates;
 import frc.robot.subsystems.swerve.SwerveSubsystem;
 import java.util.Arrays;
 import java.util.List;
-
-import edu.wpi.first.wpilibj.DataLogManager;
-import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 
 public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstants> {
     private static ShooterSubsystem instance_ = null;
@@ -59,11 +58,10 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
 
     private SendableChooser<Double> selectedAngleOfShooter;
 
-    public void completeBind(){
+    public void completeBind() {
         selectedAngleOfShooter.onChange(this::selectTrajectory);
         SmartDashboard.putData("Angle Of Shooter", selectedAngleOfShooter);
     }
-
 
     public ShooterSubsystem() {
         super(ShooterStates.IDLE, new ShooterConstants());
@@ -104,9 +102,6 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                 getSubsystemKey() + "Flywheel/EffFactor",
                 CONSTANTS.TRACTION_EFF_SHOOTER,
                 (val) -> tractionEffShooter = val);
-        
-
-        
     }
 
     @Override
@@ -127,38 +122,51 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                         || flywheel_.getCurrentVelocity()
                                 > shootingSpeed + CONSTANTS.SHOOTING_SPEED_MINIMUM_VELOCITY)) {
             system_state_ = ShooterStates.SPIN_UP;
-        
+
         } else if (wanted == ShooterStates.SHOOT
                 && autoShoot
                 && FieldRegions.LEFT_PASS_REGION.contains(current_pose)) {
-            if(MathUtil.isNear(headingAngle, current_pose.getRotation().getRadians(), CONSTANTS.HEADING_ANGLE_TOLERANCE) == false){
+            if (MathUtil.isNear(
+                            headingAngle,
+                            current_pose.getRotation().getRadians(),
+                            CONSTANTS.HEADING_ANGLE_TOLERANCE)
+                    == false) {
                 system_state_ = ShooterStates.AIMING;
-            }else{
+            } else {
                 system_state_ = ShooterStates.PASSING;
             }
-            
+
         } else if (wanted == ShooterStates.SHOOT
                 && autoShoot
                 && FieldRegions.RIGHT_PASS_REGION.contains(current_pose)) {
-            if(MathUtil.isNear(headingAngle, current_pose.getRotation().getRadians(), CONSTANTS.HEADING_ANGLE_TOLERANCE) == false){
+            if (MathUtil.isNear(
+                            headingAngle,
+                            current_pose.getRotation().getRadians(),
+                            CONSTANTS.HEADING_ANGLE_TOLERANCE)
+                    == false) {
                 system_state_ = ShooterStates.AIMING;
-            }else{
+            } else {
                 system_state_ = ShooterStates.PASSING;
             }
-            
+
         } else if (wanted == ShooterStates.SHOOT
                 && autoShoot
                 && FieldRegions.ALLIANCE_ZONE.contains(current_pose)
                 && checkNoShootDistance()) {
-            if(MathUtil.isNear(headingAngle, current_pose.getRotation().getRadians(), CONSTANTS.HEADING_ANGLE_TOLERANCE) == false){
+            if (MathUtil.isNear(
+                            headingAngle,
+                            current_pose.getRotation().getRadians(),
+                            CONSTANTS.HEADING_ANGLE_TOLERANCE)
+                    == false) {
                 system_state_ = ShooterStates.AIMING;
-            }else{
+            } else {
                 system_state_ = ShooterStates.SCORING;
             }
-            
+
         } else if (wanted == ShooterStates.SHOOT
                 && shootingSpeed - CONSTANTS.SHOOTING_SPEED_MINIMUM_VELOCITY
-                        < flywheel_.getCurrentVelocity() && checkNoShootDistance()) {
+                        < flywheel_.getCurrentVelocity()
+                && checkNoShootDistance()) {
             system_state_ = ShooterStates.SHOOT;
         } else {
             system_state_ = ShooterStates.SPIN_UP;
@@ -179,7 +187,6 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
             trajectory.setTarget(hubTarget);
         }
 
-        
         // Does trajectory calculations
         TrajectorySol solution = trajectory.getSolution(current_pose);
         headingAngle = solution.heading_angle;
@@ -342,15 +349,15 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                         .getTranslation()
                         .getDistance(hubTarget.toTranslation2d());
     }
-    private void selectTrajectory(double angle){
-        if(angle == 70){
+
+    private void selectTrajectory(double angle) {
+        if (angle == 70) {
             trajectory = trajectory_short_range;
             DataLogManager.log("changed shooting angle to 70");
-        }else{
+        } else {
             trajectory = trajectory_long_range;
             DataLogManager.log("changed shooting angle to 50");
         }
-    
     }
 
     @Override

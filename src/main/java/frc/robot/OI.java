@@ -42,7 +42,6 @@ public abstract class OI {
         driver_controller_.povUp().onTrue(ShooterCommands.AdjustSpeedPos());
         driver_controller_.povLeft().onTrue(ShooterCommands.AdjustAngleNeg());
         driver_controller_.povRight().onTrue(ShooterCommands.AdjustSpeedPos());
-        driver_controller_.start().onTrue(ClimberCommands.deployClimber());
         driver_controller_
                 .x()
                 .toggleOnTrue(

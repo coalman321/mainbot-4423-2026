@@ -65,6 +65,7 @@ public class RightScoreOutpostClimb extends Auto {
                                                 .setWantedState(SwerveStates.FIELD_CENTRIC))
                         .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
                         .withTimeout(2),
+                new WaitCommand(1),
 
                 // moves to outpost scoring
 
@@ -86,7 +87,7 @@ public class RightScoreOutpostClimb extends Auto {
                 // scores in outpost scoring
                 Commands.runOnce(
                         () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SHOOT)),
-                new WaitCommand(3),
+                new WaitCommand(2.5),
                 Commands.runOnce(
                         () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP)),
                 Commands.runOnce(

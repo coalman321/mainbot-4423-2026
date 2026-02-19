@@ -66,8 +66,8 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
     public ShooterSubsystem() {
         super(ShooterStates.IDLE, new ShooterConstants());
         selectedAngleOfShooter = new SendableChooser<Double>();
-        selectedAngleOfShooter.setDefaultOption("Scoring (70)", 70.0);
-        selectedAngleOfShooter.addOption("Passing 2 (50)", 50.0);
+        selectedAngleOfShooter.setDefaultOption("Scoring (55)", 55.0);
+        selectedAngleOfShooter.addOption("Passing 2 (45)", 45.0);
         indexer_ =
                 new RollerMech(
                         getSubsystemKey(),

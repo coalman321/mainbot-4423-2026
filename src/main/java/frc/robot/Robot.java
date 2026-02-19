@@ -4,6 +4,7 @@
 
 package frc.robot;
 
+import com.marswars.auto.Auto;
 import com.marswars.auto.AutoManager;
 import com.marswars.geometry.AllianceFlipUtil;
 import edu.wpi.first.wpilibj.DriverStation;
@@ -80,6 +81,8 @@ public class Robot extends TimedRobot {
     @Override
     public void autonomousInit() {
         ClimberSubsystem.getInstance().setWantedState(ClimberStates.READY);
+        Auto selected_auto = AutoManager.getInstance().getSelectedAuto();
+        CommandScheduler.getInstance().schedule(selected_auto);
     }
 
     @Override

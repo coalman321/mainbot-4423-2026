@@ -7,7 +7,11 @@ import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import frc.robot.subsystems.climber.ClimberConstants.ClimberStates;
+import frc.robot.subsystems.intake.IntakeSubsystem;
+import frc.robot.subsystems.intake.IntakeConstants.IntakeStates;
 import frc.robot.subsystems.shooter.ShooterConstants.ShooterStates;
+import frc.robot.subsystems.swerve.SwerveSubsystem;
+import frc.robot.subsystems.swerve.SwerveConstants.SwerveStates;
 import frc.robot.subsystems.shooter.ShooterSubsystem;
 import java.util.Arrays;
 import java.util.List;
@@ -85,7 +89,7 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
 
                 climber_mech_.setTargetPositionWithFF(CONSTANTS.CLIMB_TARGET_ANGLE_RAD,
                         CONSTANTS.CLIMBER_VOLTAGE_FF);
-                cancelShooterOutput();
+                cancelSubsystemOutput();
                 break;
 
             case PROFILE:
@@ -148,13 +152,14 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
     }
 
     /**
-     * Cancels shooter output if the climber is climbing up, to prevent the shooter
+     * Cancels other subsystems' outputs if the climber is climbing up, to prevent other motors
      * from applying
      * torque to the climber and causing instability
      */
-    public void cancelShooterOutput() {
+    public void cancelSubsystemOutput() {
         if (system_state_ == ClimberStates.CLIMBING_UP) {
             ShooterSubsystem.getInstance().setWantedState(ShooterStates.IDLE);
+            IntakeSubsystem.getInstance().setWantedState(IntakeStates.IDLE);
         }
     }
 

@@ -36,7 +36,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
-
 public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> {
 
     private static SwerveSubsystem instance_ = null;
@@ -152,12 +151,14 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
                         .withSteerRequestType(SteerControlMode.CLOSED_LOOP);
 
         TunablePid.create(getSubsystemKey() + "TractorBeam/Gains", tractor_beam_controller_);
-        //TunablePid.create(
-           //     getSubsystemKey() + "ChoreoPath/Translation/Gains",
-            //    choreo_x_controller_,
-              //  choreo_y_controller_);
-        TunablePid.create(getSubsystemKey() + "ChoreoPath/Translation/Gains/x", choreo_x_controller_);
-        TunablePid.create(getSubsystemKey() + "ChoreoPath/Translation/Gains/y", choreo_y_controller_);
+        // TunablePid.create(
+        //     getSubsystemKey() + "ChoreoPath/Translation/Gains",
+        //    choreo_x_controller_,
+        //  choreo_y_controller_);
+        TunablePid.create(
+                getSubsystemKey() + "ChoreoPath/Translation/Gains/x", choreo_x_controller_);
+        TunablePid.create(
+                getSubsystemKey() + "ChoreoPath/Translation/Gains/y", choreo_y_controller_);
         TunablePid.create(
                 getSubsystemKey() + "ChoreoPath/Rotation/Gains", choreo_theta_controller_);
         TunablePid.create(

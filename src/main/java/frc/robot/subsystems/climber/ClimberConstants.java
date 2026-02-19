@@ -40,7 +40,7 @@ public class ClimberConstants extends MwConstants {
             Units.degreesToRadians(180 - CLIMB_TARGET_ANGLE_HUMAN);
     public final double STOWED_ANGLE_RAD = Units.degreesToRadians(180 - STOWED_ANGLE_HUMAN);
 
-    public final double CLIMBER_VOLTAGE_FF = 3.0;
+    public final double CLIMBER_VOLTAGE_FF = 0.0;
 
     // Climber tolerances
     public final double READY_TOLERANCE_RAD = Units.degreesToRadians(2.0);
@@ -48,8 +48,8 @@ public class ClimberConstants extends MwConstants {
 
     public final SlotConfigs CLIMBER_POSITION_GAINS =
             new SlotConfigs()
-                    .withKP(0.0)
-                    .withKI(0.0)
+                    .withKP(10.0)
+                    .withKI(5.0)
                     .withKD(0.0)
                     .withKS(0.0)
                     .withKV(0.0)

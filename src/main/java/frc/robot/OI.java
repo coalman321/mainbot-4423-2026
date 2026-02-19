@@ -52,7 +52,8 @@ public abstract class OI {
         SmartDashboard.putData(
                 "Zero Yaw", SwerveSubsystem.getInstance().zeroGyroYaw().ignoringDisable(true));
         SmartDashboard.putData(
-                "Zero Climber Angle", ClimberSubsystem.getInstance().zeroClimberAngle().ignoringDisable(true));
+                "Zero Climber Angle",
+                ClimberSubsystem.getInstance().zeroClimberAngle().ignoringDisable(true));
         // driver_controller_.a().whileTrue(Commands.startEnd(() ->
         // Superstructure.getInstance().requestMove(Targets.L3), () ->
         // Superstructure.getInstance().requestMove(Targets.CORAL_INTAKE)));

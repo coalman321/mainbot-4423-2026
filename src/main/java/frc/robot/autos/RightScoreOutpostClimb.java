@@ -3,11 +3,9 @@ package frc.robot.autos;
 import com.marswars.auto.Auto;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.WaitCommand;
-import frc.robot.subsystems.intake.IntakeConstants.IntakeStates;
 import frc.robot.subsystems.intake.IntakeCommands;
-import frc.robot.subsystems.intake.IntakeSubsystem;
-import frc.robot.subsystems.shooter.ShooterConstants.ShooterStates;
 import frc.robot.subsystems.shooter.ShooterCommands;
+import frc.robot.subsystems.shooter.ShooterConstants.ShooterStates;
 import frc.robot.subsystems.shooter.ShooterSubsystem;
 import frc.robot.subsystems.swerve.SwerveConstants.SwerveStates;
 import frc.robot.subsystems.swerve.SwerveSubsystem;
@@ -27,7 +25,7 @@ public class RightScoreOutpostClimb extends Auto {
 
                 // goes into scoring begging spot
                 ShooterCommands.setSpinup(),
-                 IntakeCommands.setIntakeStatePickup(),
+                IntakeCommands.setIntakeStatePickup(),
                 Commands.runOnce(
                         () ->
                                 SwerveSubsystem.getInstance()
@@ -38,7 +36,7 @@ public class RightScoreOutpostClimb extends Auto {
                                         SwerveSubsystem.getInstance()
                                                 .setWantedState(SwerveStates.CHOREO_PATH),
                                 () ->
-                                        SwerveSubsystem.getInstance( )
+                                        SwerveSubsystem.getInstance()
                                                 .setWantedState(SwerveStates.FIELD_CENTRIC))
                         .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
                         .withTimeout(2),

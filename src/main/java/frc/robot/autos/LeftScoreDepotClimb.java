@@ -4,8 +4,6 @@ import com.marswars.auto.Auto;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.WaitCommand;
 import frc.robot.subsystems.intake.IntakeCommands;
-import frc.robot.subsystems.intake.IntakeConstants.IntakeStates;
-import frc.robot.subsystems.intake.IntakeSubsystem;
 import frc.robot.subsystems.shooter.ShooterCommands;
 import frc.robot.subsystems.shooter.ShooterConstants.ShooterStates;
 import frc.robot.subsystems.shooter.ShooterSubsystem;
@@ -27,7 +25,7 @@ public class LeftScoreDepotClimb extends Auto {
 
                 // goes into scoring begging spot
                 ShooterCommands.setSpinup(),
-                 IntakeCommands.setIntakeStatePickup(),
+                IntakeCommands.setIntakeStatePickup(),
                 Commands.runOnce(
                         () ->
                                 SwerveSubsystem.getInstance()
@@ -44,7 +42,7 @@ public class LeftScoreDepotClimb extends Auto {
                         .withTimeout(2),
 
                 // scores after pullout
-                                Commands.runOnce(() -> ShooterSubsystem.getInstance().setAutoShoot(true)),
+                Commands.runOnce(() -> ShooterSubsystem.getInstance().setAutoShoot(true)),
                 Commands.runOnce(
                         () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SHOOT)),
                 new WaitCommand(2),

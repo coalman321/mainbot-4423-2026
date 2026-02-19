@@ -3,15 +3,14 @@ package frc.robot.subsystems.climber;
 import com.marswars.mechanisms.ArmMech;
 import com.marswars.subsystem.MwSubsystem;
 import com.marswars.subsystem.SubsystemIoBase;
+import dev.doglog.DogLog;
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import frc.robot.subsystems.climber.ClimberConstants.ClimberStates;
-import frc.robot.subsystems.intake.IntakeSubsystem;
 import frc.robot.subsystems.intake.IntakeConstants.IntakeStates;
+import frc.robot.subsystems.intake.IntakeSubsystem;
 import frc.robot.subsystems.shooter.ShooterConstants.ShooterStates;
-import frc.robot.subsystems.swerve.SwerveSubsystem;
-import frc.robot.subsystems.swerve.SwerveConstants.SwerveStates;
 import frc.robot.subsystems.shooter.ShooterSubsystem;
 import java.util.Arrays;
 import java.util.List;
@@ -29,17 +28,25 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
 
     private final ArmMech climber_mech_;
 
+    private double feed_forward = 0.0;
+
     private ClimberSubsystem() {
         super(ClimberStates.IDLE, new ClimberConstants());
 
-        climber_mech_ = new ArmMech(
-                getSubsystemKey(),
-                List.of(CONSTANTS.CLIMBER_MOTOR_CONFIG),
-                CONSTANTS.CLIMBER_GEAR_RATIO,
-                CONSTANTS.ARM_LENGTH_METERS,
-                CONSTANTS.ARM_MASS_KG,
-                CONSTANTS.MIN_ANGLE_RAD,
-                CONSTANTS.MAX_ANGLE_RAD);
+        climber_mech_ =
+                new ArmMech(
+                        getSubsystemKey(),
+                        List.of(CONSTANTS.CLIMBER_MOTOR_CONFIG),
+                        CONSTANTS.CLIMBER_GEAR_RATIO,
+                        CONSTANTS.ARM_LENGTH_METERS,
+                        CONSTANTS.ARM_MASS_KG,
+                        CONSTANTS.MIN_ANGLE_RAD,
+                        CONSTANTS.MAX_ANGLE_RAD);
+
+        DogLog.tunable(
+                getSubsystemKey() + "Climber/EffFactor",
+                CONSTANTS.CLIMBER_VOLTAGE_FF,
+                (val) -> feed_forward = val);
     }
 
     // ============================================================
@@ -87,8 +94,8 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
             case CLIMBING_UP:
                 // climber_mech_.setTargetPosition(CONSTANTS.CLIMB_TARGET_ANGLE_RAD);
 
-                climber_mech_.setTargetPositionWithFF(CONSTANTS.CLIMB_TARGET_ANGLE_RAD,
-                        CONSTANTS.CLIMBER_VOLTAGE_FF);
+                climber_mech_.setTargetPositionWithFF(
+                        CONSTANTS.CLIMB_TARGET_ANGLE_RAD, feed_forward);
                 cancelSubsystemOutput();
                 break;
 
@@ -118,8 +125,7 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
     }
 
     /**
-     * Checks if the climber is in position to start climbing (i.e. at the ready
-     * position)
+     * Checks if the climber is in position to start climbing (i.e. at the ready position)
      *
      * @return true if the climber is at the ready position, false otherwise
      */
@@ -152,9 +158,8 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
     }
 
     /**
-     * Cancels other subsystems' outputs if the climber is climbing up, to prevent other motors
-     * from applying
-     * torque to the climber and causing instability
+     * Cancels other subsystems' outputs if the climber is climbing up, to prevent other motors from
+     * applying torque to the climber and causing instability
      */
     public void cancelSubsystemOutput() {
         if (system_state_ == ClimberStates.CLIMBING_UP) {
@@ -164,9 +169,8 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
     }
 
     /**
-     * Zeros the climber angle by setting the current position of the climber mech
-     * to 0
-     * 
+     * Zeros the climber angle by setting the current position of the climber mech to 0
+     *
      * @return a command that zeros the climber angle
      */
     public Command zeroClimberAngle() {

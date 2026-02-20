@@ -3,6 +3,7 @@ package frc.robot.autos;
 import com.marswars.auto.Auto;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.WaitCommand;
+import frc.robot.subsystems.climber.ClimberCommands;
 import frc.robot.subsystems.intake.IntakeCommands;
 import frc.robot.subsystems.shooter.ShooterCommands;
 import frc.robot.subsystems.shooter.ShooterConstants.ShooterStates;
@@ -85,7 +86,9 @@ public class CenterScoreDepotClimb extends Auto {
 
                 Commands.runOnce(
                         () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SHOOT)),
-                new WaitCommand(3),
+                new WaitCommand(2.5),
+                Commands.runOnce(() -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP)),
+
                 Commands.runOnce(
                         () ->
                                 SwerveSubsystem.getInstance()
@@ -99,7 +102,8 @@ public class CenterScoreDepotClimb extends Auto {
                                         SwerveSubsystem.getInstance()
                                                 .setWantedState(SwerveStates.FIELD_CENTRIC))
                         .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
-                        .withTimeout(2));
+                        .withTimeout(2),
+                ClimberCommands.toggleClimb());
 
         // NEED TO ADD CLIMB COMMAND
 

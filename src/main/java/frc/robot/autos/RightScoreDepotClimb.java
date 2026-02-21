@@ -55,8 +55,7 @@ public class RightScoreDepotClimb extends Auto {
                         () ->
                                 SwerveSubsystem.getInstance()
                                         .setDesiredChoreoTrajectory(
-                                                getTrajectory(
-                                                        ChoreoTraj.RightScoreDepot.name()))),
+                                                getTrajectory(ChoreoTraj.RightScoreDepot.name()))),
                 Commands.startEnd(
                                 () ->
                                         SwerveSubsystem.getInstance()
@@ -95,8 +94,7 @@ public class RightScoreDepotClimb extends Auto {
                         () ->
                                 SwerveSubsystem.getInstance()
                                         .setDesiredChoreoTrajectory(
-                                                getTrajectory(
-                                                        ChoreoTraj.DepotScoreClimb1.name()))),
+                                                getTrajectory(ChoreoTraj.DepotScoreClimb1.name()))),
                 Commands.startEnd(
                                 () ->
                                         SwerveSubsystem.getInstance()

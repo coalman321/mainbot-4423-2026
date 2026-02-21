@@ -316,6 +316,7 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
             shootingSpeedTotalAdj = CONSTANTS.SHOOTER_ADJUSTMENTS_SPEED_MAX;
         }
     }
+
     // adds negative adjustment to shooter speed
     public void adjustSpeedNeg() {
         shootingSpeedTotalAdj = shootingSpeedTotalAdj - CONSTANTS.SHOOTER_ADJUSTMENTS_SPEED;

@@ -55,8 +55,7 @@ public class LeftScoreOutpostClimb extends Auto {
                         () ->
                                 SwerveSubsystem.getInstance()
                                         .setDesiredChoreoTrajectory(
-                                                getTrajectory(
-                                                        ChoreoTraj.LeftScoreOutpost.name()))),
+                                                getTrajectory(ChoreoTraj.LeftScoreOutpost.name()))),
                 Commands.startEnd(
                                 () ->
                                         SwerveSubsystem.getInstance()

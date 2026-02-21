@@ -3,7 +3,6 @@ package frc.robot.autos;
 import com.marswars.auto.Auto;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.WaitCommand;
-import frc.robot.subsystems.climber.ClimberCommands;
 import frc.robot.subsystems.intake.IntakeCommands;
 import frc.robot.subsystems.shooter.ShooterCommands;
 import frc.robot.subsystems.shooter.ShooterConstants.ShooterStates;
@@ -54,8 +53,7 @@ public class LeftScoreOutpost extends Auto {
                         () ->
                                 SwerveSubsystem.getInstance()
                                         .setDesiredChoreoTrajectory(
-                                                getTrajectory(
-                                                        ChoreoTraj.LeftScoreOutpost.name()))),
+                                                getTrajectory(ChoreoTraj.LeftScoreOutpost.name()))),
                 Commands.startEnd(
                                 () ->
                                         SwerveSubsystem.getInstance()
@@ -89,6 +87,8 @@ public class LeftScoreOutpost extends Auto {
                         () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SHOOT)),
                 new WaitCommand(2.5),
                 Commands.runOnce(
-                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP)));
+                        () ->
+                                ShooterSubsystem.getInstance()
+                                        .setWantedState(ShooterStates.SPIN_UP)));
     }
 }

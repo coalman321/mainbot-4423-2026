@@ -1,8 +1,6 @@
 package frc.robot.autos;
 
 import com.marswars.auto.Auto;
-
-import choreo.Choreo;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.WaitCommand;
 import frc.robot.subsystems.climber.ClimberCommands;
@@ -91,10 +89,7 @@ public class LeftScoreMiddlePass extends Auto {
                         () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SHOOT)),
                 new WaitCommand(3),
                 Commands.runOnce(
-                        () ->
-                                ShooterSubsystem.getInstance()
-                                        .setWantedState(ShooterStates.SPIN_UP)),
-
+                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP)),
                 Commands.runOnce(
                         () ->
                                 SwerveSubsystem.getInstance()
@@ -115,14 +110,13 @@ public class LeftScoreMiddlePass extends Auto {
                         () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SHOOT)),
                 new WaitCommand(3),
                 Commands.runOnce(
-                        () ->
-                                ShooterSubsystem.getInstance()
-                                        .setWantedState(ShooterStates.SPIN_UP)),
-                 Commands.runOnce(
+                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP)),
+                Commands.runOnce(
                         () ->
                                 SwerveSubsystem.getInstance()
                                         .setDesiredChoreoTrajectory(
-                                                getTrajectory(ChoreoTraj.MiddleShoot2Climb.name()))),
+                                                getTrajectory(
+                                                        ChoreoTraj.MiddleShoot2Climb.name()))),
                 Commands.startEnd(
                                 () ->
                                         SwerveSubsystem.getInstance()
@@ -138,4 +132,3 @@ public class LeftScoreMiddlePass extends Auto {
 
     }
 }
-

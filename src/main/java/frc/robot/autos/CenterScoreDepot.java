@@ -62,6 +62,7 @@ public class CenterScoreDepot extends Auto {
                                                 .setWantedState(SwerveStates.FIELD_CENTRIC))
                         .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
                         .withTimeout(2),
+                new WaitCommand(2),
 
                 // moves to outpost scoring
 

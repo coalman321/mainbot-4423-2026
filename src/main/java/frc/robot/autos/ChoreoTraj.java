@@ -90,9 +90,9 @@ public record ChoreoTraj(
 	public static final ChoreoTraj MiddleScoreOutpost = new ChoreoTraj(
 	    "MiddleScoreOutpost",
 	    OptionalInt.empty(),
-	    1.46547,
+	    1.48771,
 	    new Pose2d(2.271, 3.985, Rotation2d.fromRadians(0)),
-	    new Pose2d(0.499, 0.627, Rotation2d.fromRadians(3.142))
+	    new Pose2d(0.224, 0.8, Rotation2d.fromRadians(3.142))
 	);
 	public static final ChoreoTraj OutpostClimb = new ChoreoTraj(
 	    "OutpostClimb",

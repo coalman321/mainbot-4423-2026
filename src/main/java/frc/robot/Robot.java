@@ -17,6 +17,8 @@ import frc.robot.autos.CenterScoreOutpostClimb;
 import frc.robot.autos.LeftScoreDepot;
 import frc.robot.autos.LeftScoreDepotClimb;
 import frc.robot.autos.LeftScoreOutpost;
+import frc.robot.autos.RightScoreDepot;
+import frc.robot.autos.RightScoreDepotClimb;
 import frc.robot.autos.LeftScoreOutpostClimb;
 import frc.robot.autos.RightScoreOutpost;
 import frc.robot.autos.RightScoreOutpostClimb;
@@ -33,7 +35,7 @@ import java.util.Optional;
 
 public class Robot extends TimedRobot {
 
-    private Alliance alliance_ = Alliance.Blue; // Current alliance, used to set driver perspective
+    private Alliance alliance_ = null; // Current alliance, used to set driver perspective
     private RobotContainer robot_container_;
 
     public Robot() {
@@ -48,6 +50,8 @@ public class Robot extends TimedRobot {
         AutoManager.getInstance().registerAutos(new RightScoreOutpost());
         AutoManager.getInstance().registerAutos(new RightScoreOutpostClimb());
         AutoManager.getInstance().registerAutos(new LeftScoreDepotClimb());
+        AutoManager.getInstance().registerAutos(new RightScoreDepotClimb());
+        AutoManager.getInstance().registerAutos(new RightScoreDepot());
         AutoManager.getInstance().registerAutos(new CenterScoreDepotClimb());
         AutoManager.getInstance().registerAutos(new CenterScoreOutpostClimb());
         AutoManager.getInstance().registerAutos(new LeftScoreOutpostClimb());

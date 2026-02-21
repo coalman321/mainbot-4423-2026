@@ -60,8 +60,6 @@ public abstract class OI {
         // Superstructure.getInstance().requestMove(Targets.L3), () ->
         // Superstructure.getInstance().requestMove(Targets.CORAL_INTAKE)));
 
-
-
     }
 
     /**
@@ -118,7 +116,7 @@ public abstract class OI {
                 hubActive = true;
 
             } else {
-               
+
                 switch (gameData.charAt(0)) {
                     case 'R' -> redInactiveFirst = true;
                     case 'B' -> redInactiveFirst = false;
@@ -127,7 +125,6 @@ public abstract class OI {
                         // Skip rest of logic
                         DogLog.log("Hub/Active", hubActive);
                         DogLog.log("Hub/Color", "Green");
-                        
                     }
                 }
 
@@ -152,6 +149,6 @@ public abstract class OI {
                 }
             }
         }
-    DogLog.log("Hub/Active", hubActive);
+        DogLog.log("Hub/Active", hubActive);
     }
 }

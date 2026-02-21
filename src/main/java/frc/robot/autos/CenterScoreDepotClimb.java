@@ -87,8 +87,8 @@ public class CenterScoreDepotClimb extends Auto {
                 Commands.runOnce(
                         () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SHOOT)),
                 new WaitCommand(2.5),
-                Commands.runOnce(() -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP)),
-
+                Commands.runOnce(
+                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP)),
                 Commands.runOnce(
                         () ->
                                 SwerveSubsystem.getInstance()

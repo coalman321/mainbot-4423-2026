@@ -38,8 +38,8 @@ public abstract class OI {
         driver_controller_.leftBumper().toggleOnFalse(IntakeCommands.setIntakeStateIdle());
         driver_controller_.leftBumper().toggleOnTrue(IntakeCommands.setIntakeStateReverse());
         driver_controller_.a().toggleOnTrue(IntakeCommands.setIntakeStatePickup());
-        driver_controller_.povDown().onTrue(ShooterCommands.AdjustSpeedNeg());
-        driver_controller_.povUp().onTrue(ShooterCommands.AdjustSpeedPos());
+        driver_controller_.povDown().whileTrue(ShooterCommands.AdjustSpeedNeg());
+        driver_controller_.povUp().whileTrue(ShooterCommands.AdjustSpeedPos());
         driver_controller_.povLeft().onTrue(ShooterCommands.AdjustAngleNeg());
         driver_controller_.povRight().onTrue(ShooterCommands.AdjustSpeedPos());
         driver_controller_

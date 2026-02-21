@@ -117,7 +117,10 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
             system_state_ = ShooterStates.RELEASE_BALLS;
         } else if (wanted == ShooterStates.REDUCED_SPEED) {
             system_state_ = ShooterStates.REDUCED_SPEED;
-        } else if (wanted == ShooterStates.SHOOT
+        }else if (wanted == ShooterStates.MANUAL){
+            system_state_ = ShooterStates.MANUAL;
+        }
+         else if (wanted == ShooterStates.SHOOT
                 && (flywheel_.getCurrentVelocity()
                                 < shootingSpeed - CONSTANTS.SHOOTING_SPEED_MINIMUM_VELOCITY
                         || flywheel_.getCurrentVelocity()
@@ -318,8 +321,8 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
     // adds negative adjustment to shooter speed
     public void adjustSpeedNeg() {
         shootingSpeedTotalAdj = shootingSpeedTotalAdj - CONSTANTS.SHOOTER_ADJUSTMENTS_SPEED;
-        if (shootingSpeedTotalAdj < -CONSTANTS.SHOOTER_ADJUSTMENTS_SPEED_MAX) {
-            shootingSpeedTotalAdj = -CONSTANTS.SHOOTER_ADJUSTMENTS_SPEED_MAX;
+        if (shootingSpeedTotalAdj < 0.0) {
+            shootingSpeedTotalAdj = 0.0;
         }
     }
 

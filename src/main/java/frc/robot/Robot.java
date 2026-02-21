@@ -13,8 +13,10 @@ import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import frc.robot.autos.CenterScoreDepot;
 import frc.robot.autos.CenterScoreDepotClimb;
+import frc.robot.autos.CenterScoreOutpostClimb;
 import frc.robot.autos.LeftScoreDepot;
 import frc.robot.autos.LeftScoreDepotClimb;
+import frc.robot.autos.LeftScoreOutpostClimb;
 import frc.robot.autos.RightScoreOutpost;
 import frc.robot.autos.RightScoreOutpostClimb;
 import frc.robot.lib2026.FieldConstants;
@@ -46,6 +48,8 @@ public class Robot extends TimedRobot {
         AutoManager.getInstance().registerAutos(new RightScoreOutpostClimb());
         AutoManager.getInstance().registerAutos(new LeftScoreDepotClimb());
         AutoManager.getInstance().registerAutos(new CenterScoreDepotClimb());
+        AutoManager.getInstance().registerAutos(new CenterScoreOutpostClimb());
+        AutoManager.getInstance().registerAutos(new LeftScoreOutpostClimb());
 
         AllianceFlipUtil.configureFieldGeometry(
                 FieldConstants.FIELD_SYMMETRY_TYPE, FieldConstants.FIELD_CENTER);

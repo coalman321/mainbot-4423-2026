@@ -47,6 +47,7 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
     private double headingAngleTotalAdj = 0.0;
     private double shootingSpeedTotalAdj = 0.0;
     private double exitVelocity = 0.0;
+    private double shootingSpeedMaunal = 0.0;
     // boolean to store auto shoot state
     private boolean autoShoot = false;
     // targets that can be updated depending on driverstaion color
@@ -255,6 +256,9 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                     SwerveSubsystem.getInstance().setWantedState(SwerveStates.FIELD_CENTRIC);
                 }
 
+                break;
+            case MANUAL:
+                flywheel_.setTargetVelocity(shootingSpeedTotalAdj);
                 break;
             case PROFILE:
                 break; // does nothing

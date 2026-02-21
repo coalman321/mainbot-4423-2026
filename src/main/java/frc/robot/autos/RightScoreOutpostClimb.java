@@ -106,7 +106,6 @@ public class RightScoreOutpostClimb extends Auto {
                                                 .setWantedState(SwerveStates.FIELD_CENTRIC))
                         .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
                         .withTimeout(3),
-                
                 ClimberCommands.toggleClimb());
 
         // NEED TO ADD CLIMB COMMAND

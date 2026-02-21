@@ -88,7 +88,9 @@ public class RightScoreOutpost extends Auto {
                         () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SHOOT)),
                 new WaitCommand(2.5),
                 Commands.runOnce(
-                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP)));
+                        () ->
+                                ShooterSubsystem.getInstance()
+                                        .setWantedState(ShooterStates.SPIN_UP)));
 
         // NEED TO ADD CLIMB COMMAND
 

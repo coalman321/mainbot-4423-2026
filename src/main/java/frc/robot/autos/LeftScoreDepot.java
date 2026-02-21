@@ -86,8 +86,9 @@ public class LeftScoreDepot extends Auto {
                         () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SHOOT)),
                 new WaitCommand(3),
                 Commands.runOnce(
-                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP)));
-
+                        () ->
+                                ShooterSubsystem.getInstance()
+                                        .setWantedState(ShooterStates.SPIN_UP)));
 
         // NEED TO ADD CLIMB COMMAND
 

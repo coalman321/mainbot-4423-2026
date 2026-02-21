@@ -22,7 +22,7 @@ public class ClimberConstants extends MwConstants {
     public final double STOWED_ANGLE_HUMAN = 0.0;
 
     public final boolean CLIMBER_INVERTED = false;
-    public final int CLIMBER_MOTOR_ID = 49;
+    public final int CLIMBER_MOTOR_ID = 12;
 
     // Climber Mech Configs
     public final double CLIMBER_GEAR_RATIO = 100.0;

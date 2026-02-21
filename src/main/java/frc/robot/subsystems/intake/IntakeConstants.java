@@ -17,7 +17,7 @@ public class IntakeConstants extends MwConstants {
 
     // Intake Constants
 
-    public final int INTAKE_ID = 50; // ID here;
+    public final int INTAKE_ID = 13; // ID here;
     public final boolean INTAKE_INVERTED = false; // true or false;
     public final double INTAKE_GEAR_RATIO = 1.0; // gear ratio here ex 1.0;
     public final double INTAKE_WHEEL_RADIUS_METERS =

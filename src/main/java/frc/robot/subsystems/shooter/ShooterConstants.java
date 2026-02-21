@@ -26,8 +26,8 @@ public class ShooterConstants extends MwConstants {
     }
 
     // Shooter Mech Configs
-    public final int SHOOTER_ID = 10;
-    public final int SHOOTER_ID_FOLLOWER = 11;
+    public final int SHOOTER_ID = 9;
+    public final int SHOOTER_ID_FOLLOWER = 10;
     public final boolean SHOOTER_INVERTED = false;
     public final boolean SHOOTER_INVERTED_FOLLOWER = true;
     public final double SHOOTER_GEAR_RATIO = 1.0;

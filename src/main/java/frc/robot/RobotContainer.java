@@ -28,7 +28,7 @@ public class RobotContainer extends SubsystemManager {
         registerSubsystem(SwerveSubsystem.getInstance());
         registerSubsystem(ShooterSubsystem.getInstance());
         registerSubsystem(LocalizationSubsystem.getInstance());
-        registerSubsystem(IntakeSubsystem.getInstance());
+        //registerSubsystem(IntakeSubsystem.getInstance());
         registerSubsystem(ClimberSubsystem.getInstance());
         registerSubsystem(SimulationSubsystem.getInstance());
 

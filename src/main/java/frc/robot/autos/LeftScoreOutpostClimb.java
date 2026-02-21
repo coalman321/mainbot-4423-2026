@@ -17,7 +17,7 @@ public class LeftScoreOutpostClimb extends Auto {
         // Register trajectories first
         // These should be loaded in the order they will be used to ensure correct start poses
         loadTrajectory(ChoreoTraj.LeftScore.name());
-        loadTrajectory(ChoreoTraj.LeftScoreOutpost2.name());
+        loadTrajectory(ChoreoTraj.LeftScoreOutpost.name());
         loadTrajectory(ChoreoTraj.OutpostScore.name());
         loadTrajectory(ChoreoTraj.OutpostScoreClimb2.name());
 

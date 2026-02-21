@@ -3,8 +3,6 @@ package frc.robot.autos;
 import com.marswars.auto.Auto;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.WaitCommand;
-import frc.robot.subsystems.climber.ClimberCommands;
-import frc.robot.subsystems.climber.ClimberSubsystem;
 import frc.robot.subsystems.intake.IntakeCommands;
 import frc.robot.subsystems.shooter.ShooterCommands;
 import frc.robot.subsystems.shooter.ShooterConstants.ShooterStates;
@@ -90,7 +88,9 @@ public class RightScoreOutpost extends Auto {
                         () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SHOOT)),
                 new WaitCommand(2.5),
                 Commands.runOnce(
-                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP)));
+                        () ->
+                                ShooterSubsystem.getInstance()
+                                        .setWantedState(ShooterStates.SPIN_UP)));
 
         // NEED TO ADD CLIMB COMMAND
 

@@ -38,8 +38,8 @@ public abstract class OI {
         driver_controller_.leftBumper().toggleOnFalse(IntakeCommands.setIntakeStateIdle());
         driver_controller_.leftBumper().toggleOnTrue(IntakeCommands.setIntakeStateReverse());
         driver_controller_.a().toggleOnTrue(IntakeCommands.setIntakeStatePickup());
-        driver_controller_.povDown().onTrue(ShooterCommands.AdjustSpeedNeg());
-        driver_controller_.povUp().onTrue(ShooterCommands.AdjustSpeedPos());
+        driver_controller_.povDown().whileTrue(ShooterCommands.AdjustSpeedNeg());
+        driver_controller_.povUp().whileTrue(ShooterCommands.AdjustSpeedPos());
         driver_controller_.povLeft().onTrue(ShooterCommands.AdjustAngleNeg());
         driver_controller_.povRight().onTrue(ShooterCommands.AdjustSpeedPos());
         driver_controller_
@@ -47,6 +47,7 @@ public abstract class OI {
                 .toggleOnTrue(
                         ClimberCommands.toggleClimb()
                                 .onlyIf(ClimberSubsystem.getInstance()::isClimberReady));
+        driver_controller_.start().onTrue(ShooterCommands.setManualMode());
 
         SmartDashboard.putData(
                 "Set Wheel Offsets",
@@ -59,8 +60,6 @@ public abstract class OI {
         // driver_controller_.a().whileTrue(Commands.startEnd(() ->
         // Superstructure.getInstance().requestMove(Targets.L3), () ->
         // Superstructure.getInstance().requestMove(Targets.CORAL_INTAKE)));
-
-
 
     }
 
@@ -118,7 +117,7 @@ public abstract class OI {
                 hubActive = true;
 
             } else {
-               
+
                 switch (gameData.charAt(0)) {
                     case 'R' -> redInactiveFirst = true;
                     case 'B' -> redInactiveFirst = false;
@@ -127,7 +126,6 @@ public abstract class OI {
                         // Skip rest of logic
                         DogLog.log("Hub/Active", hubActive);
                         DogLog.log("Hub/Color", "Green");
-                        
                     }
                 }
 
@@ -152,6 +150,6 @@ public abstract class OI {
                 }
             }
         }
-    DogLog.log("Hub/Active", hubActive);
+        DogLog.log("Hub/Active", hubActive);
     }
 }

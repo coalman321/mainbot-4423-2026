@@ -44,9 +44,11 @@ public class LeftScoreDepotClimb extends Auto {
 
                 // scores after pullout
                 Commands.runOnce(() -> ShooterSubsystem.getInstance().setAutoShoot(true)),
-                Commands.runOnce(() ->ShooterSubsystem.getInstance().setWantedState(ShooterStates.SHOOT)),
+                Commands.runOnce(
+                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SHOOT)),
                 new WaitCommand(3),
-                Commands.runOnce(() -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP)),
+                Commands.runOnce(
+                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP)),
 
                 // moves to outpost
                 Commands.runOnce(
@@ -82,9 +84,11 @@ public class LeftScoreDepotClimb extends Auto {
                         .withTimeout(2),
 
                 // scores in outpost scoring
-                Commands.runOnce(() ->ShooterSubsystem.getInstance().setWantedState(ShooterStates.SHOOT)),
+                Commands.runOnce(
+                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SHOOT)),
                 new WaitCommand(3),
-                Commands.runOnce(() -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP)),
+                Commands.runOnce(
+                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP)),
                 Commands.runOnce(
                         () ->
                                 SwerveSubsystem.getInstance()

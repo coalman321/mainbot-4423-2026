@@ -21,6 +21,7 @@ public class ShooterConstants extends MwConstants {
         AIMING,
         PASSING,
         RELEASE_BALLS,
+        MANUAL,
         PROFILE
     }
 
@@ -66,10 +67,10 @@ public class ShooterConstants extends MwConstants {
     public final double TRACTION_EFF_SHOOTER = 1.0;
 
     // Adjustments
-    public final double SHOOTER_ADJUSTMENTS_SPEED = 2.0; // adjustments(intial guess)
+    public final double SHOOTER_ADJUSTMENTS_SPEED = 4.0; // adjustments(intial guess)
     public final double SHOOTER_ADJUSTMENTS_ANGLE = 2.0;
-    public final double SHOOTER_ADJUSTMENTS_ANGLE_MAX = 20; // needs change later
-    public final double SHOOTER_ADJUSTMENTS_SPEED_MAX = 20; // needs changed later
+    public final double SHOOTER_ADJUSTMENTS_ANGLE_MAX = 200; // needs change later
+    public final double SHOOTER_ADJUSTMENTS_SPEED_MAX = 300; // needs changed later
     public final double SHOOTING_SPEED_MINIMUM_VELOCITY =
             Units.rotationsPerMinuteToRadiansPerSecond(
                     5); // number subtracted from shooting speed for range flywheel speed can be

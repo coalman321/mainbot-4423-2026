@@ -189,7 +189,7 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
 
         // Does trajectory calculations
         TrajectorySol solution = trajectory.getSolution(current_pose);
-        headingAngle = solution.heading_angle;
+        headingAngle = solution.heading_angle - Units.degreesToRadians(180);
         exitVelocity = solution.velocity;
 
         shootingSpeed =

@@ -21,6 +21,7 @@ public class ShooterConstants extends MwConstants {
         AIMING,
         PASSING,
         RELEASE_BALLS,
+        MANUAL,
         PROFILE
     }
 

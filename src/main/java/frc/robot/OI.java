@@ -47,6 +47,7 @@ public abstract class OI {
                 .toggleOnTrue(
                         ClimberCommands.toggleClimb()
                                 .onlyIf(ClimberSubsystem.getInstance()::isClimberReady));
+        driver_controller_.start().onTrue(ShooterCommands.setManualMode());
 
         SmartDashboard.putData(
                 "Set Wheel Offsets",

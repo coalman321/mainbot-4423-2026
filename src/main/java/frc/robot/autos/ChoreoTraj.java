@@ -132,9 +132,9 @@ public record ChoreoTraj(
 	public static final ChoreoTraj RightScoreOutpost = new ChoreoTraj(
 	    "RightScoreOutpost",
 	    OptionalInt.empty(),
-	    1.2708,
+	    1.26728,
 	    new Pose2d(2.292, 2.707, Rotation2d.fromRadians(0.464)),
-	    new Pose2d(0.127, 0.462, Rotation2d.fromRadians(-3.089))
+	    new Pose2d(0.127, 0.462, Rotation2d.fromRadians(-2.916))
 	);
 
     /**

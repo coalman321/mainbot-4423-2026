@@ -16,6 +16,7 @@ import frc.robot.autos.CenterScoreDepotClimb;
 import frc.robot.autos.CenterScoreOutpostClimb;
 import frc.robot.autos.LeftScoreDepot;
 import frc.robot.autos.LeftScoreDepotClimb;
+import frc.robot.autos.LeftScoreMiddlePass;
 import frc.robot.autos.LeftScoreOutpostClimb;
 import frc.robot.autos.RightScoreOutpost;
 import frc.robot.autos.RightScoreOutpostClimb;
@@ -49,6 +50,7 @@ public class Robot extends TimedRobot {
         AutoManager.getInstance().registerAutos(new LeftScoreDepotClimb());
         AutoManager.getInstance().registerAutos(new CenterScoreDepotClimb());
         AutoManager.getInstance().registerAutos(new CenterScoreOutpostClimb());
+        AutoManager.getInstance().registerAutos(new LeftScoreMiddlePass());
         AutoManager.getInstance().registerAutos(new LeftScoreOutpostClimb());
 
         AllianceFlipUtil.configureFieldGeometry(

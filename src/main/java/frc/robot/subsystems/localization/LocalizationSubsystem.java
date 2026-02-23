@@ -336,5 +336,4 @@ public class LocalizationSubsystem extends MwSubsystem<LocalizationStates, Local
             climbing_focus_tags_ = CONSTANTS.CLIMBING_FOCUS_TAG_IDS_RED;
         }
     }
-    ;
 }

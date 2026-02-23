@@ -92,7 +92,7 @@ public class Robot extends TimedRobot {
                                         ? SwerveConstants.OperatorPerspective.BLUE_ALLIANCE
                                         : SwerveConstants.OperatorPerspective.RED_ALLIANCE);
                 FieldRegions.flipRegions(true);
-                ShooterSubsystem.getInstance().flipScroingTargets();
+                ShooterSubsystem.getInstance().flipScoringTargets();
             }
         }
     }

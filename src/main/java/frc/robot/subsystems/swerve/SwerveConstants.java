@@ -55,7 +55,7 @@ public class SwerveConstants extends MwConstants {
     // PHYSICAL ROBOT CONSTANTS
     // =============================================================================
 
-    public final double ROBOT_MASS_KG = Units.lbsToKilograms(140.0); // Mass of the robot in pounds
+    public final double ROBOT_MASS_KG = Units.lbsToKilograms(115.0); // Mass of the robot in pounds
     public final double BUMPER_WIDTH_METERS =
             Units.inchesToMeters(34.75); // Width of the bumpers in meters (y axis : left -> right)
     public final double BUMPER_LENGTH_METERS =
@@ -167,8 +167,8 @@ public class SwerveConstants extends MwConstants {
         FL_DRIVE_MOTOR_CONFIG.can_id = getIntConstant("fl", "drive_id");
         FL_DRIVE_MOTOR_CONFIG.config.MotorOutput.Inverted =
                 PhoenixUtil.toInvertedValue(getBoolConstant("fl", "invert_drive"));
-        FL_DRIVE_MOTOR_CONFIG.config.Feedback.SensorToMechanismRatio =
-                FL_MODULE_CONFIG.module_type.driveRatio;
+        // FL_DRIVE_MOTOR_CONFIG.config.Feedback.SensorToMechanismRatio =
+        // FL_MODULE_CONFIG.module_type.driveRatio;
         FL_MODULE_CONFIG.drive_motor_config = FL_DRIVE_MOTOR_CONFIG;
 
         // FL Steer Motor Configuration
@@ -199,8 +199,8 @@ public class SwerveConstants extends MwConstants {
         final FxMotorConfig FR_STEER_MOTOR_CONFIG = new FxMotorConfig(STEER_MOTOR_CONFIG_FRONT);
         FR_STEER_MOTOR_CONFIG.can_id = getIntConstant("fr", "steer_id");
         FR_MODULE_CONFIG.steer_motor_config = FR_STEER_MOTOR_CONFIG;
-        FR_DRIVE_MOTOR_CONFIG.config.Feedback.SensorToMechanismRatio =
-                FR_MODULE_CONFIG.module_type.driveRatio;
+        // FR_DRIVE_MOTOR_CONFIG.config.Feedback.SensorToMechanismRatio =
+        //       FR_MODULE_CONFIG.module_type.driveRatio;
 
         // ---------------------------------
         // BL Swerve Module Configuration
@@ -221,8 +221,8 @@ public class SwerveConstants extends MwConstants {
         BL_DRIVE_MOTOR_CONFIG.config.MotorOutput.Inverted =
                 PhoenixUtil.toInvertedValue(getBoolConstant("bl", "invert_drive"));
         BL_MODULE_CONFIG.drive_motor_config = BL_DRIVE_MOTOR_CONFIG;
-        BL_DRIVE_MOTOR_CONFIG.config.Feedback.SensorToMechanismRatio =
-                BL_MODULE_CONFIG.module_type.driveRatio;
+        // BL_DRIVE_MOTOR_CONFIG.config.Feedback.SensorToMechanismRatio =
+        //       BL_MODULE_CONFIG.module_type.driveRatio;
 
         // BL Steer Motor Configuration
         final FxMotorConfig BL_STEER_MOTOR_CONFIG = new FxMotorConfig(STEER_MOTOR_CONFIG);
@@ -248,8 +248,8 @@ public class SwerveConstants extends MwConstants {
         BR_DRIVE_MOTOR_CONFIG.config.MotorOutput.Inverted =
                 PhoenixUtil.toInvertedValue(getBoolConstant("br", "invert_drive"));
         BR_MODULE_CONFIG.drive_motor_config = BR_DRIVE_MOTOR_CONFIG;
-        BR_DRIVE_MOTOR_CONFIG.config.Feedback.SensorToMechanismRatio =
-                BR_MODULE_CONFIG.module_type.driveRatio;
+        // BR_DRIVE_MOTOR_CONFIG.config.Feedback.SensorToMechanismRatio =
+        //        BR_MODULE_CONFIG.module_type.driveRatio;
 
         // BR Steer Motor Configuration
         final FxMotorConfig BR_STEER_MOTOR_CONFIG = new FxMotorConfig(STEER_MOTOR_CONFIG);

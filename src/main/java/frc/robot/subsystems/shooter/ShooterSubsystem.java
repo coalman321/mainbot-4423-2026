@@ -118,7 +118,9 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
             system_state_ = ShooterStates.REDUCED_SPEED;
         } else if (wanted == ShooterStates.MANUAL) {
             system_state_ = ShooterStates.MANUAL;
-        } else if (wanted == ShooterStates.SHOOT
+        } else if(wanted == ShooterStates.PROFILE){
+            system_state_ = ShooterStates.PROFILE;
+        }else if (wanted == ShooterStates.SHOOT
                 && (flywheel_.getCurrentVelocity()
                                 < shootingSpeed - CONSTANTS.SHOOTING_SPEED_MINIMUM_VELOCITY
                         || flywheel_.getCurrentVelocity()

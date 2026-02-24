@@ -56,7 +56,7 @@ public class ShooterConstants extends MwConstants {
 
     // Indexer Mech Config
     public final int INDEXER_ID = 11;
-    public final boolean INDEXER_INVERTED = false;
+    public final boolean INDEXER_INVERTED = true;
     public final double INDEXER_GEAR_RATIO = 1.0;
     public final FxMotorConfig INDEX_MOTOR_CONFIG = new FxMotorConfig();
 
@@ -78,11 +78,11 @@ public class ShooterConstants extends MwConstants {
 
     public final SlotConfigs SHOOTER_VELOCITY_GAINS =
             new SlotConfigs()
-                    .withKP(1.0)
+                    .withKP(0.0)
                     .withKI(0.0)
                     .withKD(0.0)
                     .withKS(0.0)
-                    .withKV(0.1195)
+                    .withKV(0.125)
                     .withKA(0.0);
 
     public ShooterConstants() {

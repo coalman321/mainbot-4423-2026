@@ -6,9 +6,8 @@ import frc.robot.subsystems.intake.IntakeConstants.IntakeStates;
 
 public class IntakeCommands {
     public static Command setIntakeStatePickup() {
-        return Commands.startEnd(
-                () -> IntakeSubsystem.getInstance().setWantedState(IntakeStates.PICKUP),
-                () -> IntakeSubsystem.getInstance().setWantedState(IntakeStates.IDLE));
+        return Commands.runOnce(
+                () -> IntakeSubsystem.getInstance().setWantedState(IntakeStates.PICKUP));
     }
 
     public static Command setIntakeStateIdle() {

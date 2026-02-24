@@ -18,15 +18,16 @@ public class ShooterConstants extends MwConstants {
         SPIN_UP,
         SCORING,
         SHOOT,
-        STORE_BALLS,
+        AIMING,
         PASSING,
         RELEASE_BALLS,
+        MANUAL,
         PROFILE
     }
 
     // Shooter Mech Configs
-    public final int SHOOTER_ID = 10;
-    public final int SHOOTER_ID_FOLLOWER = 11;
+    public final int SHOOTER_ID = 9;
+    public final int SHOOTER_ID_FOLLOWER = 10;
     public final boolean SHOOTER_INVERTED = false;
     public final boolean SHOOTER_INVERTED_FOLLOWER = true;
     public final double SHOOTER_GEAR_RATIO = 1.0;
@@ -48,35 +49,40 @@ public class ShooterConstants extends MwConstants {
     public final Translation3d RIGHT_PASS = new Translation3d(3.06, 1.617, 0);
     public final Translation3d LEFT_PASS = new Translation3d(2.993, 5.838, 0);
     public final double LAUNCH_HEIGHT = 0.2;
-    public final double LAUNCH_ANGLE = Units.degreesToRadians(70);
+    public final double LAUNCH_ANGLE_LONG = Units.degreesToRadians(50);
+    public final double LAUNCH_ANGLE_SHORT = Units.degreesToRadians(70);
+
+    public final double DISTANCE_FROM_HUB_TO_SCORE = 2.0;
 
     // Indexer Mech Config
     public final int INDEXER_ID = 11;
-    public final boolean INDEXER_INVERTED = false;
+    public final boolean INDEXER_INVERTED = true;
     public final double INDEXER_GEAR_RATIO = 1.0;
     public final FxMotorConfig INDEX_MOTOR_CONFIG = new FxMotorConfig();
 
     // Control Setpoints
     public final double SHOOT_DUTY_CYCLE_REDUCED = 0.3; // 50% power for shooting
     public final double INDEXER_DUTY_CYCLE = 0.5; // 30% power for indexing
-    public final double INDEXER_DUTY_CYCLE_DUMP = -0.7;
+    public final double INDEXER_DUTY_CYCLE_STORE = -0.7;
     public final double TRACTION_EFF_SHOOTER = 1.0;
 
     // Adjustments
-    public final double SHOOTER_ADJUSTMENTS_SPEED = 2.0; // adjustments(intial guess)
+    public final double SHOOTER_ADJUSTMENTS_SPEED = 4.0; // adjustments(intial guess)
     public final double SHOOTER_ADJUSTMENTS_ANGLE = 2.0;
-    public final double SHOOTER_ADJUSTMENTS_ANGLE_MAX = 20; // needs change later
-    public final double SHOOTER_ADJUSTMENTS_SPEED_MAX = 20; // needs changed later
+    public final double SHOOTER_ADJUSTMENTS_ANGLE_MAX = 200; // needs change later
+    public final double SHOOTER_ADJUSTMENTS_SPEED_MAX = 300; // needs changed later
     public final double SHOOTING_SPEED_MINIMUM_VELOCITY =
-            5; // number subtracted from shooting speed for range flywheel speed can be
+            Units.rotationsPerMinuteToRadiansPerSecond(
+                    5); // number subtracted from shooting speed for range flywheel speed can be
+    public final double HEADING_ANGLE_TOLERANCE = Units.degreesToRadians(5);
 
     public final SlotConfigs SHOOTER_VELOCITY_GAINS =
             new SlotConfigs()
-                    .withKP(1.0)
+                    .withKP(0.0)
                     .withKI(0.0)
                     .withKD(0.0)
                     .withKS(0.0)
-                    .withKV(0.1195)
+                    .withKV(0.125)
                     .withKA(0.0);
 
     public ShooterConstants() {

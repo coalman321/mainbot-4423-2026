@@ -3,11 +3,15 @@ package frc.robot.subsystems.climber;
 import com.marswars.mechanisms.ArmMech;
 import com.marswars.subsystem.MwSubsystem;
 import com.marswars.subsystem.SubsystemIoBase;
-
+import dev.doglog.DogLog;
 import edu.wpi.first.math.MathUtil;
+import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.Commands;
 import frc.robot.subsystems.climber.ClimberConstants.ClimberStates;
-
-import java.lang.constant.Constable;
+import frc.robot.subsystems.intake.IntakeConstants.IntakeStates;
+import frc.robot.subsystems.intake.IntakeSubsystem;
+import frc.robot.subsystems.shooter.ShooterConstants.ShooterStates;
+import frc.robot.subsystems.shooter.ShooterSubsystem;
 import java.util.Arrays;
 import java.util.List;
 
@@ -22,74 +26,93 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
         return instance_;
     }
 
-    private ArmMech climber_mech_;
+    private final ArmMech climber_mech_;
 
-    public ClimberSubsystem() {
+    private double feed_forward = 0.0;
+
+    private ClimberSubsystem() {
         super(ClimberStates.IDLE, new ClimberConstants());
 
-        climber_mech_ = new ArmMech(
-                getSubsystemKey(),
-                List.of(CONSTANTS.CLIMBER_MOTOR_CONFIG),
-                CONSTANTS.CLIMBER_GEAR_RATIO,
-                CONSTANTS.ARM_LENGTH_METERS,
-                CONSTANTS.ARM_MASS_KG,
-                CONSTANTS.MIN_ANGLE_RAD,
-                CONSTANTS.MAX_ANGLE_RAD);
+        climber_mech_ =
+                new ArmMech(
+                        getSubsystemKey(),
+                        List.of(CONSTANTS.CLIMBER_MOTOR_CONFIG),
+                        CONSTANTS.CLIMBER_GEAR_RATIO,
+                        CONSTANTS.ARM_LENGTH_METERS,
+                        CONSTANTS.ARM_MASS_KG,
+                        CONSTANTS.MIN_ANGLE_RAD,
+                        CONSTANTS.MAX_ANGLE_RAD);
+
+        DogLog.tunable(
+                getSubsystemKey() + "Climber/EffFactor",
+                CONSTANTS.CLIMBER_VOLTAGE_FF,
+                (val) -> feed_forward = val);
     }
+
+    // ============================================================
+    // STATE TRANSITIONS
+    // ============================================================
 
     @Override
     public void handleStateTransition(ClimberStates wanted) {
         switch (wanted) {
-            case DEPLOY:
-                system_state_ = ClimberStates.DEPLOY;
+            case READY:
+                system_state_ = ClimberStates.READY;
                 break;
 
             case CLIMBING_UP:
-            // SAFETY CHECK
-            if (isClimberDeployed()) {
-                system_state_ = ClimberStates.CLIMBING_UP;
-            } else {
-                // Force deploy if not ready
-                system_state_ = ClimberStates.DEPLOY;
-            }
-            break;
+                if (isClimberReady() || system_state_ == ClimberStates.CLIMBING_UP) {
+                    system_state_ = ClimberStates.CLIMBING_UP;
+                } else {
+                    system_state_ = ClimberStates.READY;
+                }
+                break;
 
-            case CLIMBING_DOWN:
-                system_state_ = ClimberStates.CLIMBING_DOWN;
+            case PROFILE:
+                system_state_ = ClimberStates.PROFILE;
                 break;
 
             case IDLE:
-                system_state_ = ClimberStates.IDLE;
-                break;
-
             default:
+                system_state_ = ClimberStates.IDLE;
                 break;
         }
     }
 
+    // ============================================================
+    // LOGIC LOOP
+    // ============================================================
+
     @Override
-public void updateLogic(double timestamp) {
-    switch (system_state_) {
+    public void updateLogic(double timestamp) {
 
-        case DEPLOY:
-            climber_mech_.setTargetPosition(CONSTANTS.DEPLOY_TARGET_ANGLE_RAD);
-            break;
+        switch (system_state_) {
+            case READY:
+                climber_mech_.setTargetPosition(CONSTANTS.READY_TARGET_ANGLE_RAD);
+                break;
 
-        case CLIMBING_UP:
-            climber_mech_.setTargetPosition(CONSTANTS.CLIMB_TARGET_ANGLE_RAD);
-            break;
+            case CLIMBING_UP:
+                // climber_mech_.setTargetPosition(CONSTANTS.CLIMB_TARGET_ANGLE_RAD);
 
-        case CLIMBING_DOWN:
-            climber_mech_.setTargetPosition(CONSTANTS.STOWED_ANGLE_RAD);
-            break;
+                climber_mech_.setTargetPositionWithFF(
+                        CONSTANTS.CLIMB_TARGET_ANGLE_RAD, feed_forward);
+                cancelSubsystemOutput();
+                break;
 
-        case IDLE:
-        default:
-            climber_mech_.setTargetDutyCycle(0.0);
-            break;
+            case PROFILE:
+                // External command controls target
+                break;
+
+            case IDLE:
+            default:
+                climber_mech_.setTargetPosition(CONSTANTS.STOWED_ANGLE_RAD);
+                break;
+        }
     }
-}
 
+    // ============================================================
+    // UTILITIES
+    // ============================================================
 
     @Override
     public void reset() {
@@ -101,8 +124,56 @@ public void updateLogic(double timestamp) {
         return Arrays.asList(climber_mech_);
     }
 
+    /**
+     * Checks if the climber is in position to start climbing (i.e. at the ready position)
+     *
+     * @return true if the climber is at the ready position, false otherwise
+     */
+    public boolean isClimberReady() {
+        return MathUtil.isNear(
+                CONSTANTS.READY_TARGET_ANGLE_RAD,
+                climber_mech_.getCurrentPosition(),
+                CONSTANTS.READY_TOLERANCE_RAD);
+    }
 
-    public boolean isClimberDeployed() {
-        return MathUtil.isNear(CONSTANTS.DEPLOY_TARGET_ANGLE_RAD, climber_mech_.getCurrentPosition(), CONSTANTS.DEPLOY_TOLERANCE_RAD);
+    /**
+     * Checks if the climber is at the climb target position
+     *
+     * @return true if the climber is at the climb target position, false otherwise
+     */
+    public boolean atClimbTarget() {
+        return MathUtil.isNear(
+                CONSTANTS.CLIMB_TARGET_ANGLE_RAD,
+                climber_mech_.getCurrentPosition(),
+                CONSTANTS.CLIMB_TOLERANCE_RAD);
+    }
+
+    /**
+     * Gets the current angle of the climber in radians
+     *
+     * @return the current angle of the climber in radians
+     */
+    public double getCurrentAngleRad() {
+        return climber_mech_.getCurrentPosition();
+    }
+
+    /**
+     * Cancels other subsystems' outputs if the climber is climbing up, to prevent other motors from
+     * applying torque to the climber and causing instability
+     */
+    public void cancelSubsystemOutput() {
+        if (system_state_ == ClimberStates.CLIMBING_UP) {
+            ShooterSubsystem.getInstance().setWantedState(ShooterStates.IDLE);
+            IntakeSubsystem.getInstance().setWantedState(IntakeStates.IDLE);
+        }
+    }
+
+    /**
+     * Zeros the climber angle by setting the current position of the climber mech to 0
+     *
+     * @return a command that zeros the climber angle
+     */
+    public Command zeroClimberAngle() {
+        return Commands.runOnce(() -> climber_mech_.setCurrentPosition(0.0));
     }
 }

@@ -4,10 +4,29 @@
 
 package frc.robot;
 
+import com.marswars.auto.Auto;
+import com.marswars.auto.AutoManager;
+import com.marswars.geometry.AllianceFlipUtil;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
+import frc.robot.autos.CenterScoreDepot;
+import frc.robot.autos.CenterScoreDepotClimb;
+import frc.robot.autos.CenterScoreOutpostClimb;
+import frc.robot.autos.LeftScoreDepot;
+import frc.robot.autos.LeftScoreDepotClimb;
+import frc.robot.autos.LeftScoreMiddlePass;
+import frc.robot.autos.LeftScoreOutpost;
+import frc.robot.autos.LeftScoreOutpostClimb;
+import frc.robot.autos.RightScoreDepot;
+import frc.robot.autos.RightScoreDepotClimb;
+import frc.robot.autos.RightScoreOutpost;
+import frc.robot.autos.RightScoreOutpostClimb;
+import frc.robot.lib2026.FieldConstants;
+import frc.robot.lib2026.FieldRegions;
+import frc.robot.subsystems.climber.ClimberConstants.ClimberStates;
+import frc.robot.subsystems.climber.ClimberSubsystem;
 import frc.robot.subsystems.shooter.ShooterConstants.ShooterStates;
 import frc.robot.subsystems.shooter.ShooterSubsystem;
 import frc.robot.subsystems.swerve.SwerveConstants;
@@ -17,15 +36,31 @@ import java.util.Optional;
 
 public class Robot extends TimedRobot {
 
-    private Alliance alliance_ = Alliance.Blue; // Current alliance, used to set driver perspective
+    private Alliance alliance_ = null; // Current alliance, used to set driver perspective
     private RobotContainer robot_container_;
 
     public Robot() {
         // Load the subsystems
         robot_container_ = RobotContainer.getInstance();
 
+        ShooterSubsystem.getInstance().completeBind();
         // Configure External Interfaces
         OI.configureBindings();
+        AutoManager.getInstance().registerAutos(new LeftScoreDepot());
+        AutoManager.getInstance().registerAutos(new CenterScoreDepot());
+        AutoManager.getInstance().registerAutos(new RightScoreOutpost());
+        AutoManager.getInstance().registerAutos(new RightScoreOutpostClimb());
+        AutoManager.getInstance().registerAutos(new LeftScoreDepotClimb());
+        AutoManager.getInstance().registerAutos(new RightScoreDepotClimb());
+        AutoManager.getInstance().registerAutos(new RightScoreDepot());
+        AutoManager.getInstance().registerAutos(new CenterScoreDepotClimb());
+        AutoManager.getInstance().registerAutos(new CenterScoreOutpostClimb());
+        AutoManager.getInstance().registerAutos(new LeftScoreMiddlePass());
+        AutoManager.getInstance().registerAutos(new LeftScoreOutpostClimb());
+        AutoManager.getInstance().registerAutos(new LeftScoreOutpost());
+
+        AllianceFlipUtil.configureFieldGeometry(
+                FieldConstants.FIELD_SYMMETRY_TYPE, FieldConstants.FIELD_CENTER);
     }
 
     @Override
@@ -38,6 +73,7 @@ public class Robot extends TimedRobot {
 
         // run the main robot loop for each subsystem
         robot_container_.doControlLoop();
+        OI.isHubActive();
     }
 
     @Override
@@ -55,12 +91,18 @@ public class Robot extends TimedRobot {
                                 alliance_ == Alliance.Blue
                                         ? SwerveConstants.OperatorPerspective.BLUE_ALLIANCE
                                         : SwerveConstants.OperatorPerspective.RED_ALLIANCE);
+                FieldRegions.flipRegions(true);
+                ShooterSubsystem.getInstance().flipScoringTargets();
             }
         }
     }
 
     @Override
-    public void autonomousInit() {}
+    public void autonomousInit() {
+        ClimberSubsystem.getInstance().setWantedState(ClimberStates.READY);
+        Auto selected_auto = AutoManager.getInstance().getSelectedAuto();
+        CommandScheduler.getInstance().schedule(selected_auto);
+    }
 
     @Override
     public void autonomousPeriodic() {}
@@ -72,6 +114,7 @@ public class Robot extends TimedRobot {
     public void teleopInit() {
         CommandScheduler.getInstance().cancelAll();
         SwerveSubsystem.getInstance().setWantedState(SwerveStates.FIELD_CENTRIC);
+        ClimberSubsystem.getInstance().setWantedState(ClimberStates.READY);
     }
 
     @Override
@@ -81,6 +124,7 @@ public class Robot extends TimedRobot {
     public void testInit() {
         CommandScheduler.getInstance().cancelAll();
         ShooterSubsystem.getInstance().setWantedState(ShooterStates.PROFILE);
+        ClimberSubsystem.getInstance().setWantedState(ClimberStates.PROFILE);
     }
 
     @Override

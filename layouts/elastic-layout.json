@@ -780,7 +780,7 @@
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Tunable/Subsystem/Shooter/FxFlywheel/DutyCycle/Setpoint",
+                  "topic": "/Tunable/Subsystem/Shooter/FxFlywheel/VelocityGains/Setpoint",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": false
@@ -912,20 +912,6 @@
                 }
               },
               {
-                "title": "Setpoint",
-                "x": 0.0,
-                "y": 0.0,
-                "width": 128.0,
-                "height": 128.0,
-                "type": "Text Display",
-                "properties": {
-                  "topic": "/Tunable/Subsystem/Climber/FxArm/VelocityGains/Setpoint",
-                  "period": 0.06,
-                  "data_type": "double",
-                  "show_submit_button": false
-                }
-              },
-              {
                 "title": "Feedback",
                 "x": 0.0,
                 "y": 0.0,
@@ -934,6 +920,20 @@
                 "type": "Text Display",
                 "properties": {
                   "topic": "/Robot/Subsystem/Climber/FxArm/control/velocity/actual",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": false
+                }
+              },
+              {
+                "title": "Setpoint",
+                "x": 768.0,
+                "y": 512.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Tunable/Subsystem/Climber/FxArm/PositionGains/Setpoint",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": false

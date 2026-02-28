@@ -17,28 +17,24 @@ public class ClimberConstants extends MwConstants {
         PROFILE
     }
 
-    public final double READY_TARGET_ANGLE_HUMAN = 120.0;
-    public final double CLIMB_TARGET_ANGLE_HUMAN = 30.0;
-    public final double STOWED_ANGLE_HUMAN = 0.0;
-
     public final boolean CLIMBER_INVERTED = false;
     public final int CLIMBER_MOTOR_ID = 12;
 
     // Climber Mech Configs
-    public final double CLIMBER_GEAR_RATIO = 100.0;
+    public final double CLIMBER_GEAR_RATIO = 840.0;
     public final double ARM_LENGTH_METERS = Units.inchesToMeters(5.895);
     public final double ARM_MASS_KG = Units.lbsToKilograms(115.0);
-    public final double MIN_ANGLE_RAD = Units.degreesToRadians(0.0);
-    public final double MAX_ANGLE_RAD = Units.degreesToRadians(180 - STOWED_ANGLE_HUMAN);
+    public final double MIN_ANGLE_RAD = Units.degreesToRadians(-90.0);
+    public final double MAX_ANGLE_RAD = Units.degreesToRadians(130.0);
 
     public final FxMotorConfig CLIMBER_MOTOR_CONFIG = new FxMotorConfig();
 
     // Climber targets and measurements
     public final double READY_TARGET_ANGLE_RAD =
-            Units.degreesToRadians(180 - READY_TARGET_ANGLE_HUMAN);
+            Units.degreesToRadians(126.05);
     public final double CLIMB_TARGET_ANGLE_RAD =
-            Units.degreesToRadians(180 - CLIMB_TARGET_ANGLE_HUMAN);
-    public final double STOWED_ANGLE_RAD = Units.degreesToRadians(180 - STOWED_ANGLE_HUMAN);
+            Units.degreesToRadians(-60.0);
+    public final double STOWED_ANGLE_RAD = Units.degreesToRadians(0);
 
     public final double CLIMBER_VOLTAGE_FF = 0.0;
 
@@ -48,8 +44,8 @@ public class ClimberConstants extends MwConstants {
 
     public final SlotConfigs CLIMBER_POSITION_GAINS =
             new SlotConfigs()
-                    .withKP(10.0)
-                    .withKI(5.0)
+                    .withKP(200.0)
+                    .withKI(10.0)
                     .withKD(0.0)
                     .withKS(0.0)
                     .withKV(0.0)

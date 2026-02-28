@@ -62,8 +62,8 @@ public class ShooterConstants extends MwConstants {
 
     // Control Setpoints
     public final double SHOOT_DUTY_CYCLE_REDUCED = 0.3; // 50% power for shooting
-    public final double INDEXER_DUTY_CYCLE = 0.5; // 30% power for indexing
-    public final double INDEXER_DUTY_CYCLE_STORE = -0.7;
+    public final double INDEXER_DUTY_CYCLE = 0.3; // 30% power for indexing
+    public final double INDEXER_DUTY_CYCLE_STORE = -0.3;
     public final double TRACTION_EFF_SHOOTER = 1.0;
 
     // Adjustments

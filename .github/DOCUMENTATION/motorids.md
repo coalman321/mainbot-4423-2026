@@ -27,3 +27,5 @@ Shooter Feeder: 11
 Climber motor: 12
 
 Intake motor: 13
+
+Climber Gear Ratio: 840:1

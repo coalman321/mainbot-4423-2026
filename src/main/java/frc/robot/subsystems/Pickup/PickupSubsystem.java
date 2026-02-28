@@ -59,8 +59,8 @@ public class PickupSubsystem extends MwSubsystem<PickupStates, PickupConstants> 
                 .kV(CONSTANTS.Vel_KV, ClosedLoopSlot.kSlot1)
                 .kA(CONSTANTS.Vel_KA, ClosedLoopSlot.kSlot1);
 
-        pickupMotor.configure(
-                pickupConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
+        // pickupMotor.configure(
+        //         pickupConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
 
         system_state_ = PickupStates.IDLE;
         setTargetDutyCycle(CONSTANTS.IDLE_DC);

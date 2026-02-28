@@ -150,6 +150,8 @@ public class PickupSubsystem extends MwSubsystem<PickupStates, PickupConstants> 
                     setTargetVelocity(CONSTANTS.REVERSE_SPEED);
                     TargetVelocity = CONSTANTS.REVERSE_SPEED;
                     break;
+                case PROFILE:
+                break;
             }
         }
 
@@ -171,6 +173,7 @@ public class PickupSubsystem extends MwSubsystem<PickupStates, PickupConstants> 
         DogLog.log(getSubsystemKey() + "/Pickup/ControlOutput", pickupMotor.getAppliedOutput());
         DogLog.log(getSubsystemKey() + "/Pickup/ControlMotorCurrent", pickupMotor.getOutputCurrent());
         DogLog.log(getSubsystemKey() + "/Pickup/ControlType", pickupControl.getControlType());
+        DogLog.log(getSubsystemKey() + "/Pickup/MotorTemperature", pickupMotor.getMotorTemperature());
     }
 
     public void setTargetDutyCycle(double DC) {

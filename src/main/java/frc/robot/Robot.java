@@ -117,7 +117,6 @@ public class Robot extends TimedRobot {
         CommandScheduler.getInstance().cancelAll();
         SwerveSubsystem.getInstance().setWantedState(SwerveStates.FIELD_CENTRIC);
         ClimberSubsystem.getInstance().setWantedState(ClimberStates.READY);
-        PickupSubsystem.getInstance().setWantedState(PickupStates.PICKUP);
     }
 
     @Override
@@ -128,6 +127,7 @@ public class Robot extends TimedRobot {
         CommandScheduler.getInstance().cancelAll();
         ShooterSubsystem.getInstance().setWantedState(ShooterStates.PROFILE);
         ClimberSubsystem.getInstance().setWantedState(ClimberStates.PROFILE);
+        PickupSubsystem.getInstance().setWantedState(PickupStates.PROFILE);
     }
 
     @Override

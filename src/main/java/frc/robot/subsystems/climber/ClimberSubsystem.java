@@ -44,7 +44,7 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
                         CONSTANTS.MAX_ANGLE_RAD);
 
         DogLog.tunable(
-                getSubsystemKey() + "Climber/EffFactor",
+                getSubsystemKey() + "Climber/FeedForward",
                 CONSTANTS.CLIMBER_VOLTAGE_FF,
                 (val) -> feed_forward = val);
     }

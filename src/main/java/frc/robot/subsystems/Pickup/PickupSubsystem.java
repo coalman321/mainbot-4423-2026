@@ -1,4 +1,4 @@
-package frc.robot.subsystems.Pickup;
+package frc.robot.subsystems.pickup;
 
 import com.marswars.subsystem.MwSubsystem;
 import com.marswars.subsystem.SubsystemIoBase;
@@ -6,13 +6,14 @@ import com.revrobotics.PersistMode;
 import com.revrobotics.RelativeEncoder;
 import com.revrobotics.ResetMode;
 import com.revrobotics.spark.ClosedLoopSlot;
+import com.revrobotics.spark.FeedbackSensor;
 import com.revrobotics.spark.SparkBase.ControlType;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.config.SparkFlexConfig;
-import com.revrobotics.spark.config.SparkMaxConfig.Presets;
+import com.revrobotics.spark.config.SparkFlexConfig.Presets;
 import dev.doglog.DogLog;
-import frc.robot.subsystems.Pickup.PickupConstants.PickupStates;
+import frc.robot.subsystems.pickup.PickupConstants.PickupStates;
 import java.util.Arrays;
 import java.util.List;
 
@@ -26,103 +27,146 @@ public class PickupSubsystem extends MwSubsystem<PickupStates, PickupConstants> 
         return instance_;
     }
 
-    // PickupConstants CONSTANTS = new PickupConstants();
-    // PickupStates system_state_;
-
+    // Declare motor classes
     private SparkFlex pickupMotor;
+    private SparkFlexConfig pickupConfig;
     private SparkClosedLoopController pickupControl;
     private RelativeEncoder pickupSensor;
 
-    private double TargetVelocity;
-    private SparkFlexConfig pickupConfig;
+    // set default velocity gains
+    private double VelKp_ = CONSTANTS.VEL_KP;
+    private double VelKi_ = CONSTANTS.VEL_KI;
+    private double VelKd_ = CONSTANTS.VEL_KD;
+    private double VelKs_ = CONSTANTS.VEL_KS;
+    private double VelKv_ = CONSTANTS.VEL_KV;
+    private double VelKa_ = CONSTANTS.VEL_KA;
 
-    // AdvantageScope tunables / manual setpoint
-    private double teleopSetpoint = 0.0;
-    private boolean useSetpoint = false;
+    // PROFILE tunables / manual setpoint
+    private double profileSetpoint = 0.0;
 
     public PickupSubsystem() {
         super(PickupStates.IDLE, new PickupConstants());
-        pickupConfig = new SparkFlexConfig();
-        pickupMotor = new SparkFlex(
-                CONSTANTS.PICKUP_ID,
-                com.revrobotics.spark.SparkLowLevel.MotorType.kBrushless);
 
-        pickupConfig.apply(Presets.REV_Vortex);
+        // Initialize the SPARKFLEX and get encoder and closed loop controller
+        pickupMotor =
+                new SparkFlex(
+                        CONSTANTS.PICKUP_ID,
+                        com.revrobotics.spark.SparkLowLevel.MotorType.kBrushless);
+
+        pickupConfig = new SparkFlexConfig();
         pickupControl = pickupMotor.getClosedLoopController();
         pickupSensor = pickupMotor.getEncoder();
 
-        pickupConfig.closedLoop
-                .p(CONSTANTS.Vel_KP, ClosedLoopSlot.kSlot1)
-                .i(CONSTANTS.Vel_KI, ClosedLoopSlot.kSlot1)
-                .d(CONSTANTS.Vel_KD, ClosedLoopSlot.kSlot1).feedForward
-                .kS(CONSTANTS.Vel_KS, ClosedLoopSlot.kSlot1)
-                .kV(CONSTANTS.Vel_KV, ClosedLoopSlot.kSlot1)
-                .kA(CONSTANTS.Vel_KA, ClosedLoopSlot.kSlot1);
+        pickupConfig.disableFollowerMode(); // disable follower mode
+        pickupConfig.closedLoop.feedbackSensor(
+                FeedbackSensor.kPrimaryEncoder); // Use motor feedback sensor
 
-        // pickupMotor.configure(
-        //         pickupConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
+        pickupConfig.apply(Presets.REV_Vortex); // DEBUG??
+        /*
+         * Configure encoder conversion factors
+         * Technically not needed as using integrated encoder and unity gear ratio
+         */
+        pickupConfig.encoder.positionConversionFactor(1).velocityConversionFactor(1);
 
-        system_state_ = PickupStates.IDLE;
-        setTargetDutyCycle(CONSTANTS.IDLE_DC);
-        TargetVelocity = 0.0;
+        // Configure closed loop control
+        // kSlot 1 is velocity control
+        // pickupConfig
+        //         .closedLoop
+        //         .feedbackSensor(FeedbackSensor.kPrimaryEncoder)
+        //         .p(VelKp_, ClosedLoopSlot.kSlot1)
+        //         .i(VelKi_, ClosedLoopSlot.kSlot1)
+        //         .d(VelKd_, ClosedLoopSlot.kSlot1);
+
+        // // feedforward specific gains
+        // pickupConfig
+        //         .closedLoop
+        //         .feedForward
+        //         .kS(VelKs_, ClosedLoopSlot.kSlot1) // Constant offset in Volts
+        //         .kV(VelKv_, ClosedLoopSlot.kSlot1) // Velocity feedforward gain Volts / RPM
+        //         .kA(VelKa_, ClosedLoopSlot.kSlot1); // Accelertion feedford gain Volts / RPM/sec
+        // ??
+
+        pickupMotor.configure(
+                pickupConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
+        // pickupConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+
+        // Set initial conditions
+
+        system_state_ = PickupStates.PICKUP; // ADDED FOR DEBUG
+        setTargetVelocity(55); // ADDED FOR DEBUG
+
+        // system_state_ = PickupStates.IDLE;           // REMOVED FOR DEBUG
+        // setTargetDutyCycle(CONSTANTS.IDLE_DC);       // REMOVED FOR DEBUG
+
+        // Set up governor gain tuning interface
         DogLog.tunable(
                 getSubsystemKey() + "Pickup/KS",
-                CONSTANTS.Vel_KS,
-                (val) -> { CONSTANTS.Vel_KS = val; setGains(); });
+                VelKs_,
+                (val) -> {
+                    VelKs_ = val;
+                    setKs();
+                });
 
         DogLog.tunable(
                 getSubsystemKey() + "Pickup/KV",
-                CONSTANTS.Vel_KV,
-                (val) -> { CONSTANTS.Vel_KV = val; setGains(); });
-
-        DogLog.tunable(
-                getSubsystemKey() + "Pickup/KP",
-                CONSTANTS.Vel_KP,
-                (val) -> { CONSTANTS.Vel_KP = val; setGains(); });
-
-        DogLog.tunable(
-                getSubsystemKey() + "Pickup/KI",
-                CONSTANTS.Vel_KI,
-                (val) -> { CONSTANTS.Vel_KI = val; setGains(); });
-
-        DogLog.tunable(
-                getSubsystemKey() + "Pickup/KD",
-                CONSTANTS.Vel_KD,
-                (val) -> { CONSTANTS.Vel_KD = val; setGains(); });
+                VelKv_,
+                (val) -> {
+                    VelKv_ = val;
+                    setKv();
+                });
 
         DogLog.tunable(
                 getSubsystemKey() + "Pickup/KA",
-                CONSTANTS.Vel_KA,
-                (val) -> { CONSTANTS.Vel_KA = val; setGains(); });
-
-        // Manual setpoint exposed to AdvantageScope (telemetry/tuning)
-        DogLog.tunable(
-                getSubsystemKey() + "Pickup/Setpoint",
-                teleopSetpoint,
+                VelKa_,
                 (val) -> {
-                    teleopSetpoint = val;
-                    if (useSetpoint) {
-                        setTargetVelocity(teleopSetpoint);
-                    }
+                    VelKa_ = val;
+                    setKa();
                 });
 
         DogLog.tunable(
-                getSubsystemKey() + "Pickup/UseSetpoint",
-                useSetpoint ? 1.0 : 0.0,
+                getSubsystemKey() + "Pickup/KP",
+                VelKp_,
                 (val) -> {
-                    useSetpoint = val != 0.0;
-                    if (useSetpoint) {
-                        setTargetVelocity(teleopSetpoint);
-                    } else {
-                        // restore behavior based on current state
-                        reset();
-                    }
+                    VelKp_ = val;
+                    setKp();
+                });
+
+        DogLog.tunable(
+                getSubsystemKey() + "Pickup/KI",
+                VelKi_,
+                (val) -> {
+                    VelKi_ = val;
+                    setKi();
                 });
 
         DogLog.tunable(
                 getSubsystemKey() + "Pickup/KD",
-                CONSTANTS.Vel_KD,
-                (val) -> CONSTANTS.Vel_KD = val);
+                VelKd_,
+                (val) -> {
+                    VelKd_ = val;
+                    setKd();
+                });
+
+        // Manual setpoint for PROFILE Mode
+        DogLog.tunable(
+                getSubsystemKey() + "Pickup/VelSetpoint",
+                profileSetpoint,
+                (val) -> {
+                    profileSetpoint = val;
+                    if (system_state_ == PickupStates.PROFILE) {
+                        setTargetVelocity(profileSetpoint);
+                    }
+                });
+
+        DogLog.tunable(
+                getSubsystemKey() + "Pickup/DCSetpoint",
+                profileSetpoint,
+                (val) -> {
+                    profileSetpoint = val;
+                    if (system_state_ == PickupStates.PROFILE) {
+                        setTargetDutyCycle(profileSetpoint);
+                    }
+                });
     }
 
     public void handleStateTransitions(PickupStates wanted) {
@@ -132,56 +176,64 @@ public class PickupSubsystem extends MwSubsystem<PickupStates, PickupConstants> 
     @Override
     public void updateLogic(double timestamp) {
         // if manual setpoint is enabled use it directly
-        if (useSetpoint) {
-            setTargetVelocity(teleopSetpoint);
-            TargetVelocity = teleopSetpoint;
-        } else {
-            switch (system_state_) {
-                default:
-                case IDLE:
-                    setTargetDutyCycle(CONSTANTS.IDLE_DC);
-                    TargetVelocity = 0.0;
-                    break;
-                case PICKUP:
-                    setTargetVelocity(CONSTANTS.PICKUP_SPEED);
-                    TargetVelocity = CONSTANTS.PICKUP_SPEED;
-                    break;
-                case REVERSE:
-                    setTargetVelocity(CONSTANTS.REVERSE_SPEED);
-                    TargetVelocity = CONSTANTS.REVERSE_SPEED;
-                    break;
-                case PROFILE:
+
+        switch (system_state_) {
+            default:
+            case IDLE:
+                // setTargetDutyCycle(CONSTANTS.IDLE_DC);           //REMOVED FOR DEBUG
+                // setTargetVelocity(25);                          // ADDED FOR DEBUG
+                setTargetVoltage(5); // ADDED FOR DEBUG
                 break;
-            }
+            case PICKUP:
+                setTargetVelocity(CONSTANTS.PICKUP_SPEED);
+                break;
+            case REVERSE:
+                setTargetVelocity(CONSTANTS.REVERSE_SPEED);
+                break;
+            case PROFILE:
+                break;
         }
 
-        // read current velocity from the motor encoder if available, fallback to pickupSensor
-        double currentVelocity = 0.0;
-        if (pickupMotor != null) {
-            try {
-                currentVelocity = pickupMotor.getEncoder().getVelocity();
-            } catch (Exception e) {
-                currentVelocity = pickupSensor != null ? pickupSensor.getVelocity() : 0.0;
-            }
-        } else if (pickupSensor != null) {
-            currentVelocity = pickupSensor.getVelocity();
-        }
+        // Setup Data Logging
+        DogLog.log(getSubsystemKey() + "State", system_state_);
+        DogLog.log(getSubsystemKey() + "Velocity", pickupSensor.getVelocity());
+        DogLog.log(getSubsystemKey() + "TargetVelocity", pickupControl.getSetpoint());
+        DogLog.log(getSubsystemKey() + "ControlOutput", pickupMotor.getAppliedOutput());
+        DogLog.log(getSubsystemKey() + "ControlMotorCurrent", pickupMotor.getOutputCurrent());
+        DogLog.log(getSubsystemKey() + "ControlType", pickupControl.getControlType());
+        DogLog.log(getSubsystemKey() + "MotorTemperature", pickupMotor.getMotorTemperature());
+        DogLog.log(getSubsystemKey() + "BussVoltage", pickupMotor.getBusVoltage());
 
-        DogLog.log(getSubsystemKey() + "/Pickup/State", system_state_ == null ? "null" : system_state_.name());
-        DogLog.log(getSubsystemKey() + "/Pickup/Velocity", currentVelocity);
-        DogLog.log(getSubsystemKey() + "/Pickup/TargetVelocity", TargetVelocity);
-        DogLog.log(getSubsystemKey() + "/Pickup/ControlOutput", pickupMotor.getAppliedOutput());
-        DogLog.log(getSubsystemKey() + "/Pickup/ControlMotorCurrent", pickupMotor.getOutputCurrent());
-        DogLog.log(getSubsystemKey() + "/Pickup/ControlType", pickupControl.getControlType());
-        DogLog.log(getSubsystemKey() + "/Pickup/MotorTemperature", pickupMotor.getMotorTemperature());
+        DogLog.log(getSubsystemKey() + "Slot", pickupControl.getSelectedSlot());
+
+        // // read current velocity from the motor encoder if available, fallback to
+        // // pickupSensor
+        // double currentVelocity = 0.0;
+        // if (pickupMotor != null) {
+        // try {
+        // currentVelocity = pickupMotor.getEncoder().getVelocity();
+        // } catch (Exception e) {
+        // currentVelocity = pickupSensor != null ? pickupSensor.getVelocity() : 0.0;
+        // }
+        // } else if (pickupSensor != null) {
+        // currentVelocity = pickupSensor.getVelocity();
+        // }
+
     }
 
     public void setTargetDutyCycle(double DC) {
         pickupControl.setSetpoint(DC, ControlType.kDutyCycle);
+        ControlType x = pickupControl.getControlType();
     }
 
     public void setTargetVelocity(double vel) {
-        pickupControl.setSetpoint(vel, ControlType.kVelocity);
+        pickupControl.setSetpoint(vel, ControlType.kVelocity, ClosedLoopSlot.kSlot1);
+        ControlType x = pickupControl.getControlType();
+    }
+
+    public void setTargetVoltage(double vel) {
+        pickupControl.setSetpoint(vel, ControlType.kVoltage);
+        ControlType x = pickupControl.getControlType();
     }
 
     @Override
@@ -191,21 +243,52 @@ public class PickupSubsystem extends MwSubsystem<PickupStates, PickupConstants> 
 
     @Override
     public void reset() {
-        system_state_ = PickupStates.IDLE;
-        pickupControl.setSetpoint(CONSTANTS.IDLE_DC, ControlType.kDutyCycle);
+        // system_state_ = PickupStates.IDLE;                                       // REMOVED FOR
+        // DEBUG
+        // pickupControl.setSetpoint(CONSTANTS.IDLE_DC, ControlType.kDutyCycle);    // REMOVED FOR
+        // DEBUG
     }
 
+    /** called to update velocity Kp term */
+    public void setKp() {
+        pickupConfig.closedLoop.p(VelKp_, ClosedLoopSlot.kSlot1);
+        pickupMotor.configure(
+                pickupConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
+    }
 
+    /** called to update velocity Ki term */
+    public void setKi() {
+        pickupConfig.closedLoop.i(VelKi_, ClosedLoopSlot.kSlot1);
+        pickupMotor.configure(
+                pickupConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
+    }
 
-    public void setGains() {
-        pickupConfig.closedLoop
-                .p(CONSTANTS.Vel_KP, ClosedLoopSlot.kSlot1)
-                .i(CONSTANTS.Vel_KI, ClosedLoopSlot.kSlot1)
-                .d(CONSTANTS.Vel_KD, ClosedLoopSlot.kSlot1).feedForward
-                .kS(CONSTANTS.Vel_KS, ClosedLoopSlot.kSlot1)
-                .kV(CONSTANTS.Vel_KV, ClosedLoopSlot.kSlot1)
-                .kA(CONSTANTS.Vel_KA, ClosedLoopSlot.kSlot1);
+    /** called to update velocity Kd term */
+    public void setKd() {
+        pickupConfig.closedLoop.d(VelKd_, ClosedLoopSlot.kSlot1);
 
+        pickupMotor.configure(
+                pickupConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
+    }
+
+    /** called to update velocity feedforward contant term */
+    public void setKs() {
+        pickupConfig.closedLoop.feedForward.kS(VelKs_, ClosedLoopSlot.kSlot1);
+        // .kV(VelKv_, ClosedLoopSlot.kSlot1)
+        pickupMotor.configure(
+                pickupConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
+    }
+
+    /** called to update velocity feedforward velocity term */
+    public void setKv() {
+        pickupConfig.closedLoop.feedForward.kV(VelKv_, ClosedLoopSlot.kSlot1);
+        pickupMotor.configure(
+                pickupConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
+    }
+
+    /** called to update velocity feedforward acceleration term */
+    public void setKa() {
+        pickupConfig.closedLoop.feedForward.kA(VelKa_, ClosedLoopSlot.kSlot1);
         pickupMotor.configure(
                 pickupConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
     }

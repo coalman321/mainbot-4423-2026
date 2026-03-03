@@ -30,7 +30,7 @@ public class ClimberConstants extends MwConstants {
     public final MotorConfig CLIMBER_MOTOR_CONFIG = new MotorConfig();
 
     // Climber targets and measurements
-    public final double READY_TARGET_ANGLE_RAD = Units.degreesToRadians(126.05);
+    public final double READY_TARGET_ANGLE_RAD = Units.degreesToRadians(110.0);
     public final double CLIMB_TARGET_ANGLE_RAD = Units.degreesToRadians(0.0);
     public final double STOWED_ANGLE_RAD = Units.degreesToRadians(0);
 

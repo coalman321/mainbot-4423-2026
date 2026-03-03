@@ -9,8 +9,9 @@ import frc.robot.subsystems.Pickup.PickupConstants.PickupStates;
 
 public class PickupCommands {
     public static Command setPickupStatesPickup() {
-        return Commands.runOnce(
-                () -> PickupSubsystem.getInstance().setWantedState(PickupStates.PICKUP));
+        return Commands.startEnd(
+                () -> PickupSubsystem.getInstance().setWantedState(PickupStates.PICKUP),
+                () -> PickupSubsystem.getInstance().setWantedState(PickupStates.IDLE));
     }
 
     public static Command setPickupStatesIdle() {

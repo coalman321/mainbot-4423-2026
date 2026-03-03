@@ -35,7 +35,7 @@ public abstract class OI {
     public static void configureBindings() {
         DriverStation.silenceJoystickConnectionWarning(true);
 
-        // Swerve
+        // Driver Controls
         driver_controller_.rightStick().onTrue(SwerveSubsystem.getInstance().toggleFieldCentric());
         driver_controller_.rightTrigger().whileTrue(ShooterCommands.Shoot());
         driver_controller_.rightBumper().toggleOnTrue(ShooterCommands.AutoShoot());
@@ -45,16 +45,18 @@ public abstract class OI {
         driver_controller_.leftBumper().toggleOnFalse(PickupCommands.setPickupStatesIdle());
         driver_controller_.leftBumper().toggleOnTrue(PickupCommands.setPickupStatesReverse());
         driver_controller_.a().toggleOnTrue(PickupCommands.setPickupStatesPickup());
-        driver_controller_.povDown().whileTrue(ShooterCommands.AdjustSpeedNeg());
-        driver_controller_.povUp().whileTrue(ShooterCommands.AdjustSpeedPos());
-        driver_controller_.povLeft().onTrue(ShooterCommands.AdjustAngleNeg());
-        driver_controller_.povRight().onTrue(ShooterCommands.AdjustSpeedPos());
-        driver_controller_
+        driver_controller_.start().onTrue(ShooterCommands.setManualMode());
+
+        // Operator Controls
+        operator_controller_.povDown().whileTrue(ShooterCommands.AdjustSpeedNeg());
+        operator_controller_.povUp().whileTrue(ShooterCommands.AdjustSpeedPos());
+        operator_controller_.povLeft().onTrue(ShooterCommands.AdjustAngleNeg());
+        operator_controller_.povRight().onTrue(ShooterCommands.AdjustAnglePos());
+        operator_controller_
                 .x()
                 .toggleOnTrue(
                         ClimberCommands.toggleClimb()
                                 .onlyIf(ClimberSubsystem.getInstance()::isClimberReady));
-        driver_controller_.start().onTrue(ShooterCommands.setManualMode());
 
         SmartDashboard.putData(
                 "Set Wheel Offsets",
@@ -96,7 +98,8 @@ public abstract class OI {
     }
 
     /**
-     * @return driver controller joystick pov angle in degs. empty if nothing is pressed
+     * @return driver controller joystick pov angle in degs. empty if nothing is
+     *         pressed
      */
     public static Optional<Rotation2d> getDriverJoystickPOV() {
         int pov = driver_controller_.getHID().getPOV();
@@ -140,11 +143,10 @@ public abstract class OI {
                     }
                 }
 
-                boolean shift1Active =
-                        switch (alliance.get()) {
-                            case Red -> !redInactiveFirst;
-                            case Blue -> redInactiveFirst;
-                        };
+                boolean shift1Active = switch (alliance.get()) {
+                    case Red -> !redInactiveFirst;
+                    case Blue -> redInactiveFirst;
+                };
 
                 if (matchTime > 130) {
                     hubActive = true;

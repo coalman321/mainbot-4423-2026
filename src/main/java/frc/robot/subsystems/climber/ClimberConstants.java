@@ -3,9 +3,9 @@ package frc.robot.subsystems.climber;
 import com.ctre.phoenix6.configs.Slot0Configs;
 import com.ctre.phoenix6.configs.SlotConfigs;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
+import com.marswars.mechanisms.MotorConfig;
+import com.marswars.mechanisms.MotorConfig.TalonMotorType;
 import com.marswars.subsystem.MwConstants;
-import com.marswars.util.FxMotorConfig;
-import com.marswars.util.FxMotorConfig.FxMotorType;
 import edu.wpi.first.math.util.Units;
 
 public class ClimberConstants extends MwConstants {
@@ -27,7 +27,7 @@ public class ClimberConstants extends MwConstants {
     public final double MIN_ANGLE_RAD = Units.degreesToRadians(0.0);
     public final double MAX_ANGLE_RAD = Units.degreesToRadians(130.0);
 
-    public final FxMotorConfig CLIMBER_MOTOR_CONFIG = new FxMotorConfig();
+    public final MotorConfig CLIMBER_MOTOR_CONFIG = new MotorConfig();
 
     // Climber targets and measurements
     public final double READY_TARGET_ANGLE_RAD = Units.degreesToRadians(126.05);
@@ -51,9 +51,10 @@ public class ClimberConstants extends MwConstants {
 
     public ClimberConstants() {
         CLIMBER_MOTOR_CONFIG.can_id = CLIMBER_MOTOR_ID;
-        CLIMBER_MOTOR_CONFIG.motor_type = FxMotorType.X60;
+        CLIMBER_MOTOR_CONFIG.motor_type = TalonMotorType.X60;
         CLIMBER_MOTOR_CONFIG.canbus_name = "rio";
-        CLIMBER_MOTOR_CONFIG.config = new TalonFXConfiguration();
-        CLIMBER_MOTOR_CONFIG.config.Slot0 = Slot0Configs.from(CLIMBER_POSITION_GAINS);
+        TalonFXConfiguration config = new TalonFXConfiguration();
+        config.Slot0 = Slot0Configs.from(CLIMBER_POSITION_GAINS);
+        CLIMBER_MOTOR_CONFIG.apply(config);
     }
 }

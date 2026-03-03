@@ -1,11 +1,12 @@
 package frc.robot.subsystems.swerve;
 
+import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.swerve.utility.PhoenixPIDController;
+import com.marswars.mechanisms.MotorConfig;
 import com.marswars.subsystem.MwConstants;
 import com.marswars.swerve_lib.SwerveDriveConfig;
 import com.marswars.swerve_lib.module.ModuleType;
 import com.marswars.swerve_lib.module.SwerveModuleConfig;
-import com.marswars.util.FxMotorConfig;
 import com.marswars.util.PhoenixUtil;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation2d;
@@ -57,9 +58,11 @@ public class SwerveConstants extends MwConstants {
 
     public final double ROBOT_MASS_KG = Units.lbsToKilograms(115.0); // Mass of the robot in pounds
     public final double BUMPER_WIDTH_METERS =
-            Units.inchesToMeters(34.75); // Width of the bumpers in meters (y axis : left -> right)
+            Units.inchesToMeters(34.75); // Width of the bumpers in meters (y axis
+    // : left -> right)
     public final double BUMPER_LENGTH_METERS =
-            Units.inchesToMeters(34.75); // Length of the bumpers in meters (x axis : front -> back)
+            Units.inchesToMeters(34.75); // Length of the bumpers in meters (x
+    // axis : front -> back)
     public final double BUMPER_THICKNESS_METERS =
             Units.inchesToMeters(3.0); // Thickness of the bumpers in meters
 
@@ -121,9 +124,9 @@ public class SwerveConstants extends MwConstants {
     // SWERVE MODULE CONFIGURATION OBJECTS
     // =============================================================================
 
-    public final FxMotorConfig DRIVE_MOTOR_CONFIG = new FxMotorConfig();
-    public final FxMotorConfig STEER_MOTOR_CONFIG = new FxMotorConfig();
-    public final FxMotorConfig STEER_MOTOR_CONFIG_FRONT = new FxMotorConfig();
+    public final MotorConfig DRIVE_MOTOR_CONFIG = new MotorConfig();
+    public final MotorConfig STEER_MOTOR_CONFIG = new MotorConfig();
+    public final MotorConfig STEER_MOTOR_CONFIG_FRONT = new MotorConfig();
 
     public final SwerveModuleConfig FL_MODULE_CONFIG = new SwerveModuleConfig();
     public final SwerveModuleConfig FR_MODULE_CONFIG = new SwerveModuleConfig();
@@ -163,20 +166,24 @@ public class SwerveConstants extends MwConstants {
                 new Translation2d(FL_MODULE_CONFIG.location_x, FL_MODULE_CONFIG.location_y);
 
         // FL Drive Motor Configuration
-        final FxMotorConfig FL_DRIVE_MOTOR_CONFIG = new FxMotorConfig(DRIVE_MOTOR_CONFIG);
+        TalonFXConfiguration FLDriveconfig = new TalonFXConfiguration();
+        final MotorConfig FL_DRIVE_MOTOR_CONFIG = new MotorConfig(DRIVE_MOTOR_CONFIG);
         FL_DRIVE_MOTOR_CONFIG.can_id = getIntConstant("fl", "drive_id");
-        FL_DRIVE_MOTOR_CONFIG.config.MotorOutput.Inverted =
+        FLDriveconfig.MotorOutput.Inverted =
                 PhoenixUtil.toInvertedValue(getBoolConstant("fl", "invert_drive"));
+        FL_DRIVE_MOTOR_CONFIG.apply(FLDriveconfig);
         // FL_DRIVE_MOTOR_CONFIG.config.Feedback.SensorToMechanismRatio =
         // FL_MODULE_CONFIG.module_type.driveRatio;
         FL_MODULE_CONFIG.drive_motor_config = FL_DRIVE_MOTOR_CONFIG;
 
         // FL Steer Motor Configuration
         // Steer Motor Configuration
-        final FxMotorConfig FL_STEER_MOTOR_CONFIG = new FxMotorConfig(STEER_MOTOR_CONFIG_FRONT);
+        TalonFXConfiguration FLSteerconfig = new TalonFXConfiguration();
+        final MotorConfig FL_STEER_MOTOR_CONFIG = new MotorConfig(STEER_MOTOR_CONFIG_FRONT);
         FL_STEER_MOTOR_CONFIG.can_id = getIntConstant("fl", "steer_id");
-        FL_MODULE_CONFIG.steer_motor_config = FL_STEER_MOTOR_CONFIG;
 
+        FL_MODULE_CONFIG.steer_motor_config = FL_STEER_MOTOR_CONFIG;
+        FL_STEER_MOTOR_CONFIG.apply(FLSteerconfig);
         // ---------------------------------
         // FR Swerve Module Configuration
         // ---------------------------------
@@ -191,16 +198,18 @@ public class SwerveConstants extends MwConstants {
                 new Translation2d(FR_MODULE_CONFIG.location_x, FR_MODULE_CONFIG.location_y);
 
         // FR Drive Motor Configuration
-        final FxMotorConfig FR_DRIVE_MOTOR_CONFIG = new FxMotorConfig(DRIVE_MOTOR_CONFIG);
+        TalonFXConfiguration FRDriveconfig = new TalonFXConfiguration();
+        final MotorConfig FR_DRIVE_MOTOR_CONFIG = new MotorConfig(DRIVE_MOTOR_CONFIG);
         FR_DRIVE_MOTOR_CONFIG.can_id = getIntConstant("fr", "drive_id");
-        FR_DRIVE_MOTOR_CONFIG.config.MotorOutput.Inverted =
+        FRDriveconfig.MotorOutput.Inverted =
                 PhoenixUtil.toInvertedValue(getBoolConstant("fr", "invert_drive"));
         FR_MODULE_CONFIG.drive_motor_config = FR_DRIVE_MOTOR_CONFIG;
-        final FxMotorConfig FR_STEER_MOTOR_CONFIG = new FxMotorConfig(STEER_MOTOR_CONFIG_FRONT);
+        final MotorConfig FR_STEER_MOTOR_CONFIG = new MotorConfig(STEER_MOTOR_CONFIG_FRONT);
         FR_STEER_MOTOR_CONFIG.can_id = getIntConstant("fr", "steer_id");
         FR_MODULE_CONFIG.steer_motor_config = FR_STEER_MOTOR_CONFIG;
+        FR_DRIVE_MOTOR_CONFIG.apply(FRDriveconfig);
         // FR_DRIVE_MOTOR_CONFIG.config.Feedback.SensorToMechanismRatio =
-        //       FR_MODULE_CONFIG.module_type.driveRatio;
+        // FR_MODULE_CONFIG.module_type.driveRatio;
 
         // ---------------------------------
         // BL Swerve Module Configuration
@@ -216,16 +225,18 @@ public class SwerveConstants extends MwConstants {
                 new Translation2d(BL_MODULE_CONFIG.location_x, BL_MODULE_CONFIG.location_y);
 
         // BL Drive Motor Configuration
-        final FxMotorConfig BL_DRIVE_MOTOR_CONFIG = new FxMotorConfig(DRIVE_MOTOR_CONFIG);
+        TalonFXConfiguration BLDriveconfig = new TalonFXConfiguration();
+        final MotorConfig BL_DRIVE_MOTOR_CONFIG = new MotorConfig(DRIVE_MOTOR_CONFIG);
         BL_DRIVE_MOTOR_CONFIG.can_id = getIntConstant("bl", "drive_id");
-        BL_DRIVE_MOTOR_CONFIG.config.MotorOutput.Inverted =
+        BLDriveconfig.MotorOutput.Inverted =
                 PhoenixUtil.toInvertedValue(getBoolConstant("bl", "invert_drive"));
         BL_MODULE_CONFIG.drive_motor_config = BL_DRIVE_MOTOR_CONFIG;
+        BL_DRIVE_MOTOR_CONFIG.apply(BLDriveconfig);
         // BL_DRIVE_MOTOR_CONFIG.config.Feedback.SensorToMechanismRatio =
-        //       BL_MODULE_CONFIG.module_type.driveRatio;
+        // BL_MODULE_CONFIG.module_type.driveRatio;
 
         // BL Steer Motor Configuration
-        final FxMotorConfig BL_STEER_MOTOR_CONFIG = new FxMotorConfig(STEER_MOTOR_CONFIG);
+        final MotorConfig BL_STEER_MOTOR_CONFIG = new MotorConfig(STEER_MOTOR_CONFIG);
         BL_STEER_MOTOR_CONFIG.can_id = getIntConstant("bl", "steer_id");
         BL_MODULE_CONFIG.steer_motor_config = BL_STEER_MOTOR_CONFIG;
 
@@ -243,16 +254,18 @@ public class SwerveConstants extends MwConstants {
                 new Translation2d(BR_MODULE_CONFIG.location_x, BR_MODULE_CONFIG.location_y);
 
         // BR Drive Motor Configuration
-        final FxMotorConfig BR_DRIVE_MOTOR_CONFIG = new FxMotorConfig(DRIVE_MOTOR_CONFIG);
+        TalonFXConfiguration BRDriveconfig = new TalonFXConfiguration();
+        final MotorConfig BR_DRIVE_MOTOR_CONFIG = new MotorConfig(DRIVE_MOTOR_CONFIG);
         BR_DRIVE_MOTOR_CONFIG.can_id = getIntConstant("br", "drive_id");
-        BR_DRIVE_MOTOR_CONFIG.config.MotorOutput.Inverted =
+        BRDriveconfig.MotorOutput.Inverted =
                 PhoenixUtil.toInvertedValue(getBoolConstant("br", "invert_drive"));
         BR_MODULE_CONFIG.drive_motor_config = BR_DRIVE_MOTOR_CONFIG;
+        BR_DRIVE_MOTOR_CONFIG.apply(BRDriveconfig);
         // BR_DRIVE_MOTOR_CONFIG.config.Feedback.SensorToMechanismRatio =
-        //        BR_MODULE_CONFIG.module_type.driveRatio;
+        // BR_MODULE_CONFIG.module_type.driveRatio;
 
         // BR Steer Motor Configuration
-        final FxMotorConfig BR_STEER_MOTOR_CONFIG = new FxMotorConfig(STEER_MOTOR_CONFIG);
+        final MotorConfig BR_STEER_MOTOR_CONFIG = new MotorConfig(STEER_MOTOR_CONFIG);
         BR_STEER_MOTOR_CONFIG.can_id = getIntConstant("br", "steer_id");
         BR_MODULE_CONFIG.steer_motor_config = BR_STEER_MOTOR_CONFIG;
 

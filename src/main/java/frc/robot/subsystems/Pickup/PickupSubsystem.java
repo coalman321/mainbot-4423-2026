@@ -76,10 +76,10 @@ public class PickupSubsystem extends MwSubsystem<PickupStates, PickupConstants> 
                 .p(VelKp_, ClosedLoopSlot.kSlot1)
                 .i(VelKi_, ClosedLoopSlot.kSlot1)
                 .d(VelKd_, ClosedLoopSlot.kSlot1);
-                // .feedForward
-                // .kS(VelKs_, ClosedLoopSlot.kSlot1) // Constant offset in Volts
-                // .kV(VelKv_, ClosedLoopSlot.kSlot1) // Velocity feedforward gain Volts / RPM
-                // .kA(VelKa_, ClosedLoopSlot.kSlot1); // Accelertion feedford gain Volts / RPM/sec
+        // .feedForward
+        // .kS(VelKs_, ClosedLoopSlot.kSlot1) // Constant offset in Volts
+        // .kV(VelKv_, ClosedLoopSlot.kSlot1) // Velocity feedforward gain Volts / RPM
+        // .kA(VelKa_, ClosedLoopSlot.kSlot1); // Accelertion feedford gain Volts / RPM/sec
 
         pickupConfig.inverted(CONSTANTS.PICKUP_INVERTED);
 
@@ -237,10 +237,8 @@ public class PickupSubsystem extends MwSubsystem<PickupStates, PickupConstants> 
     }
 
     @Override
-
     public void reset() {
-        system_state_ = PickupStates.IDLE;                                       // REMOVED FOR
-      
+        system_state_ = PickupStates.IDLE; // REMOVED FOR
     }
 
     /** called to update velocity Kp term */

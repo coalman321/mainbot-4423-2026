@@ -32,7 +32,7 @@ public class PickupConstants extends MwConstants {
     // public final double INTAKE_GEAR_RATIO = 1.0; // gear ratio here ex 1.0;
 
     // Control Setpoints
-    public final double INTAKE_DUTY_CYCLE = 0.5; // power here; // 50% power for intaking
+    public final double INTAKE_DUTY_CYCLE = 0.4; // power here; // 50% power for intaking
 
     public PickupConstants() {
         // RollerConstants

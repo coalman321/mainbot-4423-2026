@@ -118,6 +118,7 @@ public class Robot extends TimedRobot {
         SwerveSubsystem.getInstance().setWantedState(SwerveStates.FIELD_CENTRIC);
         ClimberSubsystem.getInstance().setWantedState(ClimberStates.READY);
         PickupSubsystem.getInstance().setWantedState(PickupStates.IDLE);
+        ShooterSubsystem.getInstance().setWantedState(ShooterStates.IDLE);
     }
 
     @Override

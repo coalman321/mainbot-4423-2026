@@ -182,11 +182,12 @@ public class PickupSubsystem extends MwSubsystem<PickupStates, PickupConstants> 
                 // setTargetVoltage(5); // ADDED FOR DEBUG
                 break;
             case PICKUP:
-                setTargetVelocity(CONSTANTS.PICKUP_SPEED);
-
+                //setTargetVelocity(CONSTANTS.PICKUP_SPEED);
+                setTargetDutyCycle(CONSTANTS.INTAKE_DUTY_CYCLE);
                 break;
             case REVERSE:
-                setTargetVelocity(CONSTANTS.REVERSE_SPEED);
+                //setTargetVelocity(CONSTANTS.REVERSE_SPEED);
+                setTargetDutyCycle(-CONSTANTS.INTAKE_DUTY_CYCLE);
                 break;
             case PROFILE:
                 break;

@@ -56,14 +56,14 @@ public class ShooterConstants extends MwConstants {
 
     // Indexer Mech Config
     public final int INDEXER_ID = 11;
-    public final boolean INDEXER_INVERTED = true;
+    public final boolean INDEXER_INVERTED = false;
     public final double INDEXER_GEAR_RATIO = 1.0;
     public final MotorConfig INDEX_MOTOR_CONFIG = new MotorConfig();
 
     // Control Setpoints
     public final double SHOOT_DUTY_CYCLE_REDUCED = 0.3; // 50% power for shooting
-    public final double INDEXER_DUTY_CYCLE = 0.3; // 30% power for indexing
-    public final double INDEXER_DUTY_CYCLE_STORE = -0.3;
+    public final double INDEXER_DUTY_CYCLE = -0.3; // 30% power for indexing
+    public final double INDEXER_DUTY_CYCLE_STORE = 0.3;
     public final double TRACTION_EFF_SHOOTER = 1.0;
 
     // Adjustments
@@ -105,7 +105,7 @@ public class ShooterConstants extends MwConstants {
         SHOOTER_MOTOR_CONFIG_FOLLOWER.canbus_name = "rio";
         shooterFollowerConfig.MotorOutput.Inverted =
                 PhoenixUtil.toInvertedValue(SHOOTER_INVERTED_FOLLOWER);
-        shooterFollowerConfig.Slot1 = Slot1Configs.from(SHOOTER_VELOCITY_GAINS);
+        shooterConfig.Slot1 = Slot1Configs.from(SHOOTER_VELOCITY_GAINS);
         SHOOTER_MOTOR_CONFIG_FOLLOWER.apply(shooterFollowerConfig);
     }
 }

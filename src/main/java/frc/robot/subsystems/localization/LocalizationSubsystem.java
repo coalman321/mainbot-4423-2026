@@ -22,6 +22,8 @@ import edu.wpi.first.math.numbers.N1;
 import edu.wpi.first.math.numbers.N3;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
+import edu.wpi.first.wpilibj.RobotState;
+import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj.smartdashboard.Field2d;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.subsystems.localization.LocalizationConstants.LocalizationStates;
@@ -36,14 +38,6 @@ import java.util.Set;
 public class LocalizationSubsystem extends MwSubsystem<LocalizationStates, LocalizationConstants> {
     private static LocalizationSubsystem instance_ = null;
 
-    // Singleton Accessor
-    public static LocalizationSubsystem getInstance() {
-        if (instance_ == null) {
-            instance_ = new LocalizationSubsystem();
-        }
-        return instance_;
-    }
-
     private SwerveDrivePoseEstimator smooth_pose_estimator_;
     private SwerveDrivePoseEstimator field_pose_estimator_;
     private Field2d field_visualizer_ = new Field2d();
@@ -55,6 +49,19 @@ public class LocalizationSubsystem extends MwSubsystem<LocalizationStates, Local
     private ArrayList<Pose2d> estimated_vision_poses_ = new ArrayList<Pose2d>();
     private boolean swerve_noise_enabled_ = false;
 
+    // Timer to prevent continuous gyro updates while disabled
+    private final Timer disabled_gyro_update_timer_ = new Timer();
+
+    // getInstance
+    // Singleton Accessor
+    public static LocalizationSubsystem getInstance() {
+        if (instance_ == null) {
+            instance_ = new LocalizationSubsystem();
+        }
+        return instance_;
+    }
+
+    // Constructor
     public LocalizationSubsystem() {
         // (Default State, Constants Class)
         super(LocalizationStates.FULL, new LocalizationConstants());
@@ -79,22 +86,29 @@ public class LocalizationSubsystem extends MwSubsystem<LocalizationStates, Local
                         module_positions,
                         Pose2d.kZero,
                         CONSTANTS.DEFAULT_ODOM_COVARIANCE,
-                        CONSTANTS.DEFAULT_VISION_COVARIANCE);
+                        CONSTANTS.DEFAULT_VISION_STD_DEV);
 
         // Put the field visualizer on SmartDashboard once during initialization
         SmartDashboard.putData("Field", field_visualizer_);
+        DogLog.log(getSubsystemKey() + "SwerveNoise", false);
+
+        // Start the timer for disabled gyro updates
+        disabled_gyro_update_timer_.start();
     }
 
-    @Override
-    public List<SubsystemIoBase> getIos() {
-        return Arrays.asList();
-    }
-
+    // reset
     @Override
     public void reset() {
         system_state_ = LocalizationStates.FULL;
     }
 
+    // getIos
+    @Override
+    public List<SubsystemIoBase> getIos() {
+        return Arrays.asList();
+    }
+
+    // updateLogic
     @Override
     public void updateLogic(double timestamp) {
         // Get latest swerve measurements from odometry thread
@@ -113,8 +127,8 @@ public class LocalizationSubsystem extends MwSubsystem<LocalizationStates, Local
                         field_pose_estimator_,
                         vision_measurements,
                         shooting_focus_tags_,
-                        CONSTANTS.SHOOTING_FOCUSED_COVARIANCE,
-                        CONSTANTS.SHOOTING_NOT_FOCUSED_COVARIANCE);
+                        CONSTANTS.SHOOTING_FOCUSED_STD_DEV,
+                        CONSTANTS.SHOOTING_NOT_FOCUSED_STD_DEV);
                 break;
             case CLIMBING_FOCUS: // This state uses the same swerve measurements but different
                 // vision covariances based on climbing-focused tags
@@ -124,8 +138,8 @@ public class LocalizationSubsystem extends MwSubsystem<LocalizationStates, Local
                         field_pose_estimator_,
                         vision_measurements,
                         climbing_focus_tags_,
-                        CONSTANTS.CLIMBING_FOCUSED_COVARIANCE,
-                        CONSTANTS.CLIMBING_NOT_FOCUSED_COVARIANCE);
+                        CONSTANTS.CLIMBING_FOCUSED_STD_DEV,
+                        CONSTANTS.CLIMBING_NOT_FOCUSED_STD_DEV);
                 break;
             case FULL: // This state uses full odometry + vision data
             default:
@@ -137,6 +151,21 @@ public class LocalizationSubsystem extends MwSubsystem<LocalizationStates, Local
 
         // Update field visualizer with the latest field-relative pose
         field_visualizer_.setRobotPose(getFieldPose());
+
+        // If the robot is disabled and there is a client connection with valid vision data,
+        // periodically update the gyro yaw to correct for drift. This is done AFTER all
+        // measurements are applied to prevent feedback loops.
+        if (RobotState.isDisabled()
+                && ProxyServerThread.getInstance().hasClientConnection()
+                && !vision_measurements.isEmpty()
+                && disabled_gyro_update_timer_.hasElapsed(1.0)) {
+            SwerveSubsystem.getInstance()
+                    .setGyroYaw(field_pose_estimator_.getEstimatedPosition().getRotation());
+            disabled_gyro_update_timer_.restart();
+        } else if (!RobotState.isDisabled()) {
+            // Reset timer when robot is enabled
+            disabled_gyro_update_timer_.restart();
+        }
 
         // Log the pose estimates
         DogLog.log(getSubsystemKey() + "SmoothPose", getSmoothPose());
@@ -154,109 +183,9 @@ public class LocalizationSubsystem extends MwSubsystem<LocalizationStates, Local
         estimated_vision_poses_.clear();
     }
 
-    /**
-     * Applies vision measurements from the proxy server to the field pose estimator. Uses default
-     * covariance for all measurements.
-     *
-     * @param pose_estimator The pose estimator to update
-     * @param vision_measurements The list of vision measurements to apply
-     */
-    private void applyVisionMeasurements(
-            SwerveDrivePoseEstimator pose_estimator, List<TagSolutionData> vision_measurements) {
-        // Use filtered method with empty filter set - all measurements use default covariance
-        applyFilteredVisionMeasurements(
-                pose_estimator,
-                vision_measurements,
-                Set.of(), // Empty filter set
-                CONSTANTS.DEFAULT_VISION_COVARIANCE,
-                CONSTANTS.DEFAULT_VISION_COVARIANCE);
-    }
-
-    /**
-     * Applies vision measurements with different covariances based on detected tag IDs.
-     * Measurements containing any tag ID in the filtered set use the "included" covariance, while
-     * all others use the "excluded" covariance.
-     *
-     * @param pose_estimator The pose estimator to update
-     * @param vision_measurements The list of vision measurements to apply
-     * @param filtered_ids Set of tag IDs to filter for (empty set means all use excluded
-     *     covariance)
-     * @param included_covariance Covariance matrix for measurements containing filtered tags
-     * @param excluded_covariance Covariance matrix for measurements not containing filtered tags
-     */
-    private void applyFilteredVisionMeasurements(
-            SwerveDrivePoseEstimator pose_estimator,
-            List<TagSolutionData> vision_measurements,
-            Set<Integer> filtered_ids,
-            Matrix<N3, N1> included_covariance,
-            Matrix<N3, N1> excluded_covariance) {
-
-        if (SwerveSubsystem.getInstance().getGyroYawRate() > CONSTANTS.YAW_RATE_DISCARD) {
-            // If the robot is spinning too fast, discard all vision measurements to prevent
-            // localization errors from blurred vision data
-            return;
-        }
-
-        for (TagSolutionData vision_data : vision_measurements) {
-            // Skip measurement with no detected tags
-            if (vision_data.detectedIds.isEmpty()) {
-                continue;
-            }
-
-            // Skip measurement if rotation difference is too large
-            double rotation_difference =
-                    Math.abs(
-                            getFieldPose()
-                                    .getRotation()
-                                    .minus(vision_data.pose.getRotation())
-                                    .getRadians());
-            if (rotation_difference > CONSTANTS.MAX_ROTATION_DIFFERENCE) {
-                continue;
-            }
-
-            // Check if any detected tag ID is in the filtered set (O(1) lookup)
-            boolean contains_filtered_id = false;
-            for (int detected_id : vision_data.detectedIds) {
-                if (filtered_ids.contains(detected_id)) {
-                    contains_filtered_id = true;
-                    break;
-                }
-            }
-
-            // Apply the appropriate standard deviation matrix
-            Matrix<N3, N1> covariance =
-                    contains_filtered_id ? included_covariance : excluded_covariance;
-            pose_estimator.addVisionMeasurement(
-                    vision_data.pose, vision_data.timestamp.getSeconds(), covariance);
-
-            // Log detected tag poses and estimated vision poses
-            for (int tag_id : vision_data.detectedIds) {
-                Optional<Pose3d> tag_layout_pose = CONSTANTS.APRIL_TAG_LAYOUT.getTagPose(tag_id);
-                if (tag_layout_pose.isPresent()) detected_tag_poses_.add(tag_layout_pose.get());
-            }
-            estimated_vision_poses_.add(vision_data.pose);
-        }
-    }
-
-    /**
-     * Applies swerve measurements to the given pose estimator with optional noise.
-     *
-     * @param pose_estimator The pose estimator to update
-     * @param swerve_measurements The list of swerve measurements to apply
-     */
-    private void applySwerveMeasurements(
-            SwerveDrivePoseEstimator pose_estimator, List<SwerveMeasurement> swerve_measurements) {
-        for (SwerveMeasurement measurement : swerve_measurements) {
-            // Optionally add noise for simulation
-            if (swerve_noise_enabled_) {
-                measurement = SimulationSubsystem.getInstance().addNoise(measurement);
-            }
-
-            // Update the given Pose Estimator
-            pose_estimator.updateWithTime(
-                    measurement.timestamp, measurement.gyro_yaw, measurement.module_positions);
-        }
-    }
+    // =============================================================================
+    // PUBLIC HELPER METHODS
+    // =============================================================================
 
     /**
      * @return The smoothed pose estimate of the robot.
@@ -304,11 +233,12 @@ public class LocalizationSubsystem extends MwSubsystem<LocalizationStates, Local
     }
 
     /**
-     * @return The chassis speeds in field-relative vectors
+     * @return The current chassis speeds in field-relative vectors
      */
-    public ChassisSpeeds getChassisSpeedsFieldRelative() {
+    public ChassisSpeeds getCurrentChassisSpeedsFieldRelative() {
         return ChassisSpeeds.fromRobotRelativeSpeeds(
-                SwerveSubsystem.getInstance().getChassisSpeeds(), getFieldPose().getRotation());
+                SwerveSubsystem.getInstance().getCurrentChassisSpeeds(),
+                getFieldPose().getRotation());
     }
 
     /**
@@ -318,6 +248,7 @@ public class LocalizationSubsystem extends MwSubsystem<LocalizationStates, Local
      * data.
      */
     public void enableSwerveMeasurementNoise() {
+        DogLog.log(getSubsystemKey() + "SwerveNoise", true);
         swerve_noise_enabled_ = true;
     }
 
@@ -336,4 +267,115 @@ public class LocalizationSubsystem extends MwSubsystem<LocalizationStates, Local
             climbing_focus_tags_ = CONSTANTS.CLIMBING_FOCUS_TAG_IDS_RED;
         }
     }
+
+    // =============================================================================
+    // PRIVATE HELPER METHODS
+    // =============================================================================
+
+    /**
+     * Applies vision measurements from the proxy server to the field pose estimator. Uses default
+     * covariance for all measurements.
+     *
+     * @param pose_estimator The pose estimator to update
+     * @param vision_measurements The list of vision measurements to apply
+     */
+    private void applyVisionMeasurements(
+            SwerveDrivePoseEstimator pose_estimator, List<TagSolutionData> vision_measurements) {
+        // Use filtered method with empty filter set - all measurements use default covariance
+        applyFilteredVisionMeasurements(
+                pose_estimator,
+                vision_measurements,
+                Set.of(), // Empty filter set
+                CONSTANTS.DEFAULT_VISION_STD_DEV,
+                CONSTANTS.DEFAULT_VISION_STD_DEV);
+    }
+
+    /**
+     * Applies vision measurements with different covariances based on detected tag IDs.
+     * Measurements containing any tag ID in the filtered set use the "included" covariance, while
+     * all others use the "excluded" covariance.
+     *
+     * @param pose_estimator The pose estimator to update
+     * @param vision_measurements The list of vision measurements to apply
+     * @param filtered_ids Set of tag IDs to filter for (empty set means all use excluded
+     *     covariance)
+     * @param included_covariance Covariance matrix for measurements containing filtered tags
+     * @param excluded_covariance Covariance matrix for measurements not containing filtered tags
+     */
+    private void applyFilteredVisionMeasurements(
+            SwerveDrivePoseEstimator pose_estimator,
+            List<TagSolutionData> vision_measurements,
+            Set<Integer> filtered_ids,
+            Matrix<N3, N1> included_covariance,
+            Matrix<N3, N1> excluded_covariance) {
+
+        if (SwerveSubsystem.getInstance().getGyroYawRate() > CONSTANTS.YAW_RATE_DISCARD) {
+            // If the robot is spinning too fast, discard all vision measurements to prevent
+            // localization errors from blurred vision data
+            return;
+        }
+
+        for (TagSolutionData vision_data : vision_measurements) {
+            // Skip measurement with no detected tags
+            if (vision_data.detectedIds.size() < CONSTANTS.MIN_TAG_COUNT_FOR_VISION_UPDATE) {
+                continue;
+            }
+
+            // Skip measurement if rotation difference is too large
+            double rotation_difference =
+                    Math.abs(
+                            getFieldPose()
+                                    .getRotation()
+                                    .minus(vision_data.pose.getRotation())
+                                    .getRadians());
+            if (rotation_difference > CONSTANTS.MAX_ROTATION_DIFFERENCE
+                    && DriverStation.isEnabled()) {
+                continue;
+            }
+
+            // Check if any detected tag ID is in the filtered set (O(1) lookup)
+            boolean contains_filtered_id = false;
+            for (int detected_id : vision_data.detectedIds) {
+                if (filtered_ids.contains(detected_id)) {
+                    contains_filtered_id = true;
+                    break;
+                }
+            }
+
+            // Apply the appropriate standard deviation matrix
+            Matrix<N3, N1> covariance =
+                    contains_filtered_id ? included_covariance : excluded_covariance;
+            pose_estimator.addVisionMeasurement(
+                    vision_data.pose, vision_data.timestamp.getSeconds(), covariance);
+
+            // Log detected tag poses and estimated vision poses
+            for (int tag_id : vision_data.detectedIds) {
+                Optional<Pose3d> tag_layout_pose = CONSTANTS.APRIL_TAG_LAYOUT.getTagPose(tag_id);
+                if (tag_layout_pose.isPresent()) detected_tag_poses_.add(tag_layout_pose.get());
+            }
+            estimated_vision_poses_.add(vision_data.pose);
+        }
+    }
+
+    /**
+     * Applies swerve measurements to the given pose estimator with optional noise.
+     *
+     * @param pose_estimator The pose estimator to update
+     * @param swerve_measurements The list of swerve measurements to apply
+     */
+    private void applySwerveMeasurements(
+            SwerveDrivePoseEstimator pose_estimator, List<SwerveMeasurement> swerve_measurements) {
+
+        for (SwerveMeasurement measurement : swerve_measurements) {
+            // Optionally add noise for simulation
+            if (swerve_noise_enabled_) {
+                measurement = SimulationSubsystem.getInstance().addNoise(measurement);
+            }
+
+            // Update the given Pose Estimator
+            pose_estimator.updateWithTime(
+                    measurement.timestamp, measurement.gyro_yaw, measurement.module_positions);
+        }
+    }
+    ;
 }

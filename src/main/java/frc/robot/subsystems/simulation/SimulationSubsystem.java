@@ -12,11 +12,13 @@ import dev.doglog.DogLog;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.kinematics.SwerveModulePosition;
+import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.RobotModeTriggers;
+import frc.robot.lib2026.FieldRegions;
 import frc.robot.lib2026.FuelSim;
-import frc.robot.subsystems.intake.IntakeConstants.IntakeStates;
-import frc.robot.subsystems.intake.IntakeSubsystem;
+import frc.robot.subsystems.Pickup.PickupConstants.PickupStates;
+import frc.robot.subsystems.Pickup.PickupSubsystem;
 import frc.robot.subsystems.localization.LocalizationSubsystem;
 import frc.robot.subsystems.shooter.ShooterConstants.ShooterStates;
 import frc.robot.subsystems.shooter.ShooterSubsystem;
@@ -28,6 +30,14 @@ import java.util.Random;
 public class SimulationSubsystem extends MwSubsystem<SimulationStates, SimulationConstants> {
     private static SimulationSubsystem instance_ = null;
 
+    private MwVisionSim vision_sim_;
+    private FuelSim fuel_sim_;
+    private int hopper_fuel_count_ = 0;
+    private boolean outpost_full = false;
+    private final Random noise_generator_ = new Random();
+    private double last_shot_timestamp_ = 0.0;
+
+    // getInstance
     public static SimulationSubsystem getInstance() {
         if (instance_ == null) {
             instance_ = new SimulationSubsystem();
@@ -35,11 +45,7 @@ public class SimulationSubsystem extends MwSubsystem<SimulationStates, Simulatio
         return instance_;
     }
 
-    private MwVisionSim vision_sim_;
-    private int hopper_fuel_count_ = 0;
-    private final Random noise_generator_ = new Random();
-    private double last_shot_timestamp_ = 0.0;
-
+    // Constructor
     public SimulationSubsystem() {
         super(SimulationStates.ACTIVE, new SimulationConstants());
 
@@ -48,43 +54,60 @@ public class SimulationSubsystem extends MwSubsystem<SimulationStates, Simulatio
                     ProxyServerThread.getInstance()
                             .initializeVisionSimulation(
                                     LocalizationSubsystem.getInstance().getAprilTagLayout());
-            vision_sim_.addCamera("Front-Camera", CONSTANTS.SHOOT_CAMERA_TRANSFORM);
+            vision_sim_.addCamera("Back-Camera", CONSTANTS.SHOOT_CAMERA_TRANSFORM);
             LocalizationSubsystem.getInstance().enableSwerveMeasurementNoise();
         }
 
         // Setup Fuel Simulation
-        FuelSim.getInstance()
-                .registerRobot(
-                        CONSTANTS.BASE_WIDTH,
-                        CONSTANTS.BASE_LENGTH,
-                        CONSTANTS.BUMPER_HEIGHT,
-                        (CONSTANTS.SIM_VISION_ENABLED)
-                                ? LocalizationSubsystem.getInstance()::getSmoothPose
-                                : LocalizationSubsystem.getInstance()::getFieldPose,
-                        LocalizationSubsystem.getInstance()::getChassisSpeedsFieldRelative);
-        FuelSim.getInstance().enableAirResistance();
+        fuel_sim_ = new FuelSim();
+        fuel_sim_.registerRobot(
+                CONSTANTS.BASE_WIDTH,
+                CONSTANTS.BASE_LENGTH,
+                CONSTANTS.BUMPER_HEIGHT,
+                (CONSTANTS.SIM_VISION_ENABLED)
+                        ? LocalizationSubsystem.getInstance()::getSmoothPose
+                        : LocalizationSubsystem.getInstance()::getFieldPose,
+                LocalizationSubsystem.getInstance()::getCurrentChassisSpeedsFieldRelative);
+        fuel_sim_.enableAirResistance();
 
-        // Setup Intake Similation
-        FuelSim.getInstance()
-                .registerIntake(
-                        -CONSTANTS.BASE_LENGTH / 2.0 - CONSTANTS.INTAKE_MAX_EXTENSION,
-                        -CONSTANTS.BASE_LENGTH / 2.0,
-                        -CONSTANTS.BASE_WIDTH / 2.0,
-                        CONSTANTS.BASE_WIDTH / 2.0,
-                        () ->
-                                hopper_fuel_count_ < CONSTANTS.HOPPER_CAPACITY
-                                        && IntakeSubsystem.getInstance().getSystemState()
-                                                == IntakeStates.PICKUP,
-                        () -> hopper_fuel_count_++);
+        // Setup Intake Simulation - Out the Front of the Robot
+        fuel_sim_.registerIntake(
+                // Front Frame
+                CONSTANTS.BASE_LENGTH / 2.0,
+                // Intake Extension Range
+                CONSTANTS.BASE_LENGTH / 2.0 + CONSTANTS.INTAKE_MAX_EXTENSION,
+                // Left Frame
+                -CONSTANTS.BASE_WIDTH / 2.0,
+                // Right Frame
+                CONSTANTS.BASE_WIDTH / 2.0,
+                () ->
+                        hopper_fuel_count_ < CONSTANTS.HOPPER_CAPACITY
+                                && PickupSubsystem.getInstance().getSystemState()
+                                        == PickupStates.PICKUP,
+                () -> hopper_fuel_count_++);
 
         // Start Fuel Simulation
-        if (CONSTANTS.SIM_FUEL_ENABLED) FuelSim.getInstance().start();
+        if (CONSTANTS.SIM_FUEL_ENABLED) fuel_sim_.start();
 
         // Setup autonomous reset
         RobotModeTriggers.autonomous().onTrue(Commands.runOnce(this::resetForAuto));
         resetForAuto();
     }
 
+    // reset
+    @Override
+    public void reset() {
+        system_state_ = SimulationStates.ACTIVE;
+    }
+
+    // getIos
+    @Override
+    public List<SubsystemIoBase> getIos() {
+        // This subsystem has no IOs
+        return Arrays.asList();
+    }
+
+    // updateLogic
     @Override
     public void updateLogic(double timestamp) {
         // Vision Simulation
@@ -93,22 +116,24 @@ public class SimulationSubsystem extends MwSubsystem<SimulationStates, Simulatio
             ProxyServerThread.getInstance().updateVisionSimulation(robot_pose);
         }
 
+        // Get Fuel from the Outpost
+        if (DriverStation.isAutonomousEnabled()
+                && FieldRegions.OUTPOST_REGION.contains(
+                        LocalizationSubsystem.getInstance().getFieldPose())
+                && outpost_full) {
+            hopper_fuel_count_ =
+                    Math.min(
+                            hopper_fuel_count_ + 24,
+                            CONSTANTS.HOPPER_CAPACITY); // Simulate picking up a full load of fuel
+            // from the outpost
+            outpost_full = false; // Simulate the outpost being emptied after one pickup
+        }
+
         // FuelSim
         launchFuel(timestamp);
-        FuelSim.getInstance().updateSim();
-        DogLog.log(getSubsystemKey() + "FuelSim/Fuel", FuelSim.getInstance().getLoggableFuel());
+        fuel_sim_.updateSim();
+        DogLog.log(getSubsystemKey() + "FuelSim/Fuel", fuel_sim_.getLoggableFuel());
         DogLog.log(getSubsystemKey() + "FuelSim/HopperCount", hopper_fuel_count_);
-    }
-
-    @Override
-    public List<SubsystemIoBase> getIos() {
-        // This subsystem has no IOs
-        return Arrays.asList();
-    }
-
-    @Override
-    public void reset() {
-        system_state_ = SimulationStates.ACTIVE;
     }
 
     /** Launches a fuel from the shooter in the simulation. */
@@ -120,17 +145,15 @@ public class SimulationSubsystem extends MwSubsystem<SimulationStates, Simulatio
                 && hopper_fuel_count_ > 0
                 && CONSTANTS.SIM_FUEL_ENABLED) {
             if (timestamp - last_shot_timestamp_ >= CONSTANTS.SECONDS_PER_SHOT) {
-                FuelSim.getInstance()
-                        .launchFuel(
-                                MetersPerSecond.of(
-                                        ShooterSubsystem.getInstance().getLaunchVelocity()),
-                                Radians.of(ShooterSubsystem.getInstance().getLaunchAngle()),
-                                Radians.of(
-                                        LocalizationSubsystem.getInstance()
-                                                .getFieldPose()
-                                                .getRotation()
-                                                .getRadians()),
-                                CONSTANTS.SHOOTER_LAUNCH_OFFSET);
+                fuel_sim_.launchFuel(
+                        MetersPerSecond.of(ShooterSubsystem.getInstance().getLaunchVelocity()),
+                        Radians.of(ShooterSubsystem.getInstance().getLaunchAngle()),
+                        Radians.of(
+                                LocalizationSubsystem.getInstance()
+                                        .getFieldPose()
+                                        .getRotation()
+                                        .getRadians()),
+                        CONSTANTS.SHOOTER_LAUNCH_OFFSET);
                 ShooterSubsystem.getInstance()
                         .applyLoadFromBall(
                                 CONSTANTS.FUEL_MASS_KG
@@ -150,8 +173,8 @@ public class SimulationSubsystem extends MwSubsystem<SimulationStates, Simulatio
 
         // Reset fuel simulation
         hopper_fuel_count_ = 0;
-        FuelSim.getInstance().clearFuel();
-        FuelSim.getInstance().spawnStartingFuel();
+        fuel_sim_.clearFuel();
+        fuel_sim_.spawnStartingFuel();
     }
 
     /**

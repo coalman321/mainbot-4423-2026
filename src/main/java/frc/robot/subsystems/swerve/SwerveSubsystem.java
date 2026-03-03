@@ -1,5 +1,11 @@
 package frc.robot.subsystems.swerve;
 
+import static edu.wpi.first.units.Units.Degrees;
+import static edu.wpi.first.units.Units.Meters;
+import static edu.wpi.first.units.Units.MetersPerSecond;
+import static edu.wpi.first.units.Units.Radians;
+import static edu.wpi.first.units.Units.Seconds;
+
 import choreo.trajectory.SwerveSample;
 import choreo.trajectory.Trajectory;
 import com.marswars.auto.ChoreoEventTracker;
@@ -17,7 +23,6 @@ import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation2d;
-import edu.wpi.first.math.geometry.Twist2d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.math.kinematics.SwerveDriveKinematics;
 import edu.wpi.first.math.kinematics.SwerveModulePosition;
@@ -39,13 +44,6 @@ import java.util.Optional;
 public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> {
 
     private static SwerveSubsystem instance_ = null;
-
-    public static SwerveSubsystem getInstance() {
-        if (instance_ == null) {
-            instance_ = new SwerveSubsystem();
-        }
-        return instance_;
-    }
 
     // State Specific Members
     Trajectory<SwerveSample> desired_choreo_traj_;
@@ -78,6 +76,7 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
                     CONSTANTS.TRACTOR_BEAM_CONTROLLER_KD);
     private Rotation2d desired_rotation_lock_rot_ = new Rotation2d();
     private Translation2d desired_rotation_lock_cor_ = new Translation2d();
+    private double desired_rotation_lock_feedforward_ = 0.0;
     private ChassisSpeeds desired_chassis_speeds_ = new ChassisSpeeds(0, 0, 0);
     private double tele_op_velocity_scalar_ = 1.0;
 
@@ -91,12 +90,22 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
     private ChassisRequest.FieldCentricFacingAngle field_centric_rotation_lock_request_;
     private ChassisRequest.RobotCentricFacingAngle robot_centric_rotation_lock_request_;
     private ChassisRequest.ApplyFieldSpeeds field_speeds_request_;
+    private ChassisRequest.ApplyChassisSpeeds chassis_speeds_request_;
+
+    // getInstance
+    public static SwerveSubsystem getInstance() {
+        if (instance_ == null) {
+            instance_ = new SwerveSubsystem();
+        }
+        return instance_;
+    }
 
     /**
      * Creates a new Swerve subsystem with the specified gyro and module IOs.
      *
      * @param io The swerve I/O container to use
      */
+    // Constructor
     public SwerveSubsystem() {
         super(SwerveStates.IDLE, new SwerveConstants());
 
@@ -107,7 +116,7 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
                 new ChoreoEventTracker(
                         getSubsystemKey() + "Choreo/Events/",
                         () -> LocalizationSubsystem.getInstance().getFieldPose());
-
+        choreo_theta_controller_.enableContinuousInput(-Math.PI / 2.0, Math.PI / 2.0);
         // Initialize drive mode requests
         field_centric_request_ =
                 new ChassisRequest.FieldCentric()
@@ -132,7 +141,7 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
                         .withXPositiveReference(XPositiveReference.OperatorPerspective);
         choreo_rotation_lock_request_ =
                 new ChassisRequest.FieldCentricFacingAngle()
-                        .withDriveRequestType(DriveControlMode.OPEN_LOOP)
+                        .withDriveRequestType(DriveControlMode.CLOSED_LOOP)
                         .withSteerRequestType(SteerControlMode.CLOSED_LOOP)
                         .withDeadband(CONSTANTS.MAX_TRANSLATION_RATE * 0.01)
                         .withRotationalDeadband(CONSTANTS.MAX_ANGULAR_RATE * 0.01)
@@ -140,7 +149,7 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
                         .withXPositiveReference(XPositiveReference.TowardsRedAlliance);
         robot_centric_rotation_lock_request_ =
                 new ChassisRequest.RobotCentricFacingAngle()
-                        .withDriveRequestType(DriveControlMode.OPEN_LOOP)
+                        .withDriveRequestType(DriveControlMode.CLOSED_LOOP)
                         .withSteerRequestType(SteerControlMode.CLOSED_LOOP)
                         .withDeadband(CONSTANTS.MAX_TRANSLATION_RATE * 0.01)
                         .withRotationalDeadband(CONSTANTS.MAX_ANGULAR_RATE * 0.01)
@@ -149,16 +158,16 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
                 new ChassisRequest.ApplyFieldSpeeds()
                         .withDriveRequestType(DriveControlMode.CLOSED_LOOP)
                         .withSteerRequestType(SteerControlMode.CLOSED_LOOP);
+        chassis_speeds_request_ =
+                new ChassisRequest.ApplyChassisSpeeds()
+                        .withDriveRequestType(DriveControlMode.CLOSED_LOOP)
+                        .withSteerRequestType(SteerControlMode.CLOSED_LOOP);
 
         TunablePid.create(getSubsystemKey() + "TractorBeam/Gains", tractor_beam_controller_);
-        // TunablePid.create(
-        //     getSubsystemKey() + "ChoreoPath/Translation/Gains",
-        //    choreo_x_controller_,
-        //  choreo_y_controller_);
         TunablePid.create(
-                getSubsystemKey() + "ChoreoPath/Translation/Gains/x", choreo_x_controller_);
-        TunablePid.create(
-                getSubsystemKey() + "ChoreoPath/Translation/Gains/y", choreo_y_controller_);
+                getSubsystemKey() + "ChoreoPath/Translation/Gains",
+                choreo_x_controller_,
+                choreo_y_controller_);
         TunablePid.create(
                 getSubsystemKey() + "ChoreoPath/Rotation/Gains", choreo_theta_controller_);
         TunablePid.create(
@@ -166,81 +175,18 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
                 field_centric_rotation_lock_request_.HeadingController);
     }
 
+    // reset
+    @Override
+    public void reset() {
+        system_state_ = SwerveStates.IDLE;
+    }
+
+    // getIos
     public List<SubsystemIoBase> getIos() {
         return Arrays.asList(swerve_mech_);
     }
 
-    @Override
-    public void reset() {}
-
-    @Override
-    public void updateLogic(double timestamp) {
-        // Update the request to apply based on the system state
-        switch (system_state_) {
-            case FIELD_CENTRIC:
-                swerve_mech_.setChassisRequest(
-                        field_centric_request_.withTwist(calculateSpeedsBasedOnJoystickInputs()));
-                break;
-            case ROBOT_CENTRIC:
-                swerve_mech_.setChassisRequest(
-                        robot_centric_request_.withTwist(calculateSpeedsBasedOnJoystickInputs()));
-                break;
-            case TRACTOR_BEAM:
-                tractorBeamState();
-                break;
-            case CHASSIS_SPEED_ROTATION_LOCK:
-                swerve_mech_.setChassisRequest(
-                        robot_centric_rotation_lock_request_
-                                .withTargetHeading(desired_rotation_lock_rot_)
-                                .withSpeeds(desired_chassis_speeds_)
-                                .withCenterOfRotation(desired_rotation_lock_cor_));
-                DogLog.log(
-                        getSubsystemKey() + "RotationLock/ChassisSpeed", desired_chassis_speeds_);
-                DogLog.log(getSubsystemKey() + "RotationLock/Rotation", desired_rotation_lock_rot_);
-                DogLog.log(getSubsystemKey() + "RotationLock/COR", desired_rotation_lock_cor_);
-                break;
-            case FIELD_CENTRIC_ROTATION_LOCK:
-                swerve_mech_.setChassisRequest(
-                        field_centric_rotation_lock_request_
-                                .withTargetHeading(desired_rotation_lock_rot_)
-                                .withTwist(calculateSpeedsBasedOnJoystickInputs())
-                                .withCenterOfRotation(desired_rotation_lock_cor_));
-                DogLog.log(getSubsystemKey() + "RotationLock/Rotation", desired_rotation_lock_rot_);
-                DogLog.log(getSubsystemKey() + "RotationLock/COR", desired_rotation_lock_cor_);
-                break;
-            case CHOREO_PATH:
-                choreoPathState();
-                break;
-            case CHOREO_PATH_ROTATION_LOCK:
-                choreoPathRotationLockState();
-                break;
-            case CRAWL:
-                handleCrawlState(false);
-                break;
-            case CRAWL_ROTATION_LOCK:
-                handleCrawlState(true);
-                break;
-            case CRAWL_FIELD_CENTRIC:
-                handleFieldCentricCrawlState(false);
-                break;
-            case CRAWL_FIELD_CENTRIC_ROTATION_LOCK:
-                handleFieldCentricCrawlState(true);
-                break;
-            case IDLE:
-            default:
-                swerve_mech_.setChassisRequest(new ChassisRequest.Idle());
-                break;
-        }
-
-        // Set state static request parameters
-        swerve_mech_.setChassisRequestParameters(
-                LocalizationSubsystem.getInstance().getFieldPose(), operator_forward_direction_);
-    }
-
-    // ------------------------------------------------
-    // Subsystem State Update Methods
-    // ------------------------------------------------
-
+    // handleStateTransition
     /**
      * Gets the current system state of the Swerve subsystem.
      *
@@ -262,21 +208,22 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
             // Determine which crawl state to use based on the wanted state
             if (wanted_state == SwerveStates.FIELD_CENTRIC_ROTATION_LOCK) {
                 system_state_ = SwerveStates.CRAWL_FIELD_CENTRIC_ROTATION_LOCK;
-            } else if (wanted_state == SwerveStates.CHASSIS_SPEED_ROTATION_LOCK) {
-                system_state_ = SwerveStates.CRAWL_ROTATION_LOCK;
+            } else if (wanted_state == SwerveStates.ROBOT_CENTRIC_ROTATION_LOCK
+                    || wanted_state == SwerveStates.CHASSIS_SPEEDS_ROTATION_LOCK) {
+                system_state_ = SwerveStates.CRAWL_ROBOT_CENTRIC_ROTATION_LOCK;
             } else if (wanted_state == SwerveStates.FIELD_CENTRIC) {
                 system_state_ = SwerveStates.CRAWL_FIELD_CENTRIC;
             } else {
                 // Default to robot-centric crawl for all other states
-                system_state_ = SwerveStates.CRAWL;
+                system_state_ = SwerveStates.CRAWL_ROBOT_CENTRIC;
             }
             return;
         }
 
         system_state_ =
                 switch (wanted_state) {
-                    case FIELD_CENTRIC -> SwerveStates.FIELD_CENTRIC;
                     case ROBOT_CENTRIC -> SwerveStates.ROBOT_CENTRIC;
+                    case FIELD_CENTRIC -> SwerveStates.FIELD_CENTRIC;
                     case CHOREO_PATH -> {
                         // If we are not already in a choreo path state, restart the timer
                         // The additional check is needed to prevent resetting the timer when
@@ -299,6 +246,12 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
                             yield SwerveStates.CHOREO_PATH;
                         }
                     }
+                    case TRACTOR_BEAM -> SwerveStates.TRACTOR_BEAM;
+                    case CHASSIS_SPEEDS -> SwerveStates.CHASSIS_SPEEDS;
+                    case CRAWL_ROBOT_CENTRIC -> SwerveStates.CRAWL_ROBOT_CENTRIC;
+                    case CRAWL_FIELD_CENTRIC -> SwerveStates.CRAWL_FIELD_CENTRIC;
+                    case ROBOT_CENTRIC_ROTATION_LOCK -> SwerveStates.ROBOT_CENTRIC_ROTATION_LOCK;
+                    case FIELD_CENTRIC_ROTATION_LOCK -> SwerveStates.FIELD_CENTRIC_ROTATION_LOCK;
                     case CHOREO_PATH_ROTATION_LOCK -> {
                         // If we are not already in a choreo path state, restart the timer
                         // The additional check is needed to prevent resetting the timer when
@@ -321,17 +274,121 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
                             yield SwerveStates.CHOREO_PATH_ROTATION_LOCK;
                         }
                     }
-                    case FIELD_CENTRIC_ROTATION_LOCK -> SwerveStates.FIELD_CENTRIC_ROTATION_LOCK;
-                    case CHASSIS_SPEED_ROTATION_LOCK -> SwerveStates.CHASSIS_SPEED_ROTATION_LOCK;
-                    case TRACTOR_BEAM -> SwerveStates.TRACTOR_BEAM;
-                    case CRAWL -> SwerveStates.CRAWL;
-                    case CRAWL_ROTATION_LOCK -> SwerveStates.CRAWL_ROTATION_LOCK;
-                    case CRAWL_FIELD_CENTRIC -> SwerveStates.CRAWL_FIELD_CENTRIC;
+                    case CRAWL_ROBOT_CENTRIC_ROTATION_LOCK ->
+                            SwerveStates.CRAWL_ROBOT_CENTRIC_ROTATION_LOCK;
                     case CRAWL_FIELD_CENTRIC_ROTATION_LOCK ->
                             SwerveStates.CRAWL_FIELD_CENTRIC_ROTATION_LOCK;
+                    case CHASSIS_SPEEDS_ROTATION_LOCK -> SwerveStates.CHASSIS_SPEEDS_ROTATION_LOCK;
+                    case TUNING -> SwerveStates.TUNING;
                     default -> SwerveStates.IDLE;
                 };
     }
+
+    // updateLogic
+    @Override
+    public void updateLogic(double timestamp) {
+        ChassisSpeeds controller_inputs = calculateSpeedsBasedOnJoystickInputs();
+        // Update the request to apply based on the system state
+        switch (system_state_) {
+            case ROBOT_CENTRIC:
+                swerve_mech_.setChassisRequest(
+                        robot_centric_request_.withSpeeds(controller_inputs));
+                desired_chassis_speeds_ = controller_inputs;
+                break;
+            case FIELD_CENTRIC:
+                swerve_mech_.setChassisRequest(
+                        field_centric_request_.withSpeeds(controller_inputs));
+                desired_chassis_speeds_ = removeOperatorPerspective(controller_inputs);
+                break;
+            case CHOREO_PATH:
+                choreoPathState();
+                break;
+            case TRACTOR_BEAM:
+                tractorBeamState();
+                break;
+            case CHASSIS_SPEEDS:
+                swerve_mech_.setChassisRequest(
+                        chassis_speeds_request_.withSpeeds(desired_chassis_speeds_));
+                break;
+            case CRAWL_ROBOT_CENTRIC:
+                handleCrawlState(false);
+                break;
+            case CRAWL_FIELD_CENTRIC:
+                handleFieldCentricCrawlState(false);
+                break;
+            case ROBOT_CENTRIC_ROTATION_LOCK:
+                swerve_mech_.setChassisRequest(
+                        robot_centric_rotation_lock_request_
+                                .withTargetHeading(desired_rotation_lock_rot_)
+                                .withSpeeds(controller_inputs)
+                                .withCenterOfRotation(desired_rotation_lock_cor_)
+                                .withHeadingFeedforward(desired_rotation_lock_feedforward_));
+                desired_chassis_speeds_ = controller_inputs;
+                DogLog.log(
+                        getSubsystemKey() + "RotationLock/Rotation",
+                        desired_rotation_lock_rot_.getRadians(),
+                        Radians);
+                DogLog.log(getSubsystemKey() + "RotationLock/COR", desired_rotation_lock_cor_);
+                break;
+            case FIELD_CENTRIC_ROTATION_LOCK:
+                swerve_mech_.setChassisRequest(
+                        field_centric_rotation_lock_request_
+                                .withTargetHeading(desired_rotation_lock_rot_)
+                                .withSpeeds(controller_inputs)
+                                .withCenterOfRotation(desired_rotation_lock_cor_)
+                                .withHeadingFeedforward(desired_rotation_lock_feedforward_));
+                desired_chassis_speeds_ = controller_inputs;
+                DogLog.log(
+                        getSubsystemKey() + "RotationLock/Rotation",
+                        desired_rotation_lock_rot_.getRadians(),
+                        Radians);
+                DogLog.log(getSubsystemKey() + "RotationLock/COR", desired_rotation_lock_cor_);
+                desired_chassis_speeds_ = removeOperatorPerspective(controller_inputs);
+                break;
+            case CHOREO_PATH_ROTATION_LOCK:
+                choreoPathRotationLockState();
+                break;
+            case CRAWL_ROBOT_CENTRIC_ROTATION_LOCK:
+                handleCrawlState(true);
+                break;
+            case CRAWL_FIELD_CENTRIC_ROTATION_LOCK:
+                handleFieldCentricCrawlState(true);
+                break;
+            case CHASSIS_SPEEDS_ROTATION_LOCK:
+                swerve_mech_.setChassisRequest(
+                        robot_centric_rotation_lock_request_
+                                .withTargetHeading(desired_rotation_lock_rot_)
+                                .withSpeeds(desired_chassis_speeds_)
+                                .withCenterOfRotation(desired_rotation_lock_cor_)
+                                .withHeadingFeedforward(desired_rotation_lock_feedforward_));
+                DogLog.log(
+                        getSubsystemKey() + "RotationLock/ChassisSpeed", desired_chassis_speeds_);
+                DogLog.log(
+                        getSubsystemKey() + "RotationLock/Rotation",
+                        desired_rotation_lock_rot_.getRadians(),
+                        Radians);
+                DogLog.log(getSubsystemKey() + "RotationLock/COR", desired_rotation_lock_cor_);
+                break;
+            case TUNING:
+                swerve_mech_.setChassisRequest(
+                        chassis_speeds_request_.withSpeeds(desired_chassis_speeds_));
+                break;
+            case IDLE:
+            default:
+                desired_chassis_speeds_ = new ChassisSpeeds();
+                swerve_mech_.setChassisRequest(new ChassisRequest.Idle());
+                break;
+        }
+
+        // Set state static request parameters
+        swerve_mech_.setChassisRequestParameters(
+                LocalizationSubsystem.getInstance().getFieldPose(), operator_forward_direction_);
+        DogLog.log(getSubsystemKey() + "DesiredChassisSpeeds", desired_chassis_speeds_);
+    }
+
+    // =============================================================================
+    // PUBLIC HELPER METHODS
+    // =============================================================================
 
     /**
      * Handles the TRACTOR_BEAM state by calculating the necessary chassis speeds to move towards
@@ -358,22 +415,29 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
         double x_component = velocity_output * direction_of_travel.getCos();
         double y_component = velocity_output * direction_of_travel.getSin();
 
-        DogLog.log(getSubsystemKey() + "TractorBeam/XVelocityComponent", x_component);
-        DogLog.log(getSubsystemKey() + "TractorBeam/YVelocityComponent", y_component);
-        DogLog.log(getSubsystemKey() + "TractorBeam/VelocityOutput", velocity_output);
-        DogLog.log(getSubsystemKey() + "TractorBeam/LinearDistance", linear_distance);
-        DogLog.log(getSubsystemKey() + "TractorBeam/DirectionOfTravel", direction_of_travel);
+        DogLog.log(
+                getSubsystemKey() + "TractorBeam/XVelocityComponent", x_component, MetersPerSecond);
+        DogLog.log(
+                getSubsystemKey() + "TractorBeam/YVelocityComponent", y_component, MetersPerSecond);
+        DogLog.log(
+                getSubsystemKey() + "TractorBeam/VelocityOutput", velocity_output, MetersPerSecond);
+        DogLog.log(getSubsystemKey() + "TractorBeam/LinearDistance", linear_distance, Meters);
+        DogLog.log(
+                getSubsystemKey() + "TractorBeam/DirectionOfTravel",
+                direction_of_travel.getRadians(),
+                Radians);
         DogLog.log(getSubsystemKey() + "TractorBeam/DesiredPose", desired_tractor_beam_pose_);
 
+        desired_chassis_speeds_ = new ChassisSpeeds(x_component, y_component, 0.0);
         if (Double.isNaN(max_ang_vel_for_tractor_beam_)) {
             swerve_mech_.setChassisRequest(
                     field_centric_rotation_lock_request_
-                            .withTwist(new Twist2d(x_component, y_component, 0.0))
+                            .withSpeeds(desired_chassis_speeds_)
                             .withTargetHeading(desired_tractor_beam_pose_.getRotation()));
         } else {
             swerve_mech_.setChassisRequest(
                     field_centric_rotation_lock_request_
-                            .withTwist(new Twist2d(x_component, y_component, 0.0))
+                            .withSpeeds(desired_chassis_speeds_)
                             .withTargetHeading(desired_tractor_beam_pose_.getRotation())
                             .withMaxAbsRotationalRate(max_ang_vel_for_tractor_beam_));
         }
@@ -389,9 +453,12 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
 
         if (choreo_sample_to_apply_.isPresent()) {
             SwerveSample sample = choreo_sample_to_apply_.get();
-            DogLog.log(getSubsystemKey() + "Choreo/TimerValue", choreo_timer_.get());
+            DogLog.log(getSubsystemKey() + "Choreo/TimerValue", choreo_timer_.get(), Seconds);
             DogLog.log(getSubsystemKey() + "Choreo/TrajName", desired_choreo_traj_.name());
-            DogLog.log(getSubsystemKey() + "Choreo/TotalTime", desired_choreo_traj_.getTotalTime());
+            DogLog.log(
+                    getSubsystemKey() + "Choreo/TotalTime",
+                    desired_choreo_traj_.getTotalTime(),
+                    Seconds);
             DogLog.log(getSubsystemKey() + "Choreo/sample/DesiredPose", sample.getPose());
             DogLog.log(
                     getSubsystemKey() + "Choreo/sample/DesiredChassisSpeeds",
@@ -406,9 +473,12 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
                     choreo_theta_controller_.calculate(
                             pose.getRotation().getRadians(), sample.heading);
 
-            swerve_mech_.setChassisRequest(field_speeds_request_.withSpeeds(target_speeds));
+            desired_chassis_speeds_ = target_speeds;
+            swerve_mech_.setChassisRequest(
+                    field_speeds_request_.withSpeeds(desired_chassis_speeds_));
         } else {
             // If no sample is available, we will just stop the robot
+            desired_chassis_speeds_ = new ChassisSpeeds();
             swerve_mech_.setChassisRequest(new ChassisRequest.Idle());
         }
     }
@@ -423,9 +493,12 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
 
         if (choreo_sample_to_apply_.isPresent()) {
             SwerveSample sample = choreo_sample_to_apply_.get();
-            DogLog.log(getSubsystemKey() + "Choreo/TimerValue", choreo_timer_.get());
+            DogLog.log(getSubsystemKey() + "Choreo/TimerValue", choreo_timer_.get(), Seconds);
             DogLog.log(getSubsystemKey() + "Choreo/TrajName", desired_choreo_traj_.name());
-            DogLog.log(getSubsystemKey() + "Choreo/TotalTime", desired_choreo_traj_.getTotalTime());
+            DogLog.log(
+                    getSubsystemKey() + "Choreo/TotalTime",
+                    desired_choreo_traj_.getTotalTime(),
+                    Seconds);
             // Generate new pose with overridden rotation
             Pose2d overridden_pose =
                     new Pose2d(sample.getPose().getTranslation(), desired_rotation_lock_rot_);
@@ -441,12 +514,14 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
             target_speeds.vyMetersPerSecond +=
                     choreo_y_controller_.calculate(pose.getY(), sample.y);
 
+            desired_chassis_speeds_ = target_speeds;
             swerve_mech_.setChassisRequest(
                     choreo_rotation_lock_request_
-                            .withTwist(target_speeds.toTwist2d(1.0))
+                            .withSpeeds(desired_chassis_speeds_)
                             .withTargetHeading(desired_rotation_lock_rot_));
         } else {
             // If no sample is available, we will just stop the robot
+            desired_chassis_speeds_ = new ChassisSpeeds();
             swerve_mech_.setChassisRequest(new ChassisRequest.Idle());
         }
     }
@@ -457,17 +532,22 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
      * @param is_rotation_locked whether the rotation should be locked to a target heading
      */
     private void handleCrawlState(boolean is_rotation_locked) {
-        Twist2d crawl_twist = calculateSpeedBasedonPOVInputs();
+        desired_chassis_speeds_ = calculateSpeedBasedonPOVInputs();
         if (is_rotation_locked) {
             swerve_mech_.setChassisRequest(
                     robot_centric_rotation_lock_request_
                             .withTargetHeading(desired_rotation_lock_rot_)
-                            .withSpeeds(new ChassisSpeeds(crawl_twist.dx, crawl_twist.dy, 0.0))
-                            .withCenterOfRotation(desired_rotation_lock_cor_));
-            DogLog.log(getSubsystemKey() + "RotationLock/Rotation", desired_rotation_lock_rot_);
+                            .withSpeeds(desired_chassis_speeds_)
+                            .withCenterOfRotation(desired_rotation_lock_cor_)
+                            .withHeadingFeedforward(desired_rotation_lock_feedforward_));
+            DogLog.log(
+                    getSubsystemKey() + "RotationLock/Rotation",
+                    desired_rotation_lock_rot_.getRadians(),
+                    Radians);
             DogLog.log(getSubsystemKey() + "RotationLock/COR", desired_rotation_lock_cor_);
         } else {
-            swerve_mech_.setChassisRequest(robot_centric_request_.withTwist(crawl_twist));
+            swerve_mech_.setChassisRequest(
+                    robot_centric_request_.withSpeeds(desired_chassis_speeds_));
         }
     }
 
@@ -477,17 +557,22 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
      * @param is_rotation_locked whether the rotation should be locked to a target heading
      */
     private void handleFieldCentricCrawlState(boolean is_rotation_locked) {
-        Twist2d crawl_twist = calculateSpeedBasedonPOVInputs();
+        desired_chassis_speeds_ = calculateSpeedBasedonPOVInputs();
         if (is_rotation_locked) {
             swerve_mech_.setChassisRequest(
                     field_centric_rotation_lock_request_
                             .withTargetHeading(desired_rotation_lock_rot_)
-                            .withTwist(crawl_twist)
-                            .withCenterOfRotation(desired_rotation_lock_cor_));
-            DogLog.log(getSubsystemKey() + "RotationLock/Rotation", desired_rotation_lock_rot_);
+                            .withSpeeds(desired_chassis_speeds_)
+                            .withCenterOfRotation(desired_rotation_lock_cor_)
+                            .withHeadingFeedforward(desired_rotation_lock_feedforward_));
+            DogLog.log(
+                    getSubsystemKey() + "RotationLock/Rotation",
+                    desired_rotation_lock_rot_.getRadians(),
+                    Radians);
             DogLog.log(getSubsystemKey() + "RotationLock/COR", desired_rotation_lock_cor_);
         } else {
-            swerve_mech_.setChassisRequest(field_centric_request_.withTwist(crawl_twist));
+            swerve_mech_.setChassisRequest(
+                    field_centric_request_.withSpeeds(desired_chassis_speeds_));
         }
     }
 
@@ -530,7 +615,8 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
      * @return A command that sets the desired choreo trajectory
      */
     public Command setDesiredChoreoTrajectoryCommand(Trajectory<SwerveSample> trajectory) {
-        return Commands.runOnce(() -> setDesiredChoreoTrajectory(trajectory));
+        return Commands.runOnce(() -> setDesiredChoreoTrajectory(trajectory))
+                .withName("Set Choreo Trajectory : " + trajectory.name());
     }
 
     /**
@@ -588,8 +674,7 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
      * @param speeds desired chassis speeds
      * @param rotation desired rotation to lock to
      */
-    public void setChassisSpeedRotationLock(ChassisSpeeds speeds, Rotation2d rotation) {
-        desired_rotation_lock_rot_ = rotation;
+    public void setDesiredChassisSpeed(ChassisSpeeds speeds) {
         desired_chassis_speeds_ = speeds;
     }
 
@@ -613,6 +698,40 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
     public void setDesiredRotationLockCOR(Rotation2d rotation, Translation2d center_point) {
         desired_rotation_lock_rot_ = rotation;
         desired_rotation_lock_cor_ = center_point;
+        desired_rotation_lock_feedforward_ = 0.0;
+    }
+
+    /**
+     * Updates the internal target for the robot to face with feedforward, turning around a desired
+     * center point in FIELD_CENTRIC_ROTATION_LOCK or CHOREO_PATH_ROTATION_LOCK
+     *
+     * @param rotation desired rotation to lock to
+     * @param center_point desired center point to rotate around
+     * @param feedforward feedforward rotational velocity in rad/s
+     */
+    public void setDesiredRotationLockCORWithFF(
+            Rotation2d rotation, Translation2d center_point, double feedforward) {
+        desired_rotation_lock_rot_ = rotation;
+        desired_rotation_lock_cor_ = center_point;
+        desired_rotation_lock_feedforward_ = feedforward;
+    }
+
+    public Command chassisTuningCommand(ChassisSpeeds speeds) {
+        return Commands.startEnd(
+                        () -> {
+                            setDesiredChassisSpeed(speeds);
+                            setWantedState(SwerveStates.TUNING);
+                        },
+                        () -> {
+                            setWantedState(SwerveStates.FIELD_CENTRIC);
+                        })
+                .withName(
+                        "Chassis Tuning : X="
+                                + speeds.vxMetersPerSecond
+                                + " Y="
+                                + speeds.vyMetersPerSecond
+                                + " Omega="
+                                + speeds.omegaRadiansPerSecond);
     }
 
     /**
@@ -621,14 +740,17 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
      * @return A command that toggles the field centric mode
      */
     public Command toggleFieldCentric() {
+        String new_mode =
+                (system_state_ == SwerveStates.FIELD_CENTRIC) ? "ROBOT_CENTRIC" : "FIELD_CENTRIC";
         return Commands.runOnce(
-                () -> {
-                    if (system_state_ == SwerveStates.FIELD_CENTRIC) {
-                        setWantedState(SwerveStates.ROBOT_CENTRIC);
-                    } else {
-                        setWantedState(SwerveStates.FIELD_CENTRIC);
-                    }
-                });
+                        () -> {
+                            if (system_state_ == SwerveStates.FIELD_CENTRIC) {
+                                setWantedState(SwerveStates.ROBOT_CENTRIC);
+                            } else {
+                                setWantedState(SwerveStates.FIELD_CENTRIC);
+                            }
+                        })
+                .withName("Toggle Field Centric: " + new_mode);
     }
 
     // ------------------------------------------------
@@ -638,12 +760,12 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
     /**
      * Calculates chassis speeds based on joystick inputs.
      *
-     * @return the controller inputs as a Twist2d object, where the x and y components represent the
-     *     translation speeds and the theta component represents the angular speed
+     * @return the controller inputs as a ChassisSpeeds object, where the x and y components
+     *     represent the translation speeds and the omega component represents the angular speed
      */
-    private Twist2d calculateSpeedsBasedOnJoystickInputs() {
+    private ChassisSpeeds calculateSpeedsBasedOnJoystickInputs() {
         if (DriverStation.getAlliance().isEmpty()) {
-            return new Twist2d();
+            return new ChassisSpeeds();
         }
 
         double x_magnitude =
@@ -654,42 +776,42 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
                 -MathUtil.applyDeadband(
                         OI.getDriverJoystickRightX(), CONSTANTS.CONTROLLER_DEADBAND);
 
-        Twist2d twist =
-                new Twist2d(
+        ChassisSpeeds speeds =
+                new ChassisSpeeds(
                         x_magnitude * CONSTANTS.MAX_TRANSLATION_RATE * tele_op_velocity_scalar_,
                         y_magnitude * CONSTANTS.MAX_TRANSLATION_RATE * tele_op_velocity_scalar_,
                         angular_magnitude * CONSTANTS.MAX_ANGULAR_RATE);
-        DogLog.log(getSubsystemKey() + "RequestedTwist", twist);
-        return twist;
+        DogLog.log(getSubsystemKey() + "RequestedChassisSpeeds", speeds);
+        return speeds;
     }
 
     /**
      * Calculates chassis speeds based on POV inputs. The POV angle is used to determine the
      * direction
      *
-     * @return the controller inputs as a Twist2d object, where the x and y components represent the
-     *     translation speeds and the theta component represents the angular speed
+     * @return the controller inputs as a ChassisSpeeds object, where the x and y components
+     *     represent the translation speeds and the omega component represents the angular speed
      */
-    private Twist2d calculateSpeedBasedonPOVInputs() {
+    private ChassisSpeeds calculateSpeedBasedonPOVInputs() {
         Optional<Rotation2d> pov = OI.getDriverJoystickPOV();
         if (pov.isEmpty()) {
-            return new Twist2d();
+            return new ChassisSpeeds();
         }
 
         // Calculate the x and y magnitudes based on the POV angle
         double x_magnitude = pov.get().getCos();
-        double y_magnitude = pov.get().getSin();
+        double y_magnitude = -pov.get().getSin(); // Negate because WPILib Y+ is left
         double angular_magnitude =
                 -MathUtil.applyDeadband(
                         OI.getDriverJoystickRightX(), CONSTANTS.CONTROLLER_DEADBAND);
 
-        Twist2d twist =
-                new Twist2d(
+        ChassisSpeeds speeds =
+                new ChassisSpeeds(
                         x_magnitude * CONSTANTS.MAX_CRAWL_RATE,
                         y_magnitude * CONSTANTS.MAX_CRAWL_RATE,
                         angular_magnitude * CONSTANTS.MAX_ANGULAR_RATE);
-        DogLog.log(getSubsystemKey() + "RequestedTwist", twist);
-        return twist;
+        DogLog.log(getSubsystemKey() + "RequestedChassisSpeeds", speeds);
+        return speeds;
     }
 
     /**
@@ -703,7 +825,8 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
                 (reference.heading == OperatorPerspective.RED_ALLIANCE.heading);
         DogLog.log(
                 getSubsystemKey() + "OperatorForwardDirection",
-                operator_forward_direction_.getDegrees());
+                operator_forward_direction_.getDegrees(),
+                Degrees);
     }
 
     /**
@@ -749,7 +872,7 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
      * @return true if the robot is at the desired rotation within the tolerance, false otherwise
      */
     public boolean isAtDesiredRotation(double tolerance) {
-        return field_centric_rotation_lock_request_.HeadingController.getPositionError()
+        return Math.abs(field_centric_rotation_lock_request_.HeadingController.getPositionError())
                 < tolerance;
     }
 
@@ -803,7 +926,25 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
                                 .get()
                                 .getY(),
                         LocalizationSubsystem.getInstance().getFieldPose().getY(),
-                        CONSTANTS.CHOREO_TRANSLATION_ERROR_MARGIN);
+                        CONSTANTS.CHOREO_TRANSLATION_ERROR_MARGIN)
+                && MathUtil.isNear(
+                        desired_choreo_traj_
+                                .getFinalSample(CONSTANTS.FLIP_TRAJECTORY_ON_RED)
+                                .get()
+                                .vx,
+                        LocalizationSubsystem.getInstance()
+                                .getCurrentChassisSpeedsFieldRelative()
+                                .vxMetersPerSecond,
+                        CONSTANTS.CHOREO_VELOCITY_ERROR_MARGIN)
+                && MathUtil.isNear(
+                        desired_choreo_traj_
+                                .getFinalSample(CONSTANTS.FLIP_TRAJECTORY_ON_RED)
+                                .get()
+                                .vy,
+                        LocalizationSubsystem.getInstance()
+                                .getCurrentChassisSpeedsFieldRelative()
+                                .vyMetersPerSecond,
+                        CONSTANTS.CHOREO_VELOCITY_ERROR_MARGIN);
     }
 
     /**
@@ -912,17 +1053,39 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
 
     /** Stores the current encoder readings as offsets */
     public Command setModuleOffsets() {
-        return Commands.runOnce(() -> swerve_mech_.setModuleOffsets());
+        return Commands.runOnce(() -> swerve_mech_.setModuleOffsets())
+                .withName("Set Module Offsets");
     }
 
     /** Zeros the gyro yaw to the operator forward direction */
     public Command zeroGyroYaw() {
-        return Commands.runOnce(() -> swerve_mech_.setGyroYaw(operator_forward_direction_));
+        return Commands.runOnce(() -> swerve_mech_.setGyroYaw(operator_forward_direction_))
+                .withName(
+                        "Zero Gyro Yaw: " + operator_forward_direction_.getDegrees() + " Degrees");
     }
 
-    /** Returns the module states (turn angles and drive velocities) for all of the modules. */
-    public SwerveModuleState[] getModuleStates() {
-        return swerve_mech_.getModuleStates();
+    /**
+     * Sets the gyro yaw to a specific heading. This is useful for setting the gyro to a known
+     * heading during autonomous or if the gyro drifts significantly during a match.
+     *
+     * @param yaw the desired heading to set the gyro to
+     */
+    public void setGyroYaw(Rotation2d yaw) {
+        swerve_mech_.setGyroYaw(yaw);
+    }
+
+    /**
+     * Returns the current module states (turn angles and drive velocities) for all of the modules.
+     */
+    public SwerveModuleState[] getCurrentModuleStates() {
+        return swerve_mech_.getCurrentModuleStates();
+    }
+
+    /**
+     * Returns the setpoint module states (turn angles and drive velocities) for all of the modules.
+     */
+    public SwerveModuleState[] getSetpointModuleStates() {
+        return swerve_mech_.getSetpointModuleStates();
     }
 
     /** Returns the module positions (turn angles and drive positions) for all of the modules. */
@@ -931,8 +1094,18 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
     }
 
     /** Returns the measured chassis speeds of the robot. */
-    public ChassisSpeeds getChassisSpeeds() {
-        return swerve_mech_.getChassisSpeeds();
+    public ChassisSpeeds getCurrentChassisSpeeds() {
+        return swerve_mech_.getCurrentChassisSpeeds();
+    }
+
+    /** Returns the setpoint chassis speeds of the robot. */
+    public ChassisSpeeds getSetpointChassisSpeeds() {
+        return swerve_mech_.getSetpointChassisSpeeds();
+    }
+
+    /** Returns the desired chassis speeds of the robot (target speeds from commands). */
+    public ChassisSpeeds getDesiredChassisSpeeds() {
+        return desired_chassis_speeds_;
     }
 
     /** Returns the raw gyro rotation */
@@ -952,5 +1125,11 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
      */
     public SwerveDriveKinematics getKinematics() {
         return swerve_mech_.getKinematics();
+    }
+
+    private ChassisSpeeds removeOperatorPerspective(ChassisSpeeds speeds) {
+        Translation2d tmp = new Translation2d(speeds.vxMetersPerSecond, speeds.vyMetersPerSecond);
+        tmp = tmp.rotateBy(operator_forward_direction_);
+        return new ChassisSpeeds(tmp.getX(), tmp.getY(), speeds.omegaRadiansPerSecond);
     }
 }

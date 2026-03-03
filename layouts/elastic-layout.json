@@ -524,7 +524,7 @@
           },
           {
             "title": "Distance To Hub",
-            "x": 640.0,
+            "x": 512.0,
             "y": 512.0,
             "width": 384.0,
             "height": 128.0,
@@ -600,6 +600,74 @@
             ]
           },
           {
+            "title": "Shooter Overrides",
+            "x": 0.0,
+            "y": 384.0,
+            "width": 256.0,
+            "height": 256.0,
+            "type": "List Layout",
+            "properties": {
+              "label_position": "LEFT"
+            },
+            "children": [
+              {
+                "title": "FW Speed Setpoint",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Tunable/Subsystem/Shooter/Flywheel/VelocityGains/Setpoint",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": true
+                }
+              },
+              {
+                "title": "FW DC Setpoint",
+                "x": 128.0,
+                "y": 512.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Tunable/Subsystem/Shooter/Flywheel/DutyCycle/Setpoint",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": true
+                }
+              }
+            ]
+          },
+          {
+            "title": "Feeder Override",
+            "x": 1152.0,
+            "y": 384.0,
+            "width": 256.0,
+            "height": 256.0,
+            "type": "List Layout",
+            "properties": {
+              "label_position": "LEFT"
+            },
+            "children": [
+              {
+                "title": "Feed DC Override",
+                "x": 1408.0,
+                "y": 640.0,
+                "width": 256.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Tunable/Subsystem/Shooter/FxRoller/DutyCycle/Setpoint",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": true
+                }
+              }
+            ]
+          },
+          {
             "title": "Flywheel Data",
             "x": 256.0,
             "y": 0.0,
@@ -632,42 +700,42 @@
                 }
               },
               {
-                "title": "FW Motor Mode",
-                "x": 0.0,
-                "y": 0.0,
+                "title": "FW Control Mode",
+                "x": 128.0,
+                "y": 384.0,
                 "width": 128.0,
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Robot/Subsystem/Shooter/FxFlywheel/control/mode",
+                  "topic": "/Robot/Subsystem/Shooter/Flywheel/control/mode",
                   "period": 0.06,
                   "data_type": "string",
                   "show_submit_button": false
                 }
               },
               {
-                "title": "Flywheel Vel Target",
+                "title": "FW Speed Target",
                 "x": 0.0,
                 "y": 0.0,
                 "width": 128.0,
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Robot/Subsystem/Shooter/FxFlywheel/control/velocity/target",
+                  "topic": "/Robot/Subsystem/Shooter/Flywheel/control/velocity/target",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": false
                 }
               },
               {
-                "title": "Flywheel Vel Feedback",
-                "x": 0.0,
-                "y": 0.0,
+                "title": "FW Speed Feedback",
+                "x": 128.0,
+                "y": 384.0,
                 "width": 128.0,
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Robot/Subsystem/Shooter/FxFlywheel/control/velocity/actual",
+                  "topic": "/Robot/Subsystem/Shooter/Flywheel/control/velocity/actual",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": false
@@ -681,7 +749,7 @@
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Robot/Subsystem/Shooter/FxFlywheel/motor0/applied_voltage",
+                  "topic": "/Robot/Subsystem/Shooter/Flywheel/motor0/applied_voltage",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": false
@@ -695,7 +763,7 @@
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Robot/Subsystem/Shooter/FxFlywheel/motor0/current_draw",
+                  "topic": "/Robot/Subsystem/Shooter/Flywheel/motor0/current_draw",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": false
@@ -709,7 +777,7 @@
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Robot/Subsystem/Shooter/FxFlywheel/motor0/temp",
+                  "topic": "/Robot/Subsystem/Shooter/Flywheel/motor0/temp",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": false
@@ -717,15 +785,126 @@
               },
               {
                 "title": "FW Motor 1 Temp",
-                "x": 384.0,
+                "x": 0.0,
                 "y": 512.0,
                 "width": 128.0,
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Robot/Subsystem/Shooter/FxFlywheel/motor1/temp",
+                  "topic": "/Robot/Subsystem/Shooter/Flywheel/motor1/temp",
                   "period": 0.06,
                   "data_type": "double",
+                  "show_submit_button": false
+                }
+              }
+            ]
+          },
+          {
+            "title": "Shooter - Feeder",
+            "x": 1152.0,
+            "y": 0.0,
+            "width": 256.0,
+            "height": 384.0,
+            "type": "List Layout",
+            "properties": {
+              "label_position": "LEFT"
+            },
+            "children": [
+              {
+                "title": "Feed Cntrl Mode",
+                "x": 384.0,
+                "y": 384.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Robot/Subsystem/Shooter/Roller/control/mode",
+                  "period": 0.06,
+                  "data_type": "string",
+                  "show_submit_button": false
+                }
+              },
+              {
+                "title": "Feed Vel Feedback",
+                "x": 512.0,
+                "y": 384.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Robot/Subsystem/Shooter/Roller/control/velocity/actual",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": false
+                }
+              },
+              {
+                "title": "Feed DC Target",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Robot/Subsystem/Shooter/Roller/control/duty_cycle/target",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": false
+                }
+              },
+              {
+                "title": "Feed DC Feedback",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Robot/Subsystem/Shooter/Roller/control/duty_cycle/actual",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": false
+                }
+              },
+              {
+                "title": "Feed Applied Volt",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Robot/Subsystem/Shooter/Roller/motor/applied_voltage",
+                  "period": 0.06,
+                  "data_type": "double[]",
+                  "show_submit_button": false
+                }
+              },
+              {
+                "title": "Feed Motor Current",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Robot/Subsystem/Shooter/Roller/motor/current_draw",
+                  "period": 0.06,
+                  "data_type": "double[]",
+                  "show_submit_button": false
+                }
+              },
+              {
+                "title": "Feed Motor Temp",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Robot/Subsystem/Shooter/Roller/motor/temp",
+                  "period": 0.06,
+                  "data_type": "double[]",
                   "show_submit_button": false
                 }
               }
@@ -750,7 +929,7 @@
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Tunable/Subsystem/Shooter/FxFlywheel/VelocityGains/kP",
+                  "topic": "/Tunable/Subsystem/Shooter/Flywheel/VelocityGains/kP",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": true
@@ -764,7 +943,7 @@
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Tunable/Subsystem/Shooter/FxFlywheel/VelocityGains/kI",
+                  "topic": "/Tunable/Subsystem/Shooter/Flywheel/VelocityGains/kI",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": true
@@ -778,7 +957,7 @@
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Tunable/Subsystem/Shooter/FxFlywheel/VelocityGains/kD",
+                  "topic": "/Tunable/Subsystem/Shooter/Flywheel/VelocityGains/kD",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": true
@@ -792,10 +971,10 @@
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Tunable/Subsystem/Shooter/FxFlywheel/VelocityGains/kS",
+                  "topic": "/Tunable/Subsystem/Shooter/Flywheel/VelocityGains/kS",
                   "period": 0.06,
                   "data_type": "double",
-                  "show_submit_button": false
+                  "show_submit_button": true
                 }
               },
               {
@@ -806,7 +985,7 @@
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Tunable/Subsystem/Shooter/FxFlywheel/VelocityGains/kV",
+                  "topic": "/Tunable/Subsystem/Shooter/Flywheel/VelocityGains/kV",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": true
@@ -821,185 +1000,6 @@
                 "type": "Text Display",
                 "properties": {
                   "topic": "/Tunable/Subsystem/Shooter/Flywheel/EffFactor",
-                  "period": 0.06,
-                  "data_type": "double",
-                  "show_submit_button": false
-                }
-              }
-            ]
-          },
-          {
-            "title": "Feeder Data",
-            "x": 1152.0,
-            "y": 0.0,
-            "width": 256.0,
-            "height": 512.0,
-            "type": "List Layout",
-            "properties": {
-              "label_position": "LEFT"
-            },
-            "children": [
-              {
-                "title": "Feed Cntrl Mode",
-                "x": 640.0,
-                "y": 128.0,
-                "width": 128.0,
-                "height": 128.0,
-                "type": "Text Display",
-                "properties": {
-                  "topic": "/Robot/Subsystem/Shooter/FxRoller/control/mode",
-                  "period": 0.06,
-                  "data_type": "string",
-                  "show_submit_button": false
-                }
-              },
-              {
-                "title": "Feeder Vel Feedback",
-                "x": 256.0,
-                "y": 128.0,
-                "width": 128.0,
-                "height": 128.0,
-                "type": "Text Display",
-                "properties": {
-                  "topic": "/Robot/Subsystem/Shooter/FxRoller/control/velocity/actual",
-                  "period": 0.06,
-                  "data_type": "double",
-                  "show_submit_button": false
-                }
-              },
-              {
-                "title": "Feeder Target DC",
-                "x": 0.0,
-                "y": 0.0,
-                "width": 128.0,
-                "height": 128.0,
-                "type": "Text Display",
-                "properties": {
-                  "topic": "/Robot/Subsystem/Shooter/FxRoller/control/duty_cycle/target",
-                  "period": 0.06,
-                  "data_type": "double",
-                  "show_submit_button": false
-                }
-              },
-              {
-                "title": "Feeder DC actual",
-                "x": 0.0,
-                "y": 0.0,
-                "width": 128.0,
-                "height": 128.0,
-                "type": "Text Display",
-                "properties": {
-                  "topic": "/Robot/Subsystem/Shooter/FxRoller/control/duty_cycle/actual",
-                  "period": 0.06,
-                  "data_type": "double",
-                  "show_submit_button": false
-                }
-              },
-              {
-                "title": "Feed Motor Current",
-                "x": 256.0,
-                "y": 256.0,
-                "width": 128.0,
-                "height": 128.0,
-                "type": "Text Display",
-                "properties": {
-                  "topic": "/Robot/Subsystem/Shooter/FxRoller/motor/current_draw",
-                  "period": 0.06,
-                  "data_type": "double[]",
-                  "show_submit_button": false
-                }
-              },
-              {
-                "title": "Feeder Applied Volt",
-                "x": 0.0,
-                "y": 0.0,
-                "width": 128.0,
-                "height": 128.0,
-                "type": "Text Display",
-                "properties": {
-                  "topic": "/Robot/Subsystem/Shooter/FxRoller/motor/applied_voltage",
-                  "period": 0.06,
-                  "data_type": "double[]",
-                  "show_submit_button": false
-                }
-              },
-              {
-                "title": "Feed Motor Temp",
-                "x": 0.0,
-                "y": 0.0,
-                "width": 128.0,
-                "height": 128.0,
-                "type": "Text Display",
-                "properties": {
-                  "topic": "/Robot/Subsystem/Shooter/FxRoller/motor/temp",
-                  "period": 0.06,
-                  "data_type": "double[]",
-                  "show_submit_button": false
-                }
-              }
-            ]
-          },
-          {
-            "title": "Shooter Overrides",
-            "x": 0.0,
-            "y": 384.0,
-            "width": 256.0,
-            "height": 256.0,
-            "type": "List Layout",
-            "properties": {
-              "label_position": "LEFT"
-            },
-            "children": [
-              {
-                "title": "FW Vel Setpoint",
-                "x": 0.0,
-                "y": 512.0,
-                "width": 128.0,
-                "height": 128.0,
-                "type": "Text Display",
-                "properties": {
-                  "topic": "/Tunable/Subsystem/Shooter/FxFlywheel/VelocityGains/Setpoint",
-                  "period": 0.06,
-                  "data_type": "double",
-                  "show_submit_button": true
-                }
-              },
-              {
-                "title": "FW DC SetPoint",
-                "x": 0.0,
-                "y": 0.0,
-                "width": 128.0,
-                "height": 128.0,
-                "type": "Text Display",
-                "properties": {
-                  "topic": "/Tunable/Subsystem/Shooter/FxFlywheel/DutyCycle/Setpoint",
-                  "period": 0.06,
-                  "data_type": "double",
-                  "show_submit_button": true
-                }
-              }
-            ]
-          },
-          {
-            "title": "Feeder Override",
-            "x": 1152.0,
-            "y": 512.0,
-            "width": 256.0,
-            "height": 256.0,
-            "type": "List Layout",
-            "properties": {
-              "label_position": "LEFT"
-            },
-            "children": [
-              {
-                "title": "Feed DC Override",
-                "x": 1408.0,
-                "y": 640.0,
-                "width": 256.0,
-                "height": 128.0,
-                "type": "Text Display",
-                "properties": {
-                  "topic": "/Tunable/Subsystem/Shooter/FxRoller/DutyCycle/Setpoint",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": true
@@ -1023,37 +1023,37 @@
             }
           },
           {
-            "title": "Flywheel Applied Voltage",
-            "x": 512.0,
-            "y": 384.0,
-            "width": 640.0,
-            "height": 384.0,
-            "type": "Graph",
-            "properties": {
-              "topic": "/Robot/Subsystem/Shooter/FxFlywheel/motor0/applied_voltage",
-              "period": 0.033,
-              "data_type": "double",
-              "time_displayed": 5.0,
-              "min_value": -5.0,
-              "max_value": 15.0,
-              "color": 4278238420,
-              "line_width": 2.0
-            }
-          },
-          {
-            "title": "Flywheel Vel Feedback",
+            "title": "Shooter Flywheel Speed Feedback",
             "x": 512.0,
             "y": 0.0,
             "width": 640.0,
             "height": 384.0,
             "type": "Graph",
             "properties": {
-              "topic": "/Robot/Subsystem/Shooter/FxFlywheel/control/velocity/actual",
+              "topic": "/Robot/Subsystem/Shooter/Flywheel/control/velocity/actual",
               "period": 0.033,
               "data_type": "double",
               "time_displayed": 5.0,
               "min_value": 0.0,
               "max_value": 2000.0,
+              "color": 4278238420,
+              "line_width": 2.0
+            }
+          },
+          {
+            "title": "Shooter Flywheel Applied Voltage",
+            "x": 512.0,
+            "y": 384.0,
+            "width": 640.0,
+            "height": 384.0,
+            "type": "Graph",
+            "properties": {
+              "topic": "/Robot/Subsystem/Shooter/Flywheel/motor0/applied_voltage",
+              "period": 0.033,
+              "data_type": "double",
+              "time_displayed": 5.0,
+              "min_value": -6.0,
+              "max_value": 14.0,
               "color": 4278238420,
               "line_width": 2.0
             }
@@ -1101,235 +1101,6 @@
                   "topic": "/SmartDashboard/Config/RobotName",
                   "period": 0.06,
                   "data_type": "string"
-                }
-              }
-            ]
-          },
-          {
-            "title": "Climber Data",
-            "x": 896.0,
-            "y": 0.0,
-            "width": 256.0,
-            "height": 384.0,
-            "type": "List Layout",
-            "properties": {
-              "label_position": "LEFT"
-            },
-            "children": [
-              {
-                "title": "Climb System State",
-                "x": 0.0,
-                "y": 0.0,
-                "width": 128.0,
-                "height": 128.0,
-                "type": "Text Display",
-                "properties": {
-                  "topic": "/Robot/Subsystem/Climber/State",
-                  "period": 0.06,
-                  "data_type": "enum",
-                  "struct_meta": {
-                    "path": [
-                      "variant"
-                    ],
-                    "schema_name": "ClimberStates",
-                    "type": "enum"
-                  },
-                  "show_submit_button": false
-                }
-              },
-              {
-                "title": "Climb Cntrl Mode",
-                "x": 1024.0,
-                "y": 768.0,
-                "width": 256.0,
-                "height": 128.0,
-                "type": "Text Display",
-                "properties": {
-                  "topic": "/Robot/Subsystem/Climber/FxArm/control/mode",
-                  "period": 0.06,
-                  "data_type": "string",
-                  "show_submit_button": false
-                }
-              },
-              {
-                "title": "Climb Angle Target",
-                "x": 1280.0,
-                "y": 384.0,
-                "width": 128.0,
-                "height": 128.0,
-                "type": "Text Display",
-                "properties": {
-                  "topic": "/Robot/Subsystem/Climber/FxArm/control/position/target",
-                  "period": 0.06,
-                  "data_type": "double",
-                  "show_submit_button": false
-                }
-              },
-              {
-                "title": "Climb Angle Feedback",
-                "x": 1024.0,
-                "y": 384.0,
-                "width": 128.0,
-                "height": 128.0,
-                "type": "Text Display",
-                "properties": {
-                  "topic": "/Robot/Subsystem/Climber/FxArm/control/position/actual",
-                  "period": 0.06,
-                  "data_type": "double",
-                  "show_submit_button": false
-                }
-              },
-              {
-                "title": "Climb Applied Volt",
-                "x": 0.0,
-                "y": 0.0,
-                "width": 128.0,
-                "height": 128.0,
-                "type": "Text Display",
-                "properties": {
-                  "topic": "/Robot/Subsystem/Climber/FxArm/motor0/applied_voltage",
-                  "period": 0.06,
-                  "data_type": "double",
-                  "show_submit_button": false
-                }
-              },
-              {
-                "title": "Climb Motor Current",
-                "x": 0.0,
-                "y": 0.0,
-                "width": 128.0,
-                "height": 128.0,
-                "type": "Text Display",
-                "properties": {
-                  "topic": "/Robot/Subsystem/Climber/FxArm/motor0/current_draw",
-                  "period": 0.06,
-                  "data_type": "double",
-                  "show_submit_button": false
-                }
-              },
-              {
-                "title": "Climb Motor Temp",
-                "x": 0.0,
-                "y": 0.0,
-                "width": 128.0,
-                "height": 128.0,
-                "type": "Text Display",
-                "properties": {
-                  "topic": "/Robot/Subsystem/Climber/FxArm/motor0/temp",
-                  "period": 0.06,
-                  "data_type": "double",
-                  "show_submit_button": false
-                }
-              }
-            ]
-          },
-          {
-            "title": "Climber Gains",
-            "x": 640.0,
-            "y": 0.0,
-            "width": 256.0,
-            "height": 512.0,
-            "type": "List Layout",
-            "properties": {
-              "label_position": "LEFT"
-            },
-            "children": [
-              {
-                "title": "kP",
-                "x": 0.0,
-                "y": 0.0,
-                "width": 128.0,
-                "height": 128.0,
-                "type": "Text Display",
-                "properties": {
-                  "topic": "/Tunable/Subsystem/Climber/FxArm/PositionGains/kP",
-                  "period": 0.06,
-                  "data_type": "double",
-                  "show_submit_button": true
-                }
-              },
-              {
-                "title": "kI",
-                "x": 0.0,
-                "y": 0.0,
-                "width": 128.0,
-                "height": 128.0,
-                "type": "Text Display",
-                "properties": {
-                  "topic": "/Tunable/Subsystem/Climber/FxArm/PositionGains/kI",
-                  "period": 0.06,
-                  "data_type": "double",
-                  "show_submit_button": true
-                }
-              },
-              {
-                "title": "kD",
-                "x": 0.0,
-                "y": 0.0,
-                "width": 128.0,
-                "height": 128.0,
-                "type": "Text Display",
-                "properties": {
-                  "topic": "/Tunable/Subsystem/Climber/FxArm/PositionGains/kD",
-                  "period": 0.06,
-                  "data_type": "double",
-                  "show_submit_button": false
-                }
-              },
-              {
-                "title": "kS",
-                "x": 0.0,
-                "y": 0.0,
-                "width": 128.0,
-                "height": 128.0,
-                "type": "Text Display",
-                "properties": {
-                  "topic": "/Tunable/Subsystem/Climber/FxArm/PositionGains/kS",
-                  "period": 0.06,
-                  "data_type": "double",
-                  "show_submit_button": true
-                }
-              },
-              {
-                "title": "kV",
-                "x": 0.0,
-                "y": 0.0,
-                "width": 128.0,
-                "height": 128.0,
-                "type": "Text Display",
-                "properties": {
-                  "topic": "/Tunable/Subsystem/Climber/FxArm/PositionGains/kV",
-                  "period": 0.06,
-                  "data_type": "double",
-                  "show_submit_button": false
-                }
-              },
-              {
-                "title": "kG",
-                "x": 0.0,
-                "y": 0.0,
-                "width": 128.0,
-                "height": 128.0,
-                "type": "Text Display",
-                "properties": {
-                  "topic": "/Tunable/Subsystem/Climber/FxArm/PositionGains/kG",
-                  "period": 0.06,
-                  "data_type": "double",
-                  "show_submit_button": false
-                }
-              },
-              {
-                "title": "Feed Fwd Voltage",
-                "x": 1152.0,
-                "y": 384.0,
-                "width": 128.0,
-                "height": 128.0,
-                "type": "Text Display",
-                "properties": {
-                  "topic": "/Tunable/Subsystem/Climber/Climber/FeedForward",
-                  "period": 0.06,
-                  "data_type": "double",
-                  "show_submit_button": true
                 }
               }
             ]
@@ -1445,26 +1216,26 @@
               {
                 "title": "DC Setpoint",
                 "x": 1152.0,
-                "y": 512.0,
+                "y": 256.0,
                 "width": 128.0,
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Tunable/Subsystem/Climber/FxArm/DutyCycle/Setpoint",
+                  "topic": "/Tunable/Subsystem/Climber/Arm/DutyCycle/Setpoint",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": true
                 }
               },
               {
-                "title": "Setpoint Angle",
+                "title": "Climb Ang Targ",
                 "x": 0.0,
                 "y": 0.0,
                 "width": 128.0,
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Tunable/Subsystem/Climber/FxArm/PositionGains/Setpoint",
+                  "topic": "/Tunable/Subsystem/Climber/Arm/PositionGains/Setpoint",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": true
@@ -1489,7 +1260,7 @@
           {
             "title": "Pickup Overrides",
             "x": 0.0,
-            "y": 640.0,
+            "y": 384.0,
             "width": 256.0,
             "height": 256.0,
             "type": "List Layout",
@@ -1529,10 +1300,10 @@
           },
           {
             "title": "Pickup Data",
-            "x": 384.0,
+            "x": 256.0,
             "y": 0.0,
             "width": 256.0,
-            "height": 512.0,
+            "height": 384.0,
             "type": "List Layout",
             "properties": {
               "label_position": "LEFT"
@@ -1651,6 +1422,221 @@
                 }
               }
             ]
+          },
+          {
+            "title": "Climber Gains",
+            "x": 640.0,
+            "y": 0.0,
+            "width": 256.0,
+            "height": 384.0,
+            "type": "List Layout",
+            "properties": {
+              "label_position": "LEFT"
+            },
+            "children": [
+              {
+                "title": "kP",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Tunable/Subsystem/Climber/Arm/PositionGains/kP",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": true
+                }
+              },
+              {
+                "title": "kI",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Tunable/Subsystem/Climber/Arm/PositionGains/kI",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": true
+                }
+              },
+              {
+                "title": "kD",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Tunable/Subsystem/Climber/Arm/PositionGains/kD",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": true
+                }
+              },
+              {
+                "title": "kS",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Tunable/Subsystem/Climber/Arm/PositionGains/kS",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": true
+                }
+              },
+              {
+                "title": "kV",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Tunable/Subsystem/Climber/Arm/PositionGains/kV",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": true
+                }
+              },
+              {
+                "title": "Feed Fwd Voltage",
+                "x": 1152.0,
+                "y": 384.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Tunable/Subsystem/Climber/Climber/FeedForward",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": true
+                }
+              }
+            ]
+          },
+          {
+            "title": "Climber",
+            "x": 896.0,
+            "y": 0.0,
+            "width": 256.0,
+            "height": 384.0,
+            "type": "List Layout",
+            "properties": {
+              "label_position": "LEFT"
+            },
+            "children": [
+              {
+                "title": "Climb System State",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Robot/Subsystem/Climber/State",
+                  "period": 0.06,
+                  "data_type": "enum",
+                  "struct_meta": {
+                    "path": [
+                      "variant"
+                    ],
+                    "schema_name": "ClimberStates",
+                    "type": "enum"
+                  },
+                  "show_submit_button": false
+                }
+              },
+              {
+                "title": "Climb Control Mode",
+                "x": 1152.0,
+                "y": 384.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Robot/Subsystem/Climber/Arm/control/mode",
+                  "period": 0.06,
+                  "data_type": "string",
+                  "show_submit_button": false
+                }
+              },
+              {
+                "title": "Climb Angle Target",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Robot/Subsystem/Climber/Arm/control/position/target",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": false
+                }
+              },
+              {
+                "title": "Climb Angle Feedback",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Robot/Subsystem/Climber/Arm/control/position/actual",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": false
+                }
+              },
+              {
+                "title": "Climb Applied Volt",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Robot/Subsystem/Climber/Arm/motor0/applied_voltage",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": false
+                }
+              },
+              {
+                "title": "Climb Motor Current",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Robot/Subsystem/Climber/Arm/motor0/current_draw",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": false
+                }
+              },
+              {
+                "title": "Climb Motor Temp",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Robot/Subsystem/Climber/Arm/motor0/temp",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": false
+                }
+              }
+            ]
           }
         ],
         "containers": [
@@ -1669,10 +1655,10 @@
           },
           {
             "title": "Climber Angle",
-            "x": 1152.0,
+            "x": 896.0,
             "y": 384.0,
-            "width": 256.0,
-            "height": 384.0,
+            "width": 512.0,
+            "height": 256.0,
             "type": "Graph",
             "properties": {
               "topic": "/Robot/Subsystem/Climber/FxArm/control/position/actual",
@@ -1687,9 +1673,9 @@
           },
           {
             "title": "Climber Applied Voltage",
-            "x": 768.0,
-            "y": 512.0,
-            "width": 384.0,
+            "x": 896.0,
+            "y": 640.0,
+            "width": 512.0,
             "height": 256.0,
             "type": "Graph",
             "properties": {
@@ -1705,16 +1691,16 @@
           },
           {
             "title": "Pickup Velocity",
-            "x": 0.0,
+            "x": 256.0,
             "y": 384.0,
-            "width": 384.0,
+            "width": 512.0,
             "height": 256.0,
             "type": "Graph",
             "properties": {
               "topic": "/Robot/Subsystem/Pickup/Velocity",
               "period": 0.033,
               "data_type": "double",
-              "time_displayed": 5.0,
+              "time_displayed": 1.0,
               "min_value": -200.0,
               "max_value": 200.0,
               "color": 4278238420,
@@ -1723,16 +1709,16 @@
           },
           {
             "title": "Pickup Control Output",
-            "x": 384.0,
-            "y": 512.0,
-            "width": 384.0,
+            "x": 256.0,
+            "y": 640.0,
+            "width": 512.0,
             "height": 256.0,
             "type": "Graph",
             "properties": {
               "topic": "/Robot/Subsystem/Pickup/ControlOutput",
               "period": 0.033,
               "data_type": "double",
-              "time_displayed": 5.0,
+              "time_displayed": 1.0,
               "min_value": -1.0,
               "max_value": 1.0,
               "color": 4278238420,
@@ -1780,41 +1766,55 @@
               },
               {
                 "title": "FW Control Mode",
-                "x": 0.0,
-                "y": 0.0,
+                "x": 128.0,
+                "y": 384.0,
                 "width": 128.0,
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Robot/Subsystem/Shooter/FxFlywheel/control/mode",
+                  "topic": "/Robot/Subsystem/Shooter/Flywheel/control/mode",
                   "period": 0.06,
                   "data_type": "string",
                   "show_submit_button": false
                 }
               },
               {
-                "title": "Flywheel  Speed Feedback",
+                "title": "FW Speed Target",
                 "x": 0.0,
                 "y": 0.0,
                 "width": 128.0,
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Robot/Subsystem/Shooter/FxFlywheel/control/velocity/actual",
+                  "topic": "/Robot/Subsystem/Shooter/Flywheel/control/velocity/target",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": false
                 }
               },
               {
-                "title": "Flywheel Speed Target",
+                "title": "FW Speed Feedback",
+                "x": 128.0,
+                "y": 384.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Robot/Subsystem/Shooter/Flywheel/control/velocity/actual",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": false
+                }
+              },
+              {
+                "title": "FW Applied Voltage",
                 "x": 0.0,
                 "y": 0.0,
                 "width": 128.0,
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Robot/Subsystem/Shooter/FxFlywheel/control/velocity/target",
+                  "topic": "/Robot/Subsystem/Shooter/Flywheel/motor0/applied_voltage",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": false
@@ -1828,9 +1828,9 @@
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Robot/Subsystem/Shooter/FxRoller/motor/current_draw",
+                  "topic": "/Robot/Subsystem/Shooter/Flywheel/motor0/current_draw",
                   "period": 0.06,
-                  "data_type": "double[]",
+                  "data_type": "double",
                   "show_submit_button": false
                 }
               },
@@ -1842,21 +1842,21 @@
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Robot/Subsystem/Shooter/FxRoller/motor/temp",
+                  "topic": "/Robot/Subsystem/Shooter/Flywheel/motor0/temp",
                   "period": 0.06,
-                  "data_type": "double[]",
+                  "data_type": "double",
                   "show_submit_button": false
                 }
               },
               {
                 "title": "FW Motor 1 Temp",
-                "x": 384.0,
+                "x": 0.0,
                 "y": 512.0,
                 "width": 128.0,
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Robot/Subsystem/Shooter/FxFlywheel/motor1/temp",
+                  "topic": "/Robot/Subsystem/Shooter/Flywheel/motor1/temp",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": false
@@ -1869,7 +1869,7 @@
             "x": 1152.0,
             "y": 0.0,
             "width": 256.0,
-            "height": 512.0,
+            "height": 384.0,
             "type": "List Layout",
             "properties": {
               "label_position": "LEFT"
@@ -1898,13 +1898,13 @@
               },
               {
                 "title": "Climb Control Mode",
-                "x": 0.0,
-                "y": 0.0,
+                "x": 1152.0,
+                "y": 384.0,
                 "width": 128.0,
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Robot/Subsystem/Climber/FxArm/control/mode",
+                  "topic": "/Robot/Subsystem/Climber/Arm/control/mode",
                   "period": 0.06,
                   "data_type": "string",
                   "show_submit_button": false
@@ -1918,7 +1918,7 @@
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Robot/Subsystem/Climber/FxArm/control/position/target",
+                  "topic": "/Robot/Subsystem/Climber/Arm/control/position/target",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": false
@@ -1932,35 +1932,35 @@
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Robot/Subsystem/Climber/FxArm/control/position/actual",
+                  "topic": "/Robot/Subsystem/Climber/Arm/control/position/actual",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": false
                 }
               },
               {
-                "title": "Climber applied Volt",
+                "title": "Climb Applied Volt",
                 "x": 0.0,
                 "y": 0.0,
                 "width": 128.0,
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Robot/Subsystem/Climber/FxArm/motor0/applied_voltage",
+                  "topic": "/Robot/Subsystem/Climber/Arm/motor0/applied_voltage",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": false
                 }
               },
               {
-                "title": "Climb Motor Ccurrent",
+                "title": "Climb Motor Current",
                 "x": 0.0,
                 "y": 0.0,
                 "width": 128.0,
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Robot/Subsystem/Climber/FxArm/motor0/current_draw",
+                  "topic": "/Robot/Subsystem/Climber/Arm/motor0/current_draw",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": false
@@ -1974,7 +1974,7 @@
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Robot/Subsystem/Climber/FxArm/motor0/temp",
+                  "topic": "/Robot/Subsystem/Climber/Arm/motor0/temp",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": false
@@ -2065,7 +2065,7 @@
             "x": 384.0,
             "y": 0.0,
             "width": 256.0,
-            "height": 512.0,
+            "height": 384.0,
             "type": "List Layout",
             "properties": {
               "label_position": "LEFT"
@@ -2073,55 +2073,55 @@
             "children": [
               {
                 "title": "Feed Cntrl Mode",
-                "x": 0.0,
-                "y": 0.0,
+                "x": 384.0,
+                "y": 384.0,
                 "width": 128.0,
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Robot/Subsystem/Shooter/FxRoller/control/mode",
+                  "topic": "/Robot/Subsystem/Shooter/Roller/control/mode",
                   "period": 0.06,
                   "data_type": "string",
                   "show_submit_button": false
                 }
               },
               {
-                "title": "Feeder Vel Feedback",
-                "x": 128.0,
+                "title": "Feed Vel Feedback",
+                "x": 512.0,
                 "y": 384.0,
                 "width": 128.0,
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Robot/Subsystem/Shooter/FxRoller/control/velocity/actual",
+                  "topic": "/Robot/Subsystem/Shooter/Roller/control/velocity/actual",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": false
                 }
               },
               {
-                "title": "Feeder DC Target",
+                "title": "Feed DC Target",
                 "x": 0.0,
                 "y": 0.0,
                 "width": 128.0,
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Robot/Subsystem/Shooter/FxRoller/control/duty_cycle/target",
+                  "topic": "/Robot/Subsystem/Shooter/Roller/control/duty_cycle/target",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": false
                 }
               },
               {
-                "title": "Feeder DC Feedback",
+                "title": "Feed DC Feedback",
                 "x": 0.0,
                 "y": 0.0,
                 "width": 128.0,
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Robot/Subsystem/Shooter/FxRoller/control/duty_cycle/actual",
+                  "topic": "/Robot/Subsystem/Shooter/Roller/control/duty_cycle/actual",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": false
@@ -2135,7 +2135,7 @@
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Robot/Subsystem/Shooter/FxRoller/motor/applied_voltage",
+                  "topic": "/Robot/Subsystem/Shooter/Roller/motor/applied_voltage",
                   "period": 0.06,
                   "data_type": "double[]",
                   "show_submit_button": false
@@ -2149,7 +2149,7 @@
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Robot/Subsystem/Shooter/FxRoller/motor/current_draw",
+                  "topic": "/Robot/Subsystem/Shooter/Roller/motor/current_draw",
                   "period": 0.06,
                   "data_type": "double[]",
                   "show_submit_button": false
@@ -2163,7 +2163,7 @@
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Robot/Subsystem/Shooter/FxRoller/motor/temp",
+                  "topic": "/Robot/Subsystem/Shooter/Roller/motor/temp",
                   "period": 0.06,
                   "data_type": "double[]",
                   "show_submit_button": false
@@ -2176,7 +2176,7 @@
             "x": 768.0,
             "y": 0.0,
             "width": 256.0,
-            "height": 512.0,
+            "height": 384.0,
             "type": "List Layout",
             "properties": {
               "label_position": "LEFT"
@@ -2301,7 +2301,7 @@
           {
             "title": "Zero Climber Angle",
             "x": 1152.0,
-            "y": 512.0,
+            "y": 384.0,
             "width": 256.0,
             "height": 128.0,
             "type": "Command",
@@ -2323,6 +2323,20 @@
               "topic": "/Robot/Subsystem/Shooter/FxRoller/motor/bus_voltage",
               "period": 0.06,
               "data_type": "double[]"
+            }
+          },
+          {
+            "title": "bus_voltage",
+            "x": 1152.0,
+            "y": 640.0,
+            "width": 256.0,
+            "height": 128.0,
+            "type": "Text Display",
+            "properties": {
+              "topic": "/Robot/Subsystem/Shooter/Flywheel/motor0/bus_voltage",
+              "period": 0.06,
+              "data_type": "double",
+              "show_submit_button": false
             }
           }
         ]

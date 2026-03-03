@@ -5,6 +5,7 @@ import com.marswars.subsystem.MwSubsystem;
 import com.marswars.subsystem.SubsystemIoBase;
 import dev.doglog.DogLog;
 import edu.wpi.first.math.MathUtil;
+import edu.wpi.first.math.util.Units;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import frc.robot.subsystems.climber.ClimberConstants.ClimberStates;
@@ -33,15 +34,14 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
     private ClimberSubsystem() {
         super(ClimberStates.IDLE, new ClimberConstants());
 
-        climber_mech_ =
-                new ArmMech(
-                        getSubsystemKey(),
-                        List.of(CONSTANTS.CLIMBER_MOTOR_CONFIG),
-                        CONSTANTS.CLIMBER_GEAR_RATIO,
-                        CONSTANTS.ARM_LENGTH_METERS,
-                        CONSTANTS.ARM_MASS_KG,
-                        CONSTANTS.MIN_ANGLE_RAD,
-                        CONSTANTS.MAX_ANGLE_RAD);
+        climber_mech_ = new ArmMech(
+                getSubsystemKey(),
+                List.of(CONSTANTS.CLIMBER_MOTOR_CONFIG),
+                CONSTANTS.CLIMBER_GEAR_RATIO,
+                CONSTANTS.ARM_LENGTH_METERS,
+                CONSTANTS.ARM_MASS_KG,
+                CONSTANTS.MIN_ANGLE_RAD,
+                CONSTANTS.MAX_ANGLE_RAD);
 
         DogLog.tunable(
                 getSubsystemKey() + "Climber/FeedForward",
@@ -125,7 +125,8 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
     }
 
     /**
-     * Checks if the climber is in position to start climbing (i.e. at the ready position)
+     * Checks if the climber is in position to start climbing (i.e. at the ready
+     * position)
      *
      * @return true if the climber is at the ready position, false otherwise
      */
@@ -149,16 +150,8 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
     }
 
     /**
-     * Gets the current angle of the climber in radians
-     *
-     * @return the current angle of the climber in radians
-     */
-    public double getCurrentAngleRad() {
-        return climber_mech_.getCurrentPosition();
-    }
-
-    /**
-     * Cancels other subsystems' outputs if the climber is climbing up, to prevent other motors from
+     * Cancels other subsystems' outputs if the climber is climbing up, to prevent
+     * other motors from
      * applying torque to the climber and causing instability
      */
     public void cancelSubsystemOutput() {
@@ -169,7 +162,8 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
     }
 
     /**
-     * Zeros the climber angle by setting the current position of the climber mech to 0
+     * Zeros the climber angle by setting the current position of the climber mech
+     * to 0
      *
      * @return a command that zeros the climber angle
      */

@@ -1,4 +1,4 @@
-package frc.robot.subsystems.pickup;
+package frc.robot.subsystems.Pickup;
 
 import com.marswars.subsystem.MwSubsystem;
 import com.marswars.subsystem.SubsystemIoBase;
@@ -13,7 +13,7 @@ import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.config.SparkFlexConfig;
 import com.revrobotics.spark.config.SparkFlexConfig.Presets;
 import dev.doglog.DogLog;
-import frc.robot.subsystems.pickup.PickupConstants.PickupStates;
+import frc.robot.subsystems.Pickup.PickupConstants.PickupStates;
 import java.util.Arrays;
 import java.util.List;
 
@@ -70,21 +70,18 @@ public class PickupSubsystem extends MwSubsystem<PickupStates, PickupConstants> 
 
         // Configure closed loop control
         // kSlot 1 is velocity control
-        // pickupConfig
-        //         .closedLoop
-        //         .feedbackSensor(FeedbackSensor.kPrimaryEncoder)
-        //         .p(VelKp_, ClosedLoopSlot.kSlot1)
-        //         .i(VelKi_, ClosedLoopSlot.kSlot1)
-        //         .d(VelKd_, ClosedLoopSlot.kSlot1);
+        pickupConfig
+                .closedLoop
+                .feedbackSensor(FeedbackSensor.kPrimaryEncoder)
+                .p(VelKp_, ClosedLoopSlot.kSlot1)
+                .i(VelKi_, ClosedLoopSlot.kSlot1)
+                .d(VelKd_, ClosedLoopSlot.kSlot1);
+                // .feedForward
+                // .kS(VelKs_, ClosedLoopSlot.kSlot1) // Constant offset in Volts
+                // .kV(VelKv_, ClosedLoopSlot.kSlot1) // Velocity feedforward gain Volts / RPM
+                // .kA(VelKa_, ClosedLoopSlot.kSlot1); // Accelertion feedford gain Volts / RPM/sec
 
-        // // feedforward specific gains
-        // pickupConfig
-        //         .closedLoop
-        //         .feedForward
-        //         .kS(VelKs_, ClosedLoopSlot.kSlot1) // Constant offset in Volts
-        //         .kV(VelKv_, ClosedLoopSlot.kSlot1) // Velocity feedforward gain Volts / RPM
-        //         .kA(VelKa_, ClosedLoopSlot.kSlot1); // Accelertion feedford gain Volts / RPM/sec
-        // ??
+        pickupConfig.inverted(CONSTANTS.PICKUP_INVERTED);
 
         pickupMotor.configure(
                 pickupConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
@@ -92,11 +89,11 @@ public class PickupSubsystem extends MwSubsystem<PickupStates, PickupConstants> 
 
         // Set initial conditions
 
-        system_state_ = PickupStates.PICKUP; // ADDED FOR DEBUG
-        setTargetVelocity(55); // ADDED FOR DEBUG
+        // system_state_ = PickupStates.PICKUP; // ADDED FOR DEBUG
+        // setTargetVelocity(55); // ADDED FOR DEBUG
 
-        // system_state_ = PickupStates.IDLE;           // REMOVED FOR DEBUG
-        // setTargetDutyCycle(CONSTANTS.IDLE_DC);       // REMOVED FOR DEBUG
+        system_state_ = PickupStates.IDLE; // REMOVED FOR DEBUG
+        setTargetDutyCycle(CONSTANTS.IDLE_DC); // REMOVED FOR DEBUG
 
         // Set up governor gain tuning interface
         DogLog.tunable(
@@ -180,12 +177,13 @@ public class PickupSubsystem extends MwSubsystem<PickupStates, PickupConstants> 
         switch (system_state_) {
             default:
             case IDLE:
-                // setTargetDutyCycle(CONSTANTS.IDLE_DC);           //REMOVED FOR DEBUG
+                setTargetDutyCycle(CONSTANTS.IDLE_DC); // REMOVED FOR DEBUG
                 // setTargetVelocity(25);                          // ADDED FOR DEBUG
-                setTargetVoltage(5); // ADDED FOR DEBUG
+                // setTargetVoltage(5); // ADDED FOR DEBUG
                 break;
             case PICKUP:
                 setTargetVelocity(CONSTANTS.PICKUP_SPEED);
+
                 break;
             case REVERSE:
                 setTargetVelocity(CONSTANTS.REVERSE_SPEED);
@@ -223,17 +221,14 @@ public class PickupSubsystem extends MwSubsystem<PickupStates, PickupConstants> 
 
     public void setTargetDutyCycle(double DC) {
         pickupControl.setSetpoint(DC, ControlType.kDutyCycle);
-        ControlType x = pickupControl.getControlType();
     }
 
     public void setTargetVelocity(double vel) {
         pickupControl.setSetpoint(vel, ControlType.kVelocity, ClosedLoopSlot.kSlot1);
-        ControlType x = pickupControl.getControlType();
     }
 
     public void setTargetVoltage(double vel) {
         pickupControl.setSetpoint(vel, ControlType.kVoltage);
-        ControlType x = pickupControl.getControlType();
     }
 
     @Override
@@ -242,11 +237,10 @@ public class PickupSubsystem extends MwSubsystem<PickupStates, PickupConstants> 
     }
 
     @Override
+
     public void reset() {
-        // system_state_ = PickupStates.IDLE;                                       // REMOVED FOR
-        // DEBUG
-        // pickupControl.setSetpoint(CONSTANTS.IDLE_DC, ControlType.kDutyCycle);    // REMOVED FOR
-        // DEBUG
+        system_state_ = PickupStates.IDLE;                                       // REMOVED FOR
+      
     }
 
     /** called to update velocity Kp term */

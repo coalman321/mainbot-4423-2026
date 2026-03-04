@@ -185,24 +185,17 @@ public class SwerveConstants extends MwConstants {
                 new Translation2d(FL_MODULE_CONFIG.location_x, FL_MODULE_CONFIG.location_y);
 
         // FL Drive Motor Configuration
-        TalonFXConfiguration FLDriveconfig = new TalonFXConfiguration();
         final MotorConfig FL_DRIVE_MOTOR_CONFIG = new MotorConfig(DRIVE_MOTOR_CONFIG);
         FL_DRIVE_MOTOR_CONFIG.can_id = getIntConstant("fl", "drive_id");
-        FLDriveconfig.MotorOutput.Inverted =
+        FL_DRIVE_MOTOR_CONFIG.getAsFXConfig().MotorOutput.Inverted =
                 PhoenixUtil.toInvertedValue(getBoolConstant("fl", "invert_drive"));
-        FL_DRIVE_MOTOR_CONFIG.apply(FLDriveconfig);
-        // FL_DRIVE_MOTOR_CONFIG.config.Feedback.SensorToMechanismRatio =
-        // FL_MODULE_CONFIG.module_type.driveRatio;
         FL_MODULE_CONFIG.drive_motor_config = FL_DRIVE_MOTOR_CONFIG;
 
         // FL Steer Motor Configuration
         // Steer Motor Configuration
-        TalonFXConfiguration FLSteerconfig = new TalonFXConfiguration();
         final MotorConfig FL_STEER_MOTOR_CONFIG = new MotorConfig(STEER_MOTOR_CONFIG_FRONT);
         FL_STEER_MOTOR_CONFIG.can_id = getIntConstant("fl", "steer_id");
-
         FL_MODULE_CONFIG.steer_motor_config = FL_STEER_MOTOR_CONFIG;
-        FL_STEER_MOTOR_CONFIG.apply(FLSteerconfig);
         // ---------------------------------
         // FR Swerve Module Configuration
         // ---------------------------------
@@ -217,16 +210,15 @@ public class SwerveConstants extends MwConstants {
                 new Translation2d(FR_MODULE_CONFIG.location_x, FR_MODULE_CONFIG.location_y);
 
         // FR Drive Motor Configuration
-        TalonFXConfiguration FRDriveconfig = new TalonFXConfiguration();
         final MotorConfig FR_DRIVE_MOTOR_CONFIG = new MotorConfig(DRIVE_MOTOR_CONFIG);
         FR_DRIVE_MOTOR_CONFIG.can_id = getIntConstant("fr", "drive_id");
-        FRDriveconfig.MotorOutput.Inverted =
+        FR_DRIVE_MOTOR_CONFIG.getAsFXConfig().MotorOutput.Inverted =
                 PhoenixUtil.toInvertedValue(getBoolConstant("fr", "invert_drive"));
         FR_MODULE_CONFIG.drive_motor_config = FR_DRIVE_MOTOR_CONFIG;
+        
         final MotorConfig FR_STEER_MOTOR_CONFIG = new MotorConfig(STEER_MOTOR_CONFIG_FRONT);
         FR_STEER_MOTOR_CONFIG.can_id = getIntConstant("fr", "steer_id");
         FR_MODULE_CONFIG.steer_motor_config = FR_STEER_MOTOR_CONFIG;
-        FR_DRIVE_MOTOR_CONFIG.apply(FRDriveconfig);
         // FR_DRIVE_MOTOR_CONFIG.config.Feedback.SensorToMechanismRatio =
         // FR_MODULE_CONFIG.module_type.driveRatio;
 
@@ -244,13 +236,11 @@ public class SwerveConstants extends MwConstants {
                 new Translation2d(BL_MODULE_CONFIG.location_x, BL_MODULE_CONFIG.location_y);
 
         // BL Drive Motor Configuration
-        TalonFXConfiguration BLDriveconfig = new TalonFXConfiguration();
         final MotorConfig BL_DRIVE_MOTOR_CONFIG = new MotorConfig(DRIVE_MOTOR_CONFIG);
         BL_DRIVE_MOTOR_CONFIG.can_id = getIntConstant("bl", "drive_id");
-        BLDriveconfig.MotorOutput.Inverted =
+        BL_DRIVE_MOTOR_CONFIG.getAsFXConfig().MotorOutput.Inverted =
                 PhoenixUtil.toInvertedValue(getBoolConstant("bl", "invert_drive"));
         BL_MODULE_CONFIG.drive_motor_config = BL_DRIVE_MOTOR_CONFIG;
-        BL_DRIVE_MOTOR_CONFIG.apply(BLDriveconfig);
         // BL_DRIVE_MOTOR_CONFIG.config.Feedback.SensorToMechanismRatio =
         // BL_MODULE_CONFIG.module_type.driveRatio;
 
@@ -273,13 +263,11 @@ public class SwerveConstants extends MwConstants {
                 new Translation2d(BR_MODULE_CONFIG.location_x, BR_MODULE_CONFIG.location_y);
 
         // BR Drive Motor Configuration
-        TalonFXConfiguration BRDriveconfig = new TalonFXConfiguration();
         final MotorConfig BR_DRIVE_MOTOR_CONFIG = new MotorConfig(DRIVE_MOTOR_CONFIG);
         BR_DRIVE_MOTOR_CONFIG.can_id = getIntConstant("br", "drive_id");
-        BRDriveconfig.MotorOutput.Inverted =
+        BR_DRIVE_MOTOR_CONFIG.getAsFXConfig().MotorOutput.Inverted =
                 PhoenixUtil.toInvertedValue(getBoolConstant("br", "invert_drive"));
         BR_MODULE_CONFIG.drive_motor_config = BR_DRIVE_MOTOR_CONFIG;
-        BR_DRIVE_MOTOR_CONFIG.apply(BRDriveconfig);
         // BR_DRIVE_MOTOR_CONFIG.config.Feedback.SensorToMechanismRatio =
         // BR_MODULE_CONFIG.module_type.driveRatio;
 

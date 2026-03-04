@@ -120,13 +120,13 @@ public class SimulationSubsystem extends MwSubsystem<SimulationStates, Simulatio
         if (DriverStation.isAutonomousEnabled()
                 && FieldRegions.OUTPOST_REGION.contains(
                         LocalizationSubsystem.getInstance().getFieldPose())
-                && outpost_full) {
+                && !outpost_full) {
             hopper_fuel_count_ =
                     Math.min(
                             hopper_fuel_count_ + 24,
                             CONSTANTS.HOPPER_CAPACITY); // Simulate picking up a full load of fuel
             // from the outpost
-            outpost_full = false; // Simulate the outpost being emptied after one pickup
+            outpost_full = true; // Simulate the outpost being emptied after one pickup
         }
 
         // FuelSim

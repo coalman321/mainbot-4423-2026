@@ -235,7 +235,7 @@ public class PickupSubsystem extends MwSubsystem<PickupStates, PickupConstants> 
 
     @Override
     public void reset() {
-        system_state_ = PickupStates.IDLE; // REMOVED FOR
+        system_state_ = PickupStates.IDLE;
     }
 
     /** called to update velocity Kp term */

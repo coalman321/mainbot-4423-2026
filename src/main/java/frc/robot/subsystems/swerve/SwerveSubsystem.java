@@ -668,10 +668,9 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
     }
 
     /**
-     * Updates the internal target for the robot to follow in CHASSIS_SPEED_ROTATION_LOCK
+     * Updates the desired chassis speeds for the CHASSIS_SPEEDS state
      *
      * @param speeds desired chassis speeds
-     * @param rotation desired rotation to lock to
      */
     public void setDesiredChassisSpeed(ChassisSpeeds speeds) {
         desired_chassis_speeds_ = speeds;

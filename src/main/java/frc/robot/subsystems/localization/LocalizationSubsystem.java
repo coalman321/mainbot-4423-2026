@@ -377,5 +377,4 @@ public class LocalizationSubsystem extends MwSubsystem<LocalizationStates, Local
                     measurement.timestamp, measurement.gyro_yaw, measurement.module_positions);
         }
     }
-    ;
 }

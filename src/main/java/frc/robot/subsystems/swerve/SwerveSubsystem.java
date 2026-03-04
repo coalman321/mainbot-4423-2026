@@ -337,7 +337,6 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
                                 .withSpeeds(controller_inputs)
                                 .withCenterOfRotation(desired_rotation_lock_cor_)
                                 .withHeadingFeedforward(desired_rotation_lock_feedforward_));
-                desired_chassis_speeds_ = controller_inputs;
                 DogLog.log(
                         getSubsystemKey() + "RotationLock/Rotation",
                         desired_rotation_lock_rot_.getRadians(),

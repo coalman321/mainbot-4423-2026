@@ -98,6 +98,7 @@ public class ShooterConstants extends MwConstants {
         SHOOTER_MOTOR_CONFIG.motor_type = TalonMotorType.X60;
         SHOOTER_MOTOR_CONFIG.canbus_name = "rio";
         shooterConfig.MotorOutput.Inverted = PhoenixUtil.toInvertedValue(SHOOTER_INVERTED);
+        shooterConfig.Slot1 = Slot1Configs.from(SHOOTER_VELOCITY_GAINS);
         SHOOTER_MOTOR_CONFIG.apply(shooterConfig);
 
         SHOOTER_MOTOR_CONFIG_FOLLOWER.can_id = SHOOTER_ID_FOLLOWER;
@@ -105,7 +106,7 @@ public class ShooterConstants extends MwConstants {
         SHOOTER_MOTOR_CONFIG_FOLLOWER.canbus_name = "rio";
         shooterFollowerConfig.MotorOutput.Inverted =
                 PhoenixUtil.toInvertedValue(SHOOTER_INVERTED_FOLLOWER);
-        shooterConfig.Slot1 = Slot1Configs.from(SHOOTER_VELOCITY_GAINS);
+        
         SHOOTER_MOTOR_CONFIG_FOLLOWER.apply(shooterFollowerConfig);
     }
 }

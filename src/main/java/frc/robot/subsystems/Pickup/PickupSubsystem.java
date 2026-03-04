@@ -177,16 +177,12 @@ public class PickupSubsystem extends MwSubsystem<PickupStates, PickupConstants> 
         switch (system_state_) {
             default:
             case IDLE:
-                setTargetDutyCycle(CONSTANTS.IDLE_DC); // REMOVED FOR DEBUG
-                // setTargetVelocity(25);                          // ADDED FOR DEBUG
-                // setTargetVoltage(5); // ADDED FOR DEBUG
+                setTargetDutyCycle(CONSTANTS.IDLE_DC);
                 break;
             case PICKUP:
-                // setTargetVelocity(CONSTANTS.PICKUP_SPEED);
                 setTargetDutyCycle(CONSTANTS.INTAKE_DUTY_CYCLE);
                 break;
             case REVERSE:
-                // setTargetVelocity(CONSTANTS.REVERSE_SPEED);
                 setTargetDutyCycle(-CONSTANTS.INTAKE_DUTY_CYCLE);
                 break;
             case PROFILE:

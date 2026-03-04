@@ -6,7 +6,6 @@ public class PickupConstants extends MwConstants {
 
     public enum PickupStates {
         IDLE, // Retracted and rollers off
-        AUTO_PICKUP, // auto pick up NOT MADE YET
         PICKUP, // roller on deployed
         REVERSE,
         PROFILE;

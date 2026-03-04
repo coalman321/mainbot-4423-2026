@@ -1,9 +1,9 @@
 package frc.robot.subsystems.intake;
 
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
+import com.marswars.mechanisms.MotorConfig;
+import com.marswars.mechanisms.MotorConfig.TalonMotorType;
 import com.marswars.subsystem.MwConstants;
-import com.marswars.util.FxMotorConfig;
-import com.marswars.util.FxMotorConfig.FxMotorType;
 import edu.wpi.first.math.util.Units;
 
 public class IntakeConstants extends MwConstants {
@@ -27,16 +27,17 @@ public class IntakeConstants extends MwConstants {
             0.5
                     * INTAKE_WHEEL_MASS_KG
                     * Math.pow(INTAKE_WHEEL_RADIUS_METERS, 2.0); // kg m^2, approximate
-    public final FxMotorConfig INTAKE_MOTOR_CONFIG = new FxMotorConfig();
+    public final MotorConfig INTAKE_MOTOR_CONFIG = new MotorConfig();
 
     // Control Setpoints
     public final double INTAKE_DUTY_CYCLE = 0.5; // power here; // 50% power for shooting
 
     public IntakeConstants() {
         // RollerConstants
+        TalonFXConfiguration intakeConfig = new TalonFXConfiguration();
         INTAKE_MOTOR_CONFIG.can_id = INTAKE_ID;
-        INTAKE_MOTOR_CONFIG.motor_type = FxMotorType.X60; // NEEDS TO BE CHANGED
+        INTAKE_MOTOR_CONFIG.motor_type = TalonMotorType.X60; // NEEDS TO BE CHANGED
         INTAKE_MOTOR_CONFIG.canbus_name = "rio";
-        INTAKE_MOTOR_CONFIG.config = new TalonFXConfiguration();
+        INTAKE_MOTOR_CONFIG.apply(intakeConfig);
     }
 }

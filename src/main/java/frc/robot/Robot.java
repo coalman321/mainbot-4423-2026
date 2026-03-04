@@ -25,6 +25,8 @@ import frc.robot.autos.RightScoreOutpost;
 import frc.robot.autos.RightScoreOutpostClimb;
 import frc.robot.lib2026.FieldConstants;
 import frc.robot.lib2026.FieldRegions;
+import frc.robot.subsystems.Pickup.PickupConstants.PickupStates;
+import frc.robot.subsystems.Pickup.PickupSubsystem;
 import frc.robot.subsystems.climber.ClimberConstants.ClimberStates;
 import frc.robot.subsystems.climber.ClimberSubsystem;
 import frc.robot.subsystems.shooter.ShooterConstants.ShooterStates;
@@ -91,7 +93,7 @@ public class Robot extends TimedRobot {
                                 alliance_ == Alliance.Blue
                                         ? SwerveConstants.OperatorPerspective.BLUE_ALLIANCE
                                         : SwerveConstants.OperatorPerspective.RED_ALLIANCE);
-                FieldRegions.flipRegions(true);
+                FieldRegions.flipRegions();
                 ShooterSubsystem.getInstance().flipScoringTargets();
             }
         }
@@ -115,6 +117,8 @@ public class Robot extends TimedRobot {
         CommandScheduler.getInstance().cancelAll();
         SwerveSubsystem.getInstance().setWantedState(SwerveStates.FIELD_CENTRIC);
         ClimberSubsystem.getInstance().setWantedState(ClimberStates.READY);
+        PickupSubsystem.getInstance().setWantedState(PickupStates.IDLE);
+        ShooterSubsystem.getInstance().setWantedState(ShooterStates.IDLE);
     }
 
     @Override
@@ -125,6 +129,7 @@ public class Robot extends TimedRobot {
         CommandScheduler.getInstance().cancelAll();
         ShooterSubsystem.getInstance().setWantedState(ShooterStates.PROFILE);
         ClimberSubsystem.getInstance().setWantedState(ClimberStates.PROFILE);
+        PickupSubsystem.getInstance().setWantedState(PickupStates.PROFILE);
     }
 
     @Override

@@ -44,7 +44,7 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
                         CONSTANTS.MAX_ANGLE_RAD);
 
         DogLog.tunable(
-                getSubsystemKey() + "Climber/EffFactor",
+                getSubsystemKey() + "Climber/FeedForward",
                 CONSTANTS.CLIMBER_VOLTAGE_FF,
                 (val) -> feed_forward = val);
     }
@@ -146,15 +146,6 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
                 CONSTANTS.CLIMB_TARGET_ANGLE_RAD,
                 climber_mech_.getCurrentPosition(),
                 CONSTANTS.CLIMB_TOLERANCE_RAD);
-    }
-
-    /**
-     * Gets the current angle of the climber in radians
-     *
-     * @return the current angle of the climber in radians
-     */
-    public double getCurrentAngleRad() {
-        return climber_mech_.getCurrentPosition();
     }
 
     /**

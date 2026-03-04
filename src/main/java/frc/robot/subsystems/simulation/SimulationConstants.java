@@ -25,26 +25,13 @@ public class SimulationConstants extends MwConstants {
     public final boolean SIM_VISION_ENABLED = false;
     public final double GYRO_NOISE_STD_DEV = Math.toRadians(0.5); // radians (0.5 degrees)
     public final double MODULE_POSITION_NOISE_STD_DEV = 0.01; // meters (1cm per reading)
-    public final Transform3d FRONT_CAMERA_TRANSFORM =
+    public final Transform3d SHOOT_CAMERA_TRANSFORM =
             new Transform3d(
-                    0.330,
-                    -0.288,
-                    0.540,
-                    new Rotation3d(0.0, Units.degreesToRadians(10.0), Units.degreesToRadians(0.0)));
-    public final Transform3d LEFT_CAMERA_TRANSFORM =
-            new Transform3d(
-                    0.031,
-                    0.335,
-                    0.202,
+                    Units.inchesToMeters(6.5),
+                    Units.inchesToMeters(-9.5),
+                    Units.inchesToMeters(23),
                     new Rotation3d(
-                            0.0, Units.degreesToRadians(-35.0), Units.degreesToRadians(90.0)));
-    public final Transform3d RIGHT_CAMERA_TRANSFORM =
-            new Transform3d(
-                    0.239,
-                    -0.343,
-                    0.540,
-                    new Rotation3d(
-                            0.0, Units.degreesToRadians(10.0), Units.degreesToRadians(-90.0)));
+                            0.0, Units.degreesToRadians(-10.0), Units.degreesToRadians(180.0)));
 
     // =============================================================================
     // SHOOTER SIMULATION

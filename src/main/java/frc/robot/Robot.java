@@ -61,7 +61,8 @@ public class Robot extends TimedRobot {
         AutoManager.getInstance().registerAutos(new LeftScoreOutpostClimb());
         AutoManager.getInstance().registerAutos(new LeftScoreOutpost());
 
-        AllianceFlipUtil.configureFieldGeometry(FieldConstants.FIELD_SYMMETRY_TYPE, FieldConstants.FIELD_CENTER);
+        AllianceFlipUtil.configureFieldGeometry(
+                FieldConstants.FIELD_SYMMETRY_TYPE, FieldConstants.FIELD_CENTER);
     }
 
     @Override

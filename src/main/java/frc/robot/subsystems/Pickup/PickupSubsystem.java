@@ -89,9 +89,6 @@ public class PickupSubsystem extends MwSubsystem<PickupStates, PickupConstants> 
 
         // Set initial conditions
 
-        // system_state_ = PickupStates.PICKUP; // ADDED FOR DEBUG
-        // setTargetVelocity(55); // ADDED FOR DEBUG
-
         system_state_ = PickupStates.IDLE; // REMOVED FOR DEBUG
         setTargetDutyCycle(CONSTANTS.IDLE_DC); // REMOVED FOR DEBUG
 
@@ -180,10 +177,12 @@ public class PickupSubsystem extends MwSubsystem<PickupStates, PickupConstants> 
                 setTargetDutyCycle(CONSTANTS.IDLE_DC);
                 break;
             case PICKUP:
-                setTargetDutyCycle(CONSTANTS.INTAKE_DUTY_CYCLE);
+                setTargetVelocity(CONSTANTS.PICKUP_SPEED);
+                //setTargetDutyCycle(CONSTANTS.INTAKE_DUTY_CYCLE);
                 break;
             case REVERSE:
-                setTargetDutyCycle(-CONSTANTS.INTAKE_DUTY_CYCLE);
+                setTargetVelocity(CONSTANTS.REVERSE_SPEED);
+                //setTargetDutyCycle(-CONSTANTS.INTAKE_DUTY_CYCLE);
                 break;
             case PROFILE:
                 break;

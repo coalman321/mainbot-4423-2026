@@ -28,7 +28,7 @@ public abstract class OI {
     private static CommandXboxController operator_controller_ = new CommandXboxController(1);
 
     private static Translation2d translationStart = new Translation2d(3.5, 4.0);
-    private static Rotation2d rotationStart = Rotation2d.fromRadians(0);
+    private static Rotation2d rotationStart = Rotation2d.fromDegrees(180);
 
     private static Pose2d startPose = new Pose2d(translationStart, rotationStart);
 

@@ -1,6 +1,5 @@
 package frc.robot.subsystems.swerve;
 
-import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.swerve.utility.PhoenixPIDController;
 import com.marswars.mechanisms.MotorConfig;
 import com.marswars.subsystem.MwConstants;
@@ -215,7 +214,7 @@ public class SwerveConstants extends MwConstants {
         FR_DRIVE_MOTOR_CONFIG.getAsFXConfig().MotorOutput.Inverted =
                 PhoenixUtil.toInvertedValue(getBoolConstant("fr", "invert_drive"));
         FR_MODULE_CONFIG.drive_motor_config = FR_DRIVE_MOTOR_CONFIG;
-        
+
         final MotorConfig FR_STEER_MOTOR_CONFIG = new MotorConfig(STEER_MOTOR_CONFIG_FRONT);
         FR_STEER_MOTOR_CONFIG.can_id = getIntConstant("fr", "steer_id");
         FR_MODULE_CONFIG.steer_motor_config = FR_STEER_MOTOR_CONFIG;

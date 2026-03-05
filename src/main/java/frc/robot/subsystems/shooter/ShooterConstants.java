@@ -62,8 +62,8 @@ public class ShooterConstants extends MwConstants {
 
     // Control Setpoints
     public final double SHOOT_DUTY_CYCLE_REDUCED = 0.3; // 50% power for shooting
-    public final double INDEXER_DUTY_CYCLE = -0.3; // 30% power for indexing
-    public final double INDEXER_DUTY_CYCLE_STORE = 0.3;
+    public final double INDEXER_DUTY_CYCLE = -0.2; // 30% power for indexing
+    public final double INDEXER_DUTY_CYCLE_STORE = 0.2;
     public final double TRACTION_EFF_SHOOTER = 1.0;
 
     // Adjustments
@@ -73,7 +73,7 @@ public class ShooterConstants extends MwConstants {
     public final double SHOOTER_ADJUSTMENTS_SPEED_MAX = 300; // needs changed later
     public final double SHOOTING_SPEED_MINIMUM_VELOCITY =
             Units.rotationsPerMinuteToRadiansPerSecond(
-                    5); // number subtracted from shooting speed for range flywheel speed can be
+                    300); // number subtracted from shooting speed for range flywheel speed can be
     public final double HEADING_ANGLE_TOLERANCE = Units.degreesToRadians(5);
 
     public final SlotConfigs SHOOTER_VELOCITY_GAINS =
@@ -106,7 +106,7 @@ public class ShooterConstants extends MwConstants {
         SHOOTER_MOTOR_CONFIG_FOLLOWER.canbus_name = "rio";
         shooterFollowerConfig.MotorOutput.Inverted =
                 PhoenixUtil.toInvertedValue(SHOOTER_INVERTED_FOLLOWER);
-        
+
         SHOOTER_MOTOR_CONFIG_FOLLOWER.apply(shooterFollowerConfig);
     }
 }

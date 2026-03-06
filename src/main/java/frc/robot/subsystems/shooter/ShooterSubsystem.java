@@ -292,7 +292,7 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                 LocalizationSubsystem.getInstance()
                         .getFieldPose()
                         .getTranslation()
-                        .getDistance(hubTarget.toTranslation2d()));
+                        .getDistance(hubTarget.toTranslation2d()));                
     }
 
     // adds positive adjsutment to shooter target angle

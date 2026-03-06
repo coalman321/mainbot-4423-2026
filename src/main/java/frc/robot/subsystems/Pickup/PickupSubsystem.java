@@ -60,8 +60,9 @@ public class PickupSubsystem extends MwSubsystem<PickupStates, PickupConstants> 
         pickupConfig.disableFollowerMode(); // disable follower mode
         pickupConfig.closedLoop.feedbackSensor(
                 FeedbackSensor.kPrimaryEncoder); // Use motor feedback sensor
+        pickupConfig.secondaryCurrentLimit(CONSTANTS.MOTOR_CURRENT_LIMIT);
 
-        pickupConfig.apply(Presets.REV_Vortex); // DEBUG??
+        //pickupConfig.apply(Presets.REV_Vortex); // DEBUG??
         /*
          * Configure encoder conversion factors
          * Technically not needed as using integrated encoder and unity gear ratio

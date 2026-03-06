@@ -1643,7 +1643,7 @@
             "title": "Pickup Control Output",
             "x": 384.0,
             "y": 512.0,
-            "width": 384.0,
+            "width": 256.0,
             "height": 256.0,
             "type": "Graph",
             "properties": {
@@ -1659,9 +1659,9 @@
           },
           {
             "title": "Climber Angle",
-            "x": 768.0,
+            "x": 896.0,
             "y": 512.0,
-            "width": 384.0,
+            "width": 256.0,
             "height": 256.0,
             "type": "Graph",
             "properties": {
@@ -1706,7 +1706,25 @@
               "data_type": "double",
               "time_displayed": 5.0,
               "min_value": 0.0,
-              "max_value": 2000.0,
+              "max_value": 1500.0,
+              "color": 4278238420,
+              "line_width": 2.0
+            }
+          },
+          {
+            "title": "ControlMotorCurrent",
+            "x": 640.0,
+            "y": 512.0,
+            "width": 256.0,
+            "height": 256.0,
+            "type": "Graph",
+            "properties": {
+              "topic": "/Robot/Subsystem/Pickup/ControlMotorCurrent",
+              "period": 0.033,
+              "data_type": "double",
+              "time_displayed": 5.0,
+              "min_value": -10.0,
+              "max_value": 100.0,
               "color": 4278238420,
               "line_width": 2.0
             }

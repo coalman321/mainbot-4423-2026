@@ -17,7 +17,8 @@ public class PickupConstants extends MwConstants {
     public final boolean PICKUP_INVERTED = true; // true or false;
     public final int PICKUP_ID_FOLLOWER = 14;
     public final boolean PICKUP_FOLLOWER = true;
-    public final double MOTOR_CURRENT_LIMIT = 40;
+    public final boolean PICKUP_FOLLOWER_INVERTED = false;
+    public final int MOTOR_CURRENT_LIMIT = 40;
 
     final double VEL_KP = 0.0003;
     final double VEL_KI = 0.000001;

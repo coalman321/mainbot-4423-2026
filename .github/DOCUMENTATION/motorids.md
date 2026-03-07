@@ -28,4 +28,6 @@ Climber motor: 12
 
 Intake motor: 13
 
+Intake follower motor: 14
+
 Climber Gear Ratio: 840:1

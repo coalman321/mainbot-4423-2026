@@ -11,7 +11,6 @@ import com.revrobotics.spark.SparkBase.ControlType;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.config.SparkFlexConfig;
-import com.revrobotics.spark.config.SparkFlexConfig.Presets;
 import dev.doglog.DogLog;
 import frc.robot.subsystems.Pickup.PickupConstants.PickupStates;
 import java.util.Arrays;
@@ -33,6 +32,10 @@ public class PickupSubsystem extends MwSubsystem<PickupStates, PickupConstants> 
     private SparkClosedLoopController pickupControl;
     private RelativeEncoder pickupSensor;
 
+    private SparkFlex followerMotor;
+    private SparkFlexConfig followerConfig;
+    private SparkClosedLoopController followerControl;
+    private RelativeEncoder followerSensor;
     // set default velocity gains
     private double VelKp_ = CONSTANTS.VEL_KP;
     private double VelKi_ = CONSTANTS.VEL_KI;
@@ -61,8 +64,9 @@ public class PickupSubsystem extends MwSubsystem<PickupStates, PickupConstants> 
         pickupConfig.closedLoop.feedbackSensor(
                 FeedbackSensor.kPrimaryEncoder); // Use motor feedback sensor
         pickupConfig.secondaryCurrentLimit(CONSTANTS.MOTOR_CURRENT_LIMIT);
+        pickupConfig.smartCurrentLimit(CONSTANTS.MOTOR_CURRENT_LIMIT);
 
-        //pickupConfig.apply(Presets.REV_Vortex); // DEBUG??
+        // pickupConfig.apply(Presets.REV_Vortex); // DEBUG??
         /*
          * Configure encoder conversion factors
          * Technically not needed as using integrated encoder and unity gear ratio
@@ -85,6 +89,46 @@ public class PickupSubsystem extends MwSubsystem<PickupStates, PickupConstants> 
         pickupConfig.inverted(CONSTANTS.PICKUP_INVERTED);
 
         pickupMotor.configure(
+                pickupConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
+        // pickupConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+
+        followerMotor =
+                new SparkFlex(
+                        CONSTANTS.PICKUP_ID_FOLLOWER,
+                        com.revrobotics.spark.SparkLowLevel.MotorType.kBrushless);
+
+        followerConfig = new SparkFlexConfig();
+        followerControl = followerMotor.getClosedLoopController();
+        followerSensor = followerMotor.getEncoder();
+
+        followerConfig.disableFollowerMode(); // disable follower mode
+        followerConfig.closedLoop.feedbackSensor(
+                FeedbackSensor.kPrimaryEncoder); // Use motor feedback sensor
+        followerConfig.secondaryCurrentLimit(CONSTANTS.MOTOR_CURRENT_LIMIT);
+
+        // pickupConfig.apply(Presets.REV_Vortex); // DEBUG??
+        /*
+         * Configure encoder conversion factors
+         * Technically not needed as using integrated encoder and unity gear ratio
+         */
+        followerConfig.encoder.positionConversionFactor(1).velocityConversionFactor(1);
+
+        // Configure closed loop control
+        // kSlot 1 is velocity control
+        followerConfig
+                .closedLoop
+                .feedbackSensor(FeedbackSensor.kPrimaryEncoder)
+                .p(VelKp_, ClosedLoopSlot.kSlot1)
+                .i(VelKi_, ClosedLoopSlot.kSlot1)
+                .d(VelKd_, ClosedLoopSlot.kSlot1);
+        // .feedForward
+        // .kS(VelKs_, ClosedLoopSlot.kSlot1) // Constant offset in Volts
+        // .kV(VelKv_, ClosedLoopSlot.kSlot1) // Velocity feedforward gain Volts / RPM
+        // .kA(VelKa_, ClosedLoopSlot.kSlot1); // Accelertion feedford gain Volts / RPM/sec
+
+        followerConfig.inverted(CONSTANTS.PICKUP_FOLLOWER_INVERTED);
+
+        followerMotor.configure(
                 pickupConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
         // pickupConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 
@@ -179,11 +223,11 @@ public class PickupSubsystem extends MwSubsystem<PickupStates, PickupConstants> 
                 break;
             case PICKUP:
                 setTargetVelocity(CONSTANTS.PICKUP_SPEED);
-                //setTargetDutyCycle(CONSTANTS.INTAKE_DUTY_CYCLE);
+                // setTargetDutyCycle(CONSTANTS.INTAKE_DUTY_CYCLE);
                 break;
             case REVERSE:
                 setTargetVelocity(CONSTANTS.REVERSE_SPEED);
-                //setTargetDutyCycle(-CONSTANTS.INTAKE_DUTY_CYCLE);
+                // setTargetDutyCycle(-CONSTANTS.INTAKE_DUTY_CYCLE);
                 break;
             case PROFILE:
                 break;

@@ -16,6 +16,7 @@ import edu.wpi.first.math.util.Units;
 import edu.wpi.first.wpilibj.DataLogManager;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
+import frc.robot.Constants;
 import frc.robot.lib2026.FieldRegions;
 import frc.robot.subsystems.localization.LocalizationSubsystem;
 import frc.robot.subsystems.shooter.ShooterConstants.ShooterStates;
@@ -216,7 +217,8 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                 }
                 break;
             case REDUCED_SPEED:
-                indexer_.setTargetDutyCycle(CONSTANTS.INDEXER_DUTY_CYCLE_STORE);
+                //indexer_.setTargetDutyCycle(CONSTANTS.INDEXER_DUTY_CYCLE_STORE);
+                indexer_.setTargetVelocity(CONSTANTS.INDEXER_LOAD_SPEED);
                 flywheel_.setTargetDutyCycle(CONSTANTS.SHOOT_DUTY_CYCLE_REDUCED);
                 if (SwerveSubsystem.getInstance().getSystemState()
                         == SwerveStates.FIELD_CENTRIC_ROTATION_LOCK) {
@@ -224,13 +226,15 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                 }
                 break;
             case AIMING:
-                indexer_.setTargetDutyCycle(CONSTANTS.INDEXER_DUTY_CYCLE_STORE);
+                //indexer_.setTargetDutyCycle(CONSTANTS.INDEXER_DUTY_CYCLE_STORE);
+                indexer_.setTargetVelocity(CONSTANTS.INDEXER_LOAD_SPEED);
                 flywheel_.setTargetVelocity(shootingSpeed + shootingSpeedTotalAdj);
                 SwerveSubsystem.getInstance()
                         .setWantedState(SwerveStates.FIELD_CENTRIC_ROTATION_LOCK);
                 break;
             case SPIN_UP:
-                indexer_.setTargetDutyCycle(CONSTANTS.INDEXER_DUTY_CYCLE_STORE);
+                //indexer_.setTargetDutyCycle(CONSTANTS.INDEXER_DUTY_CYCLE_STORE);
+                indexer_.setTargetVelocity(CONSTANTS.INDEXER_LOAD_SPEED);
                 flywheel_.setTargetVelocity(shootingSpeed + shootingSpeedTotalAdj);
                 if (SwerveSubsystem.getInstance().getSystemState()
                         == SwerveStates.FIELD_CENTRIC_ROTATION_LOCK) {
@@ -240,13 +244,15 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
             case PASSING:
             case SCORING:
                 flywheel_.setTargetVelocity(shootingSpeed + shootingSpeedTotalAdj);
-                indexer_.setTargetDutyCycle(CONSTANTS.INDEXER_DUTY_CYCLE);
+                //indexer_.setTargetDutyCycle(CONSTANTS.INDEXER_DUTY_CYCLE);
+                indexer_.setTargetVelocity(CONSTANTS.INDEXER_SHOOT_SPEED);
                 SwerveSubsystem.getInstance()
                         .setWantedState(SwerveStates.FIELD_CENTRIC_ROTATION_LOCK);
                 break;
             case SHOOT:
                 flywheel_.setTargetVelocity(shootingSpeed + shootingSpeedTotalAdj);
-                indexer_.setTargetDutyCycle(CONSTANTS.INDEXER_DUTY_CYCLE);
+                //indexer_.setTargetDutyCycle(CONSTANTS.INDEXER_DUTY_CYCLE);
+                indexer_.setTargetVelocity(CONSTANTS.INDEXER_SHOOT_SPEED);
                 if (SwerveSubsystem.getInstance().getSystemState()
                         == SwerveStates.FIELD_CENTRIC_ROTATION_LOCK) {
                     SwerveSubsystem.getInstance().setWantedState(SwerveStates.FIELD_CENTRIC);
@@ -254,7 +260,8 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                 break;
             case RELEASE_BALLS:
                 flywheel_.setTargetVelocity(shootingSpeed + shootingSpeedTotalAdj);
-                indexer_.setTargetDutyCycle(CONSTANTS.INDEXER_DUTY_CYCLE);
+                //indexer_.setTargetDutyCycle(CONSTANTS.INDEXER_DUTY_CYCLE);
+                indexer_.setTargetVelocity(CONSTANTS.INDEXER_SHOOT_SPEED);
                 if (SwerveSubsystem.getInstance().getSystemState()
                         == SwerveStates.FIELD_CENTRIC_ROTATION_LOCK) {
                     SwerveSubsystem.getInstance().setWantedState(SwerveStates.FIELD_CENTRIC);
@@ -263,7 +270,8 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                 break;
             case MANUAL:
                 flywheel_.setTargetVelocity(shootingSpeedTotalAdj);
-                indexer_.setTargetDutyCycle(CONSTANTS.INDEXER_DUTY_CYCLE);
+                //indexer_.setTargetDutyCycle(CONSTANTS.INDEXER_DUTY_CYCLE);
+                indexer_.setTargetVelocity(CONSTANTS.INDEXER_LOAD_SPEED);
                 if (SwerveSubsystem.getInstance().getSystemState()
                         == SwerveStates.FIELD_CENTRIC_ROTATION_LOCK) {
                     SwerveSubsystem.getInstance().setWantedState(SwerveStates.FIELD_CENTRIC);

@@ -98,38 +98,38 @@ public class PickupSubsystem extends MwSubsystem<PickupStates, PickupConstants> 
                         com.revrobotics.spark.SparkLowLevel.MotorType.kBrushless);
 
         followerConfig = new SparkFlexConfig();
-        followerControl = followerMotor.getClosedLoopController();
-        followerSensor = followerMotor.getEncoder();
+        // followerControl = followerMotor.getClosedLoopController();
+        // followerSensor = followerMotor.getEncoder();
 
-        followerConfig.disableFollowerMode(); // disable follower mode
-        followerConfig.closedLoop.feedbackSensor(
-                FeedbackSensor.kPrimaryEncoder); // Use motor feedback sensor
+        // followerConfig.disableFollowerMode(); // disable follower mode
+        // followerConfig.closedLoop.feedbackSensor(
+        //         FeedbackSensor.kPrimaryEncoder); // Use motor feedback sensor
         followerConfig.secondaryCurrentLimit(CONSTANTS.MOTOR_CURRENT_LIMIT);
 
-        // pickupConfig.apply(Presets.REV_Vortex); // DEBUG??
         /*
          * Configure encoder conversion factors
          * Technically not needed as using integrated encoder and unity gear ratio
          */
-        followerConfig.encoder.positionConversionFactor(1).velocityConversionFactor(1);
+        // followerConfig.encoder.positionConversionFactor(1).velocityConversionFactor(1);
 
         // Configure closed loop control
         // kSlot 1 is velocity control
-        followerConfig
-                .closedLoop
-                .feedbackSensor(FeedbackSensor.kPrimaryEncoder)
-                .p(VelKp_, ClosedLoopSlot.kSlot1)
-                .i(VelKi_, ClosedLoopSlot.kSlot1)
-                .d(VelKd_, ClosedLoopSlot.kSlot1);
+        // followerConfig
+        //         .closedLoop
+        //         .feedbackSensor(FeedbackSensor.kPrimaryEncoder)
+        //         .p(VelKp_, ClosedLoopSlot.kSlot1)
+        //         .i(VelKi_, ClosedLoopSlot.kSlot1)
+        //         .d(VelKd_, ClosedLoopSlot.kSlot1);
         // .feedForward
         // .kS(VelKs_, ClosedLoopSlot.kSlot1) // Constant offset in Volts
         // .kV(VelKv_, ClosedLoopSlot.kSlot1) // Velocity feedforward gain Volts / RPM
         // .kA(VelKa_, ClosedLoopSlot.kSlot1); // Accelertion feedford gain Volts / RPM/sec
 
-        followerConfig.inverted(CONSTANTS.PICKUP_FOLLOWER_INVERTED);
+        followerConfig.follow(CONSTANTS.PICKUP_ID,true);
 
         followerMotor.configure(
-                pickupConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
+                followerConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
+        
         // pickupConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 
         // Set initial conditions

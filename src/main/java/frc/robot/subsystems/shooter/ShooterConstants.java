@@ -63,9 +63,11 @@ public class ShooterConstants extends MwConstants {
     public final MotorConfig INDEX_MOTOR_CONFIG = new MotorConfig();
 
     // Control Setpoints
+    public final double INDEXER_SHOOT_SPEED = -110;  //???
+    public final double INDEXER_LOAD_SPEED = 110; // ??? UNITS
     public final double SHOOT_DUTY_CYCLE_REDUCED = 0.3; // 50% power for shooting
-    public final double INDEXER_DUTY_CYCLE = -0.2; // 30% power for indexing
-    public final double INDEXER_DUTY_CYCLE_STORE = 0.2;
+//     public final double INDEXER_DUTY_CYCLE = -0.2; // 30% power for indexing
+//     public final double INDEXER_DUTY_CYCLE_STORE = 0.2;
     public final double TRACTION_EFF_SHOOTER = 1.0;
 
     // Adjustments
@@ -91,11 +93,11 @@ public class ShooterConstants extends MwConstants {
 
     public final SlotConfigs INDEXER_VELOCITY_GAINS =
             new SlotConfigs()
-                    .withKP(0.0)
+                    .withKP(0.5)
                     .withKI(0.0)
                     .withKD(0.0)
-                    .withKS(0.0)
-                    .withKV(0.0)
+                    .withKS(0.3405)
+                    .withKV(0.1116)
                     .withKA(0.0);
 
     public ShooterConstants() {

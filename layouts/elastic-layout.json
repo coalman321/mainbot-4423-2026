@@ -632,42 +632,42 @@
                 }
               },
               {
-                "title": "FW Motor Mode",
+                "title": "mode",
                 "x": 0.0,
                 "y": 0.0,
                 "width": 128.0,
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Robot/Subsystem/Shooter/FxFlywheel/control/mode",
+                  "topic": "/Robot/Subsystem/Shooter/Flywheel/control/mode",
                   "period": 0.06,
                   "data_type": "string",
                   "show_submit_button": false
                 }
               },
               {
-                "title": "Flywheel Vel Target",
+                "title": "Flywheel Vel Targ",
                 "x": 0.0,
                 "y": 0.0,
                 "width": 128.0,
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Robot/Subsystem/Shooter/FxFlywheel/control/velocity/target",
+                  "topic": "/Robot/Subsystem/Shooter/Flywheel/control/velocity/target",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": false
                 }
               },
               {
-                "title": "Flywheel Vel Feedback",
+                "title": "Flyweel Vel Feedback",
                 "x": 0.0,
                 "y": 0.0,
                 "width": 128.0,
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Robot/Subsystem/Shooter/FxFlywheel/control/velocity/actual",
+                  "topic": "/Robot/Subsystem/Shooter/Flywheel/control/velocity/actual",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": false
@@ -681,7 +681,7 @@
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Robot/Subsystem/Shooter/FxFlywheel/motor0/applied_voltage",
+                  "topic": "/Robot/Subsystem/Shooter/Flywheel/motor0/applied_voltage",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": false
@@ -695,7 +695,7 @@
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Robot/Subsystem/Shooter/FxFlywheel/motor0/current_draw",
+                  "topic": "/Robot/Subsystem/Shooter/Flywheel/motor0/current_draw",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": false
@@ -709,7 +709,7 @@
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Robot/Subsystem/Shooter/FxFlywheel/motor0/temp",
+                  "topic": "/Robot/Subsystem/Shooter/Flywheel/motor0/temp",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": false
@@ -717,13 +717,13 @@
               },
               {
                 "title": "FW Motor 1 Temp",
-                "x": 384.0,
-                "y": 512.0,
+                "x": 0.0,
+                "y": 0.0,
                 "width": 128.0,
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Robot/Subsystem/Shooter/FxFlywheel/motor1/temp",
+                  "topic": "/Robot/Subsystem/Shooter/Flywheel/motor1/temp",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": false
@@ -750,7 +750,7 @@
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Tunable/Subsystem/Shooter/FxFlywheel/VelocityGains/kP",
+                  "topic": "/Tunable/Subsystem/Shooter/Flywheel/VelocityGains/kP",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": true
@@ -764,7 +764,7 @@
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Tunable/Subsystem/Shooter/FxFlywheel/VelocityGains/kI",
+                  "topic": "/Tunable/Subsystem/Shooter/Flywheel/VelocityGains/kI",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": true
@@ -778,7 +778,7 @@
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Tunable/Subsystem/Shooter/FxFlywheel/VelocityGains/kD",
+                  "topic": "/Tunable/Subsystem/Shooter/Flywheel/VelocityGains/kD",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": true
@@ -792,10 +792,10 @@
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Tunable/Subsystem/Shooter/FxFlywheel/VelocityGains/kS",
+                  "topic": "/Tunable/Subsystem/Shooter/Flywheel/VelocityGains/kS",
                   "period": 0.06,
                   "data_type": "double",
-                  "show_submit_button": false
+                  "show_submit_button": true
                 }
               },
               {
@@ -806,7 +806,7 @@
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Tunable/Subsystem/Shooter/FxFlywheel/VelocityGains/kV",
+                  "topic": "/Tunable/Subsystem/Shooter/Flywheel/VelocityGains/kV",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": true
@@ -823,7 +823,7 @@
                   "topic": "/Tunable/Subsystem/Shooter/Flywheel/EffFactor",
                   "period": 0.06,
                   "data_type": "double",
-                  "show_submit_button": false
+                  "show_submit_button": true
                 }
               }
             ]
@@ -833,7 +833,7 @@
             "x": 1152.0,
             "y": 0.0,
             "width": 256.0,
-            "height": 512.0,
+            "height": 384.0,
             "type": "List Layout",
             "properties": {
               "label_position": "LEFT"
@@ -841,83 +841,69 @@
             "children": [
               {
                 "title": "Feed Cntrl Mode",
-                "x": 640.0,
-                "y": 128.0,
+                "x": 1152.0,
+                "y": 384.0,
                 "width": 128.0,
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Robot/Subsystem/Shooter/FxRoller/control/mode",
+                  "topic": "/Robot/Subsystem/Shooter/Roller/control/mode",
                   "period": 0.06,
                   "data_type": "string",
                   "show_submit_button": false
                 }
               },
               {
-                "title": "Feeder Vel Feedback",
-                "x": 256.0,
-                "y": 128.0,
-                "width": 128.0,
-                "height": 128.0,
-                "type": "Text Display",
-                "properties": {
-                  "topic": "/Robot/Subsystem/Shooter/FxRoller/control/velocity/actual",
-                  "period": 0.06,
-                  "data_type": "double",
-                  "show_submit_button": false
-                }
-              },
-              {
-                "title": "Feeder Target DC",
+                "title": "Feed Vel Target",
                 "x": 0.0,
                 "y": 0.0,
                 "width": 128.0,
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Robot/Subsystem/Shooter/FxRoller/control/duty_cycle/target",
+                  "topic": "/Robot/Subsystem/Shooter/Roller/control/velocity/target",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": false
                 }
               },
               {
-                "title": "Feeder DC actual",
+                "title": "Feed Vel Feedback",
                 "x": 0.0,
                 "y": 0.0,
                 "width": 128.0,
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Robot/Subsystem/Shooter/FxRoller/control/duty_cycle/actual",
+                  "topic": "/Robot/Subsystem/Shooter/Roller/control/velocity/actual",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": false
                 }
               },
               {
-                "title": "Feed Motor Current",
-                "x": 256.0,
-                "y": 256.0,
+                "title": "Feed Applied Voltage",
+                "x": 0.0,
+                "y": 0.0,
                 "width": 128.0,
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Robot/Subsystem/Shooter/FxRoller/motor/current_draw",
+                  "topic": "/Robot/Subsystem/Shooter/Roller/motor/applied_voltage",
                   "period": 0.06,
                   "data_type": "double[]",
                   "show_submit_button": false
                 }
               },
               {
-                "title": "Feeder Applied Volt",
+                "title": "Feed Motor Current",
                 "x": 0.0,
                 "y": 0.0,
                 "width": 128.0,
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Robot/Subsystem/Shooter/FxRoller/motor/applied_voltage",
+                  "topic": "/Robot/Subsystem/Shooter/Roller/motor/current_draw",
                   "period": 0.06,
                   "data_type": "double[]",
                   "show_submit_button": false
@@ -931,7 +917,7 @@
                 "height": 128.0,
                 "type": "Text Display",
                 "properties": {
-                  "topic": "/Robot/Subsystem/Shooter/FxRoller/motor/temp",
+                  "topic": "/Robot/Subsystem/Shooter/Roller/motor/temp",
                   "period": 0.06,
                   "data_type": "double[]",
                   "show_submit_button": false
@@ -951,20 +937,6 @@
             },
             "children": [
               {
-                "title": "FW Vel Setpoint",
-                "x": 0.0,
-                "y": 512.0,
-                "width": 128.0,
-                "height": 128.0,
-                "type": "Text Display",
-                "properties": {
-                  "topic": "/Tunable/Subsystem/Shooter/FxFlywheel/VelocityGains/Setpoint",
-                  "period": 0.06,
-                  "data_type": "double",
-                  "show_submit_button": true
-                }
-              },
-              {
                 "title": "FW DC SetPoint",
                 "x": 0.0,
                 "y": 0.0,
@@ -977,13 +949,27 @@
                   "data_type": "double",
                   "show_submit_button": true
                 }
+              },
+              {
+                "title": "FW DC Setpoint",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Tunable/Subsystem/Shooter/Flywheel/DutyCycle/Setpoint",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": true
+                }
               }
             ]
           },
           {
             "title": "Feeder Override",
             "x": 1152.0,
-            "y": 512.0,
+            "y": 384.0,
             "width": 256.0,
             "height": 256.0,
             "type": "List Layout",
@@ -992,7 +978,7 @@
             },
             "children": [
               {
-                "title": "DC Setpoint",
+                "title": "Feed DC Setpoint",
                 "x": 0.0,
                 "y": 0.0,
                 "width": 128.0,
@@ -1000,6 +986,103 @@
                 "type": "Text Display",
                 "properties": {
                   "topic": "/Tunable/Subsystem/Shooter/Roller/DutyCycle/Setpoint",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": true
+                }
+              },
+              {
+                "title": "Feed Vel Target OV",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Tunable/Subsystem/Shooter/Roller/VelocityGains/Setpoint",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": true
+                }
+              }
+            ]
+          },
+          {
+            "title": "Feed Velocity Gains",
+            "x": 256.0,
+            "y": 512.0,
+            "width": 256.0,
+            "height": 384.0,
+            "type": "List Layout",
+            "properties": {
+              "label_position": "LEFT"
+            },
+            "children": [
+              {
+                "title": "kP",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Tunable/Subsystem/Shooter/Roller/VelocityGains/kP",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": true
+                }
+              },
+              {
+                "title": "kI",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Tunable/Subsystem/Shooter/Roller/VelocityGains/kI",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": true
+                }
+              },
+              {
+                "title": "kD",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Tunable/Subsystem/Shooter/Roller/VelocityGains/kD",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": true
+                }
+              },
+              {
+                "title": "kS",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Tunable/Subsystem/Shooter/Roller/VelocityGains/kS",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": true
+                }
+              },
+              {
+                "title": "kV",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Tunable/Subsystem/Shooter/Roller/VelocityGains/kV",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": true
@@ -1023,29 +1106,11 @@
             }
           },
           {
-            "title": "Flywheel Applied Voltage",
-            "x": 512.0,
-            "y": 384.0,
-            "width": 640.0,
-            "height": 384.0,
-            "type": "Graph",
-            "properties": {
-              "topic": "/Robot/Subsystem/Shooter/FxFlywheel/motor0/applied_voltage",
-              "period": 0.033,
-              "data_type": "double",
-              "time_displayed": 5.0,
-              "min_value": -5.0,
-              "max_value": 15.0,
-              "color": 4278238420,
-              "line_width": 2.0
-            }
-          },
-          {
             "title": "Flywheel Vel Feedback",
             "x": 512.0,
             "y": 0.0,
             "width": 640.0,
-            "height": 384.0,
+            "height": 256.0,
             "type": "Graph",
             "properties": {
               "topic": "/Robot/Subsystem/Shooter/FxFlywheel/control/velocity/actual",
@@ -1054,6 +1119,42 @@
               "time_displayed": 5.0,
               "min_value": 0.0,
               "max_value": 2000.0,
+              "color": 4278238420,
+              "line_width": 2.0
+            }
+          },
+          {
+            "title": "Feeder Velocity",
+            "x": 512.0,
+            "y": 512.0,
+            "width": 640.0,
+            "height": 256.0,
+            "type": "Graph",
+            "properties": {
+              "topic": "/Robot/Subsystem/Shooter/Roller/control/velocity/actual",
+              "period": 0.033,
+              "data_type": "double",
+              "time_displayed": 5.0,
+              "min_value": -200.0,
+              "max_value": 200.0,
+              "color": 4278238420,
+              "line_width": 2.0
+            }
+          },
+          {
+            "title": "current_draw",
+            "x": 512.0,
+            "y": 256.0,
+            "width": 640.0,
+            "height": 256.0,
+            "type": "Graph",
+            "properties": {
+              "topic": "/Robot/Subsystem/Shooter/Roller/motor/current_draw",
+              "period": 0.033,
+              "data_type": "double[]",
+              "time_displayed": 5.0,
+              "min_value": -40.0,
+              "max_value": 40.0,
               "color": 4278238420,
               "line_width": 2.0
             }

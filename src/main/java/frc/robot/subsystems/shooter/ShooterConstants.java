@@ -77,14 +77,25 @@ public class ShooterConstants extends MwConstants {
             Units.rotationsPerMinuteToRadiansPerSecond(
                     300); // number subtracted from shooting speed for range flywheel speed can be
     public final double HEADING_ANGLE_TOLERANCE = Units.degreesToRadians(5);
+    
+
 
     public final SlotConfigs SHOOTER_VELOCITY_GAINS =
+            new SlotConfigs()
+                    .withKP(0.4)
+                    .withKI(0.0)
+                    .withKD(0.0)
+                    .withKS(0.073547)    // volts
+                    .withKV(0.113426)   //volts per rps
+                    .withKA(0.0);
+
+    public final SlotConfigs INDEXER_VELOCITY_GAINS =
             new SlotConfigs()
                     .withKP(0.0)
                     .withKI(0.0)
                     .withKD(0.0)
                     .withKS(0.0)
-                    .withKV(0.125)
+                    .withKV(0.0)
                     .withKA(0.0);
 
     public ShooterConstants() {
@@ -95,6 +106,10 @@ public class ShooterConstants extends MwConstants {
         INDEX_MOTOR_CONFIG.motor_type = TalonMotorType.X60;
         INDEX_MOTOR_CONFIG.canbus_name = "rio";
         INDEX_MOTOR_CONFIG.apply(indexerConfig);
+        indexerConfig.Slot1 = Slot1Configs.from(INDEXER_VELOCITY_GAINS);
+        indexerConfig.CurrentLimits.StatorCurrentLimit =  MAX_CURRENT_LIMIT;
+        indexerConfig.CurrentLimits.SupplyCurrentLimitEnable = true;
+        indexerConfig.CurrentLimits.SupplyCurrentLimit = MAX_CURRENT_LIMIT;
 
         SHOOTER_MOTOR_CONFIG.can_id = SHOOTER_ID;
         SHOOTER_MOTOR_CONFIG.motor_type = TalonMotorType.X60;
@@ -105,7 +120,7 @@ public class ShooterConstants extends MwConstants {
         shooterConfig.CurrentLimits.StatorCurrentLimit = MAX_CURRENT_LIMIT;
         shooterConfig.CurrentLimits.SupplyCurrentLimitEnable = true;
         shooterConfig.CurrentLimits.SupplyCurrentLimit = MAX_CURRENT_LIMIT;
-        shooterConfig.CurrentLimits.SupplyCurrentLimitEnable = true;
+        shooterConfig.CurrentLimits.StatorCurrentLimitEnable = true;
 
         SHOOTER_MOTOR_CONFIG_FOLLOWER.can_id = SHOOTER_ID_FOLLOWER;
         SHOOTER_MOTOR_CONFIG_FOLLOWER.motor_type = TalonMotorType.X60;

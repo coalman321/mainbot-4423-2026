@@ -63,8 +63,8 @@ public class ShooterConstants extends MwConstants {
     public final MotorConfig INDEX_MOTOR_CONFIG = new MotorConfig();
 
     // Control Setpoints
-    puINDEXER_SHOOT_SPEED = -110;  //???
-    public final double IN110; // ??? UNITS
+    public final double INDEXER_SHOOT_SPEED = -350;  //???
+    public final double INDEXER_LOAD_SPEED = 350; // ??? UNITS
     public final double SHOOT_DUTY_CYCLE_REDUCED = 0.3; // 50% power for shooting
 //     public final double INDEXER_DUTY_CYCLE = -0.2; // 30% power for indexing
 //     public final double INDEXER_DUTY_CYCLE_STORE = 0.2;

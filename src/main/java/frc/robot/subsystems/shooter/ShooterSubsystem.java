@@ -271,7 +271,7 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
             case MANUAL:
                 flywheel_.setTargetVelocity(shootingSpeedTotalAdj);
                 //indexer_.setTargetDutyCycle(CONSTANTS.INDEXER_DUTY_CYCLE);
-                indexer_.setTargetVelocity(CONSTANTS.INDEXER_LOAD_SPEED);
+                indexer_.setTargetVelocity(CONSTANTS.INDEXER_SHOOT_SPEED);
                 if (SwerveSubsystem.getInstance().getSystemState()
                         == SwerveStates.FIELD_CENTRIC_ROTATION_LOCK) {
                     SwerveSubsystem.getInstance().setWantedState(SwerveStates.FIELD_CENTRIC);

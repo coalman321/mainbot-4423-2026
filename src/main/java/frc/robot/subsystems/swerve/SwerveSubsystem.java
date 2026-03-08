@@ -384,10 +384,10 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
         swerve_mech_.setChassisRequestParameters(
                 LocalizationSubsystem.getInstance().getFieldPose(), operator_forward_direction_);
         DogLog.log(getSubsystemKey() + "DesiredChassisSpeeds", desired_chassis_speeds_);
-        DogLog.log(getSubsystemKey() + "Encoder0Offset", MWPreferences.getInstance().getPreferenceDouble("Encoder0Offset",0.0)); // All debug
-        DogLog.log(getSubsystemKey() + "Encoder1Offset", MWPreferences.getInstance().getPreferenceDouble("Encoder1Offset",0.0));
-        DogLog.log(getSubsystemKey() + "Encoder2Offset", MWPreferences.getInstance().getPreferenceDouble("Encoder2Offset",0.0));
-        DogLog.log(getSubsystemKey() + "Encoder3Offset", MWPreferences.getInstance().getPreferenceDouble("Encoder3Offset",0.0));
+        //DogLog.log(getSubsystemKey() + "Encoder0Offset", MWPreferences.getInstance().getPreferenceDouble("Encoder0Offset",0.0)); // All debug
+        //DogLog.log(getSubsystemKey() + "Encoder1Offset", MWPreferences.getInstance().getPreferenceDouble("Encoder1Offset",0.0));
+        //DogLog.log(getSubsystemKey() + "Encoder2Offset", MWPreferences.getInstance().getPreferenceDouble("Encoder2Offset",0.0));
+        //DogLog.log(getSubsystemKey() + "Encoder3Offset", MWPreferences.getInstance().getPreferenceDouble("Encoder3Offset",0.0));
     }
 
     // =============================================================================

@@ -1,6 +1,8 @@
 package frc.robot.autos;
 
 import com.marswars.auto.Auto;
+
+import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.WaitCommand;
 import frc.robot.subsystems.intake.IntakeCommands;
@@ -39,12 +41,14 @@ public class CenterScoreDepot extends Auto {
                                                 .setWantedState(SwerveStates.FIELD_CENTRIC))
                         .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
                         .withTimeout(2),
+                Commands.runOnce(() -> ShooterCommands.toggleFieldCentricRotationLock()),
                 Commands.runOnce(
                         () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SHOOT)),
                 // scores after pullout
                 new WaitCommand(2),
                 Commands.runOnce(
                         () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP)),
+                Commands.runOnce(() -> ShooterCommands.toggleFieldCentric()),
 
                 // moves to outpost
                 Commands.runOnce(

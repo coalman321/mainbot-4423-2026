@@ -30,4 +30,6 @@ Intake motor: 13
 
 Intake follower motor: 14
 
+Jiggler Motor: 15
+
 Climber Gear Ratio: 840:1

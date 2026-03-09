@@ -107,10 +107,6 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
 
     @Override
     public void handleStateTransition(ShooterStates wanted) {
-        Pose2d current_pose =
-                LocalizationSubsystem.getInstance()
-                        .getFieldPose(); // makes a varible for current pose to be used in checking
-        // field regions
         if (wanted == ShooterStates.IDLE) {
             system_state_ = ShooterStates.IDLE;
         } else if (wanted == ShooterStates.RELEASE_BALLS) {
@@ -127,46 +123,6 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                         || flywheel_.getCurrentVelocity()
                                 > shootingSpeed + CONSTANTS.SHOOTING_SPEED_MINIMUM_VELOCITY)) {
             system_state_ = ShooterStates.SPIN_UP;
-
-        } else if (wanted == ShooterStates.SHOOT
-                && autoShoot
-                && FieldRegions.LEFT_PASS_REGION.contains(current_pose)) {
-            if (MathUtil.isNear(
-                            headingAngle,
-                            current_pose.getRotation().getRadians(),
-                            CONSTANTS.HEADING_ANGLE_TOLERANCE)
-                    == false) {
-                system_state_ = ShooterStates.AIMING;
-            } else {
-                system_state_ = ShooterStates.PASSING;
-            }
-
-        } else if (wanted == ShooterStates.SHOOT
-                && autoShoot
-                && FieldRegions.RIGHT_PASS_REGION.contains(current_pose)) {
-            if (MathUtil.isNear(
-                            headingAngle,
-                            current_pose.getRotation().getRadians(),
-                            CONSTANTS.HEADING_ANGLE_TOLERANCE)
-                    == false) {
-                system_state_ = ShooterStates.AIMING;
-            } else {
-                system_state_ = ShooterStates.PASSING;
-            }
-
-        } else if (wanted == ShooterStates.SHOOT
-                && autoShoot
-                && FieldRegions.ALLIANCE_ZONE.contains(current_pose)
-                && checkNoShootDistance()) {
-            if (MathUtil.isNear(
-                            headingAngle,
-                            current_pose.getRotation().getRadians(),
-                            CONSTANTS.HEADING_ANGLE_TOLERANCE)
-                    == false) {
-                system_state_ = ShooterStates.AIMING;
-            } else {
-                system_state_ = ShooterStates.SCORING;
-            }
 
         } else if (wanted == ShooterStates.SHOOT
                 && shootingSpeed - CONSTANTS.SHOOTING_SPEED_MINIMUM_VELOCITY
@@ -211,71 +167,26 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
             case IDLE:
                 indexer_.setTargetDutyCycle(0);
                 flywheel_.setTargetDutyCycle(0);
-                if (SwerveSubsystem.getInstance().getSystemState()
-                        == SwerveStates.FIELD_CENTRIC_ROTATION_LOCK) {
-                    SwerveSubsystem.getInstance().setWantedState(SwerveStates.FIELD_CENTRIC);
-                }
                 break;
             case REDUCED_SPEED:
-                //indexer_.setTargetDutyCycle(CONSTANTS.INDEXER_DUTY_CYCLE_STORE);
                 indexer_.setTargetVelocity(CONSTANTS.INDEXER_LOAD_SPEED);
                 flywheel_.setTargetDutyCycle(CONSTANTS.SHOOT_DUTY_CYCLE_REDUCED);
-                if (SwerveSubsystem.getInstance().getSystemState()
-                        == SwerveStates.FIELD_CENTRIC_ROTATION_LOCK) {
-                    SwerveSubsystem.getInstance().setWantedState(SwerveStates.FIELD_CENTRIC);
-                }
-                break;
-            case AIMING:
-                //indexer_.setTargetDutyCycle(CONSTANTS.INDEXER_DUTY_CYCLE_STORE);
-                indexer_.setTargetVelocity(CONSTANTS.INDEXER_LOAD_SPEED);
-                flywheel_.setTargetVelocity(shootingSpeed + shootingSpeedTotalAdj);
-                SwerveSubsystem.getInstance()
-                        .setWantedState(SwerveStates.FIELD_CENTRIC_ROTATION_LOCK);
                 break;
             case SPIN_UP:
-                //indexer_.setTargetDutyCycle(CONSTANTS.INDEXER_DUTY_CYCLE_STORE);
                 indexer_.setTargetVelocity(CONSTANTS.INDEXER_LOAD_SPEED);
                 flywheel_.setTargetVelocity(shootingSpeed + shootingSpeedTotalAdj);
-                if (SwerveSubsystem.getInstance().getSystemState()
-                        == SwerveStates.FIELD_CENTRIC_ROTATION_LOCK) {
-                    SwerveSubsystem.getInstance().setWantedState(SwerveStates.FIELD_CENTRIC);
-                }
-                break;
-            case PASSING:
-            case SCORING:
-                flywheel_.setTargetVelocity(shootingSpeed + shootingSpeedTotalAdj);
-                //indexer_.setTargetDutyCycle(CONSTANTS.INDEXER_DUTY_CYCLE);
-                indexer_.setTargetVelocity(CONSTANTS.INDEXER_SHOOT_SPEED);
-                SwerveSubsystem.getInstance()
-                        .setWantedState(SwerveStates.FIELD_CENTRIC_ROTATION_LOCK);
                 break;
             case SHOOT:
                 flywheel_.setTargetVelocity(shootingSpeed + shootingSpeedTotalAdj);
-                //indexer_.setTargetDutyCycle(CONSTANTS.INDEXER_DUTY_CYCLE);
                 indexer_.setTargetVelocity(CONSTANTS.INDEXER_SHOOT_SPEED);
-                if (SwerveSubsystem.getInstance().getSystemState()
-                        == SwerveStates.FIELD_CENTRIC_ROTATION_LOCK) {
-                    SwerveSubsystem.getInstance().setWantedState(SwerveStates.FIELD_CENTRIC);
-                }
                 break;
             case RELEASE_BALLS:
                 flywheel_.setTargetVelocity(shootingSpeed + shootingSpeedTotalAdj);
-                //indexer_.setTargetDutyCycle(CONSTANTS.INDEXER_DUTY_CYCLE);
                 indexer_.setTargetVelocity(CONSTANTS.INDEXER_SHOOT_SPEED);
-                if (SwerveSubsystem.getInstance().getSystemState()
-                        == SwerveStates.FIELD_CENTRIC_ROTATION_LOCK) {
-                    SwerveSubsystem.getInstance().setWantedState(SwerveStates.FIELD_CENTRIC);
-                }
-
                 break;
             case MANUAL:
                 flywheel_.setTargetVelocity(shootingSpeedTotalAdj);
-                //indexer_.setTargetDutyCycle(CONSTANTS.INDEXER_DUTY_CYCLE);
                 indexer_.setTargetVelocity(CONSTANTS.INDEXER_SHOOT_SPEED);
-                if (SwerveSubsystem.getInstance().getSystemState()
-                        == SwerveStates.FIELD_CENTRIC_ROTATION_LOCK) {
-                    SwerveSubsystem.getInstance().setWantedState(SwerveStates.FIELD_CENTRIC);
-                }
                 break;
             case PROFILE:
                 break; // does nothing
@@ -355,7 +266,7 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
     // gets launch angle
     public double getLaunchAngle() {
         return trajectory.getFixedAngle();
-    }
+    }  
 
     // In simulation applies load to flywheel
     public void applyLoadFromBall(double load_torque) {
@@ -370,6 +281,15 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                         .getTranslation()
                         .getDistance(hubTarget.toTranslation2d());
     }
+    public void toggleFieldCentric(){
+    if (SwerveSubsystem.getInstance().getSystemState() == SwerveStates.FIELD_CENTRIC_ROTATION_LOCK) {
+                    SwerveSubsystem.getInstance().setWantedState(SwerveStates.FIELD_CENTRIC);
+    }
+    }
+    public void toggleFieldCentricRotationLock(){
+        SwerveSubsystem.getInstance().setWantedState(SwerveStates.FIELD_CENTRIC_ROTATION_LOCK);
+    }
+
 
     private void selectTrajectory(double angle) {
         if (angle == 70) {

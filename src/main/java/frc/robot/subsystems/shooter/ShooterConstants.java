@@ -63,8 +63,8 @@ public class ShooterConstants extends MwConstants {
     public final MotorConfig INDEX_MOTOR_CONFIG = new MotorConfig();
 
     // Control Setpoints
-    public final double INDEXER_SHOOT_SPEED = -350;  //???
-    public final double INDEXER_LOAD_SPEED = 350; // ??? UNITS
+    public final double INDEXER_SHOOT_SPEED = 350;  //???
+    public final double INDEXER_LOAD_SPEED = -350; // ??? UNITS
     public final double SHOOT_DUTY_CYCLE_REDUCED = 0.3; // 50% power for shooting
 //     public final double INDEXER_DUTY_CYCLE = -0.2; // 30% power for indexing
 //     public final double INDEXER_DUTY_CYCLE_STORE = 0.2;
@@ -74,11 +74,11 @@ public class ShooterConstants extends MwConstants {
     public final double SHOOTER_ADJUSTMENTS_SPEED = 4.0; // adjustments(intial guess)
     public final double SHOOTER_ADJUSTMENTS_ANGLE = 2.0;
     public final double SHOOTER_ADJUSTMENTS_ANGLE_MAX = 200; // needs change later
-    public final double SHOOTER_ADJUSTMENTS_SPEED_MAX = 1500; // needs changed later
+    public final double SHOOTER_ADJUSTMENTS_SPEED_MAX = 200; // needs changed later
     public final double SHOOTING_SPEED_MINIMUM_VELOCITY =
             Units.rotationsPerMinuteToRadiansPerSecond(
                     300); // number subtracted from shooting speed for range flywheel speed can be
-    public final double HEADING_ANGLE_TOLERANCE = Units.degreesToRadians(5);
+    public final double HEADING_ANGLE_TOLERANCE = Units.degreesToRadians(10);
     
 
 

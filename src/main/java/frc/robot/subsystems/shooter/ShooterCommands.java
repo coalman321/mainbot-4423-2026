@@ -59,4 +59,9 @@ public class ShooterCommands {
         return Commands.runOnce(
                 () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.MANUAL));
     }
+    public static Command toggleRotationLock() {
+        return Commands.startEnd(
+                () -> ShooterSubsystem.getInstance().toggleFieldCentricRotationLock(),
+                () -> ShooterSubsystem.getInstance().toggleFieldCentric());
+    }
 }

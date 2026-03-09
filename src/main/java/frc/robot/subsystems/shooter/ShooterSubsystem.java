@@ -8,7 +8,6 @@ import com.marswars.mechanisms.RollerMech;
 import com.marswars.subsystem.MwSubsystem;
 import com.marswars.subsystem.SubsystemIoBase;
 import dev.doglog.DogLog;
-import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation3d;
@@ -16,7 +15,6 @@ import edu.wpi.first.math.util.Units;
 import edu.wpi.first.wpilibj.DataLogManager;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
-import frc.robot.Constants;
 import frc.robot.lib2026.FieldRegions;
 import frc.robot.subsystems.localization.LocalizationSubsystem;
 import frc.robot.subsystems.shooter.ShooterConstants.ShooterStates;
@@ -48,8 +46,6 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
     private double headingAngleTotalAdj = 0.0;
     private double shootingSpeedTotalAdj = 0.0;
     private double exitVelocity = 0.0;
-    // boolean to store auto shoot state
-    private boolean autoShoot = false;
     // targets that can be updated depending on driverstaion color
     private Translation3d leftPassTarget = CONSTANTS.LEFT_PASS;
     private Translation3d rightPassTarget = CONSTANTS.RIGHT_PASS;
@@ -204,7 +200,6 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                 getSubsystemKey() + "TrajectorySolver/Path",
                 trajectory.getTrajectoryVisualization(
                         solution, LocalizationSubsystem.getInstance().getFieldPose()));
-        DogLog.log(getSubsystemKey() + "autoShoot", autoShoot);
         DogLog.log(getSubsystemKey() + "canShoot", checkNoShootDistance());
         DogLog.log(
                 getSubsystemKey() + "distanceFromHub",
@@ -253,11 +248,6 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
         hubTarget = AllianceFlipUtil.apply(hubTarget);
     }
 
-    // sets auto shoot to inputed varible
-    public void setAutoShoot(boolean condition) {
-        autoShoot = condition;
-    }
-
     // gets launch velocity
     public double getLaunchVelocity() {
         return exitVelocity;
@@ -266,7 +256,7 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
     // gets launch angle
     public double getLaunchAngle() {
         return trajectory.getFixedAngle();
-    }  
+    }
 
     // In simulation applies load to flywheel
     public void applyLoadFromBall(double load_torque) {
@@ -281,15 +271,17 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                         .getTranslation()
                         .getDistance(hubTarget.toTranslation2d());
     }
-    public void toggleFieldCentric(){
-    if (SwerveSubsystem.getInstance().getSystemState() == SwerveStates.FIELD_CENTRIC_ROTATION_LOCK) {
-                    SwerveSubsystem.getInstance().setWantedState(SwerveStates.FIELD_CENTRIC);
-    }
-    }
-    public void toggleFieldCentricRotationLock(){
-        SwerveSubsystem.getInstance().setWantedState(SwerveStates.FIELD_CENTRIC_ROTATION_LOCK);
+
+    public void toggleFieldCentric() {
+        if (SwerveSubsystem.getInstance().getSystemState()
+                == SwerveStates.FIELD_CENTRIC_ROTATION_LOCK) {
+            SwerveSubsystem.getInstance().setWantedState(SwerveStates.FIELD_CENTRIC);
+        }
     }
 
+    public void toggleFieldCentricRotationLock() {
+        SwerveSubsystem.getInstance().setWantedState(SwerveStates.FIELD_CENTRIC_ROTATION_LOCK);
+    }
 
     private void selectTrajectory(double angle) {
         if (angle == 70) {

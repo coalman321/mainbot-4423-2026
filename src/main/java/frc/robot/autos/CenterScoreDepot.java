@@ -39,7 +39,6 @@ public class CenterScoreDepot extends Auto {
                                                 .setWantedState(SwerveStates.FIELD_CENTRIC))
                         .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
                         .withTimeout(2),
-                Commands.runOnce(() -> ShooterSubsystem.getInstance().setAutoShoot(true)),
                 Commands.runOnce(
                         () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SHOOT)),
                 // scores after pullout

@@ -63,11 +63,11 @@ public class ShooterConstants extends MwConstants {
     public final MotorConfig INDEX_MOTOR_CONFIG = new MotorConfig();
 
     // Control Setpoints
-    public final double INDEXER_SHOOT_SPEED = 350;  //???
+    public final double INDEXER_SHOOT_SPEED = 350; // ???
     public final double INDEXER_LOAD_SPEED = -350; // ??? UNITS
     public final double SHOOT_DUTY_CYCLE_REDUCED = 0.3; // 50% power for shooting
-//     public final double INDEXER_DUTY_CYCLE = -0.2; // 30% power for indexing
-//     public final double INDEXER_DUTY_CYCLE_STORE = 0.2;
+    //     public final double INDEXER_DUTY_CYCLE = -0.2; // 30% power for indexing
+    //     public final double INDEXER_DUTY_CYCLE_STORE = 0.2;
     public final double TRACTION_EFF_SHOOTER = 1.0;
 
     // Adjustments
@@ -79,16 +79,14 @@ public class ShooterConstants extends MwConstants {
             Units.rotationsPerMinuteToRadiansPerSecond(
                     300); // number subtracted from shooting speed for range flywheel speed can be
     public final double HEADING_ANGLE_TOLERANCE = Units.degreesToRadians(10);
-    
-
 
     public final SlotConfigs SHOOTER_VELOCITY_GAINS =
             new SlotConfigs()
                     .withKP(0.4)
                     .withKI(0.0)
                     .withKD(0.0)
-                    .withKS(0.073547)    // volts
-                    .withKV(0.113426)   //volts per rps
+                    .withKS(0.073547) // volts
+                    .withKV(0.113426) // volts per rps
                     .withKA(0.0);
 
     public final SlotConfigs INDEXER_VELOCITY_GAINS =
@@ -109,7 +107,7 @@ public class ShooterConstants extends MwConstants {
         INDEX_MOTOR_CONFIG.canbus_name = "rio";
         INDEX_MOTOR_CONFIG.apply(indexerConfig);
         indexerConfig.Slot1 = Slot1Configs.from(INDEXER_VELOCITY_GAINS);
-        indexerConfig.CurrentLimits.StatorCurrentLimit =  MAX_CURRENT_LIMIT;
+        indexerConfig.CurrentLimits.StatorCurrentLimit = MAX_CURRENT_LIMIT;
         indexerConfig.CurrentLimits.SupplyCurrentLimitEnable = true;
         indexerConfig.CurrentLimits.SupplyCurrentLimit = MAX_CURRENT_LIMIT;
 

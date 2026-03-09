@@ -16,7 +16,6 @@ import com.marswars.swerve_lib.ChassisRequest.XPositiveReference;
 import com.marswars.swerve_lib.SwerveMech;
 import com.marswars.swerve_lib.module.Module.DriveControlMode;
 import com.marswars.swerve_lib.module.Module.SteerControlMode;
-import com.marswars.util.MWPreferences;
 import com.marswars.util.TunablePid;
 import dev.doglog.DogLog;
 import edu.wpi.first.math.MathUtil;
@@ -117,7 +116,7 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
                 new ChoreoEventTracker(
                         getSubsystemKey() + "Choreo/Events/",
                         () -> LocalizationSubsystem.getInstance().getFieldPose());
-        choreo_theta_controller_.enableContinuousInput(-Math.PI/ 2.0, Math.PI /2.0);
+        choreo_theta_controller_.enableContinuousInput(-Math.PI / 2.0, Math.PI / 2.0);
         // Initialize drive mode requests
         field_centric_request_ =
                 new ChassisRequest.FieldCentric()
@@ -384,10 +383,14 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
         swerve_mech_.setChassisRequestParameters(
                 LocalizationSubsystem.getInstance().getFieldPose(), operator_forward_direction_);
         DogLog.log(getSubsystemKey() + "DesiredChassisSpeeds", desired_chassis_speeds_);
-        //DogLog.log(getSubsystemKey() + "Encoder0Offset", MWPreferences.getInstance().getPreferenceDouble("Encoder0Offset",0.0)); // All debug
-        //DogLog.log(getSubsystemKey() + "Encoder1Offset", MWPreferences.getInstance().getPreferenceDouble("Encoder1Offset",0.0));
-        //DogLog.log(getSubsystemKey() + "Encoder2Offset", MWPreferences.getInstance().getPreferenceDouble("Encoder2Offset",0.0));
-        //DogLog.log(getSubsystemKey() + "Encoder3Offset", MWPreferences.getInstance().getPreferenceDouble("Encoder3Offset",0.0));
+        // DogLog.log(getSubsystemKey() + "Encoder0Offset",
+        // MWPreferences.getInstance().getPreferenceDouble("Encoder0Offset",0.0)); // All debug
+        // DogLog.log(getSubsystemKey() + "Encoder1Offset",
+        // MWPreferences.getInstance().getPreferenceDouble("Encoder1Offset",0.0));
+        // DogLog.log(getSubsystemKey() + "Encoder2Offset",
+        // MWPreferences.getInstance().getPreferenceDouble("Encoder2Offset",0.0));
+        // DogLog.log(getSubsystemKey() + "Encoder3Offset",
+        // MWPreferences.getInstance().getPreferenceDouble("Encoder3Offset",0.0));
     }
 
     // =============================================================================

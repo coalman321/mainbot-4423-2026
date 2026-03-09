@@ -41,7 +41,6 @@ public class LeftScoreOutpost extends Auto {
                         .withTimeout(2),
 
                 // scores after pullout
-                Commands.runOnce(() -> ShooterSubsystem.getInstance().setAutoShoot(true)),
                 Commands.runOnce(
                         () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SHOOT)),
                 new WaitCommand(2),

@@ -125,11 +125,11 @@ public class PickupSubsystem extends MwSubsystem<PickupStates, PickupConstants> 
         // .kV(VelKv_, ClosedLoopSlot.kSlot1) // Velocity feedforward gain Volts / RPM
         // .kA(VelKa_, ClosedLoopSlot.kSlot1); // Accelertion feedford gain Volts / RPM/sec
 
-        followerConfig.follow(CONSTANTS.PICKUP_ID,true);
+        followerConfig.follow(CONSTANTS.PICKUP_ID, true);
 
         followerMotor.configure(
                 followerConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
-        
+
         // pickupConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 
         // Set initial conditions

@@ -71,8 +71,8 @@ public class ShooterConstants extends MwConstants {
     public final double TRACTION_EFF_SHOOTER = 1.0;
 
     // Adjustments
-    public final double SHOOTER_ADJUSTMENTS_SPEED = 4.0; // adjustments(intial guess)
-    public final double SHOOTER_ADJUSTMENTS_ANGLE = 2.0;
+    public final double SHOOTER_ADJUSTMENTS_SPEED = Units.degreesToRadians(4.0); // adjustments(intial guess)
+    public final double SHOOTER_ADJUSTMENTS_ANGLE = Units.degreesToRadians(2.0);
     public final double SHOOTER_ADJUSTMENTS_ANGLE_MAX = 200; // needs change later
     public final double SHOOTER_ADJUSTMENTS_SPEED_MAX = 200; // needs changed later
     public final double SHOOTING_SPEED_MINIMUM_VELOCITY =

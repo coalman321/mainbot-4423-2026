@@ -105,7 +105,6 @@ public class Robot extends TimedRobot {
 
     @Override
     public void autonomousInit() {
-        ClimberSubsystem.getInstance().setWantedState(ClimberStates.READY);
         Auto selected_auto = AutoManager.getInstance().getSelectedAuto();
         CommandScheduler.getInstance().schedule(selected_auto);
     }
@@ -120,7 +119,6 @@ public class Robot extends TimedRobot {
     public void teleopInit() {
         CommandScheduler.getInstance().cancelAll();
         SwerveSubsystem.getInstance().setWantedState(SwerveStates.FIELD_CENTRIC);
-        ClimberSubsystem.getInstance().setWantedState(ClimberStates.READY);
         PickupSubsystem.getInstance().setWantedState(PickupStates.IDLE);
         ShooterSubsystem.getInstance().setWantedState(ShooterStates.IDLE);
         JigglerSubsystem.getInstance().setWantedState(JigglerStates.IDLE);

@@ -51,7 +51,7 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
     private Translation3d rightPassTarget = CONSTANTS.RIGHT_PASS;
     private Translation3d hubTarget = CONSTANTS.HUB;
 
-    private double tractionEffShooter = 1;
+    private double tractionEffShooter = 0.65;
 
     private SendableChooser<Double> selectedAngleOfShooter;
 

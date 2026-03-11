@@ -26,6 +26,8 @@ import frc.robot.autos.RightScoreOutpostClimb;
 import frc.robot.autos.RightScoreOutpostDepotClimb;
 import frc.robot.lib2026.FieldConstants;
 import frc.robot.lib2026.FieldRegions;
+import frc.robot.subsystems.Jiggler.JigglerConstants.JigglerStates;
+import frc.robot.subsystems.Jiggler.JigglerSubsystem;
 import frc.robot.subsystems.Pickup.PickupConstants.PickupStates;
 import frc.robot.subsystems.Pickup.PickupSubsystem;
 import frc.robot.subsystems.climber.ClimberConstants.ClimberStates;
@@ -121,6 +123,7 @@ public class Robot extends TimedRobot {
         ClimberSubsystem.getInstance().setWantedState(ClimberStates.READY);
         PickupSubsystem.getInstance().setWantedState(PickupStates.IDLE);
         ShooterSubsystem.getInstance().setWantedState(ShooterStates.IDLE);
+        JigglerSubsystem.getInstance().setWantedState(JigglerStates.IDLE);
     }
 
     @Override

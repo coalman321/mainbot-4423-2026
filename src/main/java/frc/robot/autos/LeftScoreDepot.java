@@ -63,6 +63,7 @@ public class LeftScoreDepot extends Auto {
                                                                 .setWantedState(SwerveStates.FIELD_CENTRIC))
                                                 .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
                                                 .withTimeout(2),
+                                new WaitCommand(1),
 
                                 // moves to outpost scoring
 

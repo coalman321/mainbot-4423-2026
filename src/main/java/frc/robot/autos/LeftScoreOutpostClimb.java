@@ -20,7 +20,7 @@ public class LeftScoreOutpostClimb extends Auto {
                 loadTrajectory(ChoreoTraj.LeftScore.name());
                 loadTrajectory(ChoreoTraj.LeftScoreOutpost.name());
                 loadTrajectory(ChoreoTraj.OutpostScore.name());
-                loadTrajectory(ChoreoTraj.OutpostScoreClimb2.name());
+                loadTrajectory(ChoreoTraj.OutpostScoreClimb.name());
 
                 // Add commands here to execute during the auto
                 addCommands(
@@ -94,7 +94,7 @@ public class LeftScoreOutpostClimb extends Auto {
                                                 () -> SwerveSubsystem.getInstance()
                                                                 .setDesiredChoreoTrajectory(
                                                                                 getTrajectory(
-                                                                                                ChoreoTraj.OutpostScoreClimb2
+                                                                                                ChoreoTraj.OutpostScoreClimb
                                                                                                                 .name()))),
                                 Commands.startEnd(
                                                 () -> SwerveSubsystem.getInstance()

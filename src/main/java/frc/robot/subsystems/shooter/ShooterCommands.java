@@ -59,10 +59,4 @@ public class ShooterCommands {
                 () -> ShooterSubsystem.getInstance().toggleFieldCentricRotationLock(),
                 () -> ShooterSubsystem.getInstance().toggleFieldCentric());
     }
-    public static Command toggleFieldCentric(){
-        return Commands.runOnce(() -> ShooterSubsystem.getInstance().toggleFieldCentric());
-    }
-    public static Command toggleFieldCentricRotationLock(){
-        return Commands.runOnce(() -> ShooterSubsystem.getInstance().toggleFieldCentricRotationLock());
-    }
 }

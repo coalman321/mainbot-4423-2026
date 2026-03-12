@@ -40,7 +40,6 @@ public class CenterScoreDepotClimb extends Auto {
                                                                 .setWantedState(SwerveStates.FIELD_CENTRIC))
                                                 .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
                                                 .withTimeout(2),
-                                Commands.runOnce(() -> ShooterCommands.toggleFieldCentricRotationLock()),
                                 Commands.runOnce(
                                                 () -> ShooterSubsystem.getInstance()
                                                                 .setWantedState(ShooterStates.SHOOT)),
@@ -49,7 +48,6 @@ public class CenterScoreDepotClimb extends Auto {
                                 Commands.runOnce(
                                                 () -> ShooterSubsystem.getInstance()
                                                                 .setWantedState(ShooterStates.SPIN_UP)),
-                                Commands.runOnce(() -> ShooterCommands.toggleFieldCentric()),
 
                                 // moves to outpost
                                 Commands.runOnce(

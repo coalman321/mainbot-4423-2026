@@ -40,7 +40,6 @@ public class LeftScoreOutpost extends Auto {
                                                 .withTimeout(2),
 
                                 // scores after pullout
-                                Commands.runOnce(() -> ShooterCommands.toggleFieldCentricRotationLock()),
                                 Commands.runOnce(
                                                 () -> ShooterSubsystem.getInstance()
                                                                 .setWantedState(ShooterStates.SHOOT)),
@@ -49,7 +48,6 @@ public class LeftScoreOutpost extends Auto {
                                 Commands.runOnce(
                                                 () -> ShooterSubsystem.getInstance()
                                                                 .setWantedState(ShooterStates.SPIN_UP)),
-                                Commands.runOnce(() -> ShooterCommands.toggleFieldCentric()),
                                 // moves to outpost
                                 Commands.runOnce(
                                                 () -> SwerveSubsystem.getInstance()

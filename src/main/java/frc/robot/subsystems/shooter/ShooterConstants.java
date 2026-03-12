@@ -108,8 +108,9 @@ public class ShooterConstants extends MwConstants {
         INDEX_MOTOR_CONFIG.apply(indexerConfig);
         indexerConfig.Slot1 = Slot1Configs.from(INDEXER_VELOCITY_GAINS);
         indexerConfig.CurrentLimits.StatorCurrentLimit = MAX_CURRENT_LIMIT;
-        indexerConfig.CurrentLimits.SupplyCurrentLimitEnable = true;
+        indexerConfig.CurrentLimits.StatorCurrentLimitEnable = true;
         indexerConfig.CurrentLimits.SupplyCurrentLimit = MAX_CURRENT_LIMIT;
+        indexerConfig.CurrentLimits.SupplyCurrentLimitEnable = true;
 
         SHOOTER_MOTOR_CONFIG.can_id = SHOOTER_ID;
         SHOOTER_MOTOR_CONFIG.motor_type = TalonMotorType.X60;
@@ -118,9 +119,9 @@ public class ShooterConstants extends MwConstants {
         shooterConfig.Slot1 = Slot1Configs.from(SHOOTER_VELOCITY_GAINS);
         SHOOTER_MOTOR_CONFIG.apply(shooterConfig);
         shooterConfig.CurrentLimits.StatorCurrentLimit = MAX_CURRENT_LIMIT;
-        shooterConfig.CurrentLimits.SupplyCurrentLimitEnable = true;
-        shooterConfig.CurrentLimits.SupplyCurrentLimit = MAX_CURRENT_LIMIT;
         shooterConfig.CurrentLimits.StatorCurrentLimitEnable = true;
+        shooterConfig.CurrentLimits.SupplyCurrentLimit = MAX_CURRENT_LIMIT;
+        shooterConfig.CurrentLimits.SupplyCurrentLimitEnable = true;
 
         SHOOTER_MOTOR_CONFIG_FOLLOWER.can_id = SHOOTER_ID_FOLLOWER;
         SHOOTER_MOTOR_CONFIG_FOLLOWER.motor_type = TalonMotorType.X60;
@@ -128,7 +129,7 @@ public class ShooterConstants extends MwConstants {
         shooterFollowerConfig.MotorOutput.Inverted =
                 PhoenixUtil.toInvertedValue(SHOOTER_INVERTED_FOLLOWER);
         shooterFollowerConfig.CurrentLimits.StatorCurrentLimit = MAX_CURRENT_LIMIT;
-        shooterFollowerConfig.CurrentLimits.SupplyCurrentLimitEnable = true;
+        shooterFollowerConfig.CurrentLimits.StatorCurrentLimitEnable = true;
         shooterFollowerConfig.CurrentLimits.SupplyCurrentLimit = MAX_CURRENT_LIMIT;
         shooterFollowerConfig.CurrentLimits.SupplyCurrentLimitEnable = true;
 

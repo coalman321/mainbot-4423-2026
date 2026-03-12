@@ -107,6 +107,7 @@ public class Robot extends TimedRobot {
     public void autonomousInit() {
         Auto selected_auto = AutoManager.getInstance().getSelectedAuto();
         CommandScheduler.getInstance().schedule(selected_auto);
+        ClimberSubsystem.getInstance().setWantedState(ClimberStates.READY);
     }
 
     @Override

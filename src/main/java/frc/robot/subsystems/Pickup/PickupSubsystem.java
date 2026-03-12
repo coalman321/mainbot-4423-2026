@@ -89,7 +89,7 @@ public class PickupSubsystem extends MwSubsystem<PickupStates, PickupConstants> 
 
         followerConfig = new SparkFlexConfig();
         followerConfig.secondaryCurrentLimit(CONSTANTS.MOTOR_CURRENT_LIMIT);
-        followerConfig.follow(CONSTANTS.PICKUP_ID, true);
+        followerConfig.follow(CONSTANTS.PICKUP_ID, CONSTANTS.PICKUP_INVERTED);
 
         followerMotor.configure(
                 followerConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);

@@ -8,7 +8,7 @@ public class ClimberCommands {
 
     public static Command toggleClimb() {
         return Commands.startEnd(
-                () -> ClimberSubsystem.getInstance().setWantedState(ClimberStates.CLIMBING_UP),
-                () -> ClimberSubsystem.getInstance().setWantedState(ClimberStates.READY));
+                () -> ClimberSubsystem.getInstance().setWantedState(ClimberStates.READY),
+                () -> ClimberSubsystem.getInstance().setWantedState(ClimberStates.CLIMBING_UP));
     }
 }

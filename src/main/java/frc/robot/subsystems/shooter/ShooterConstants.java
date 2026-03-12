@@ -105,23 +105,23 @@ public class ShooterConstants extends MwConstants {
         INDEX_MOTOR_CONFIG.can_id = INDEXER_ID;
         INDEX_MOTOR_CONFIG.motor_type = TalonMotorType.X60;
         INDEX_MOTOR_CONFIG.canbus_name = "rio";
-        INDEX_MOTOR_CONFIG.apply(indexerConfig);
         indexerConfig.Slot1 = Slot1Configs.from(INDEXER_VELOCITY_GAINS);
         indexerConfig.CurrentLimits.StatorCurrentLimit = MAX_CURRENT_LIMIT;
         indexerConfig.CurrentLimits.StatorCurrentLimitEnable = true;
         indexerConfig.CurrentLimits.SupplyCurrentLimit = MAX_CURRENT_LIMIT;
         indexerConfig.CurrentLimits.SupplyCurrentLimitEnable = true;
+        INDEX_MOTOR_CONFIG.apply(indexerConfig);
 
         SHOOTER_MOTOR_CONFIG.can_id = SHOOTER_ID;
         SHOOTER_MOTOR_CONFIG.motor_type = TalonMotorType.X60;
         SHOOTER_MOTOR_CONFIG.canbus_name = "rio";
         shooterConfig.MotorOutput.Inverted = PhoenixUtil.toInvertedValue(SHOOTER_INVERTED);
         shooterConfig.Slot1 = Slot1Configs.from(SHOOTER_VELOCITY_GAINS);
-        SHOOTER_MOTOR_CONFIG.apply(shooterConfig);
         shooterConfig.CurrentLimits.StatorCurrentLimit = MAX_CURRENT_LIMIT;
         shooterConfig.CurrentLimits.StatorCurrentLimitEnable = true;
         shooterConfig.CurrentLimits.SupplyCurrentLimit = MAX_CURRENT_LIMIT;
         shooterConfig.CurrentLimits.SupplyCurrentLimitEnable = true;
+        SHOOTER_MOTOR_CONFIG.apply(shooterConfig);
 
         SHOOTER_MOTOR_CONFIG_FOLLOWER.can_id = SHOOTER_ID_FOLLOWER;
         SHOOTER_MOTOR_CONFIG_FOLLOWER.motor_type = TalonMotorType.X60;

@@ -1,6 +1,5 @@
 package frc.robot.subsystems.swerve;
 
-import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.swerve.utility.PhoenixPIDController;
 import com.marswars.mechanisms.MotorConfig;
 import com.marswars.subsystem.MwConstants;
@@ -106,14 +105,14 @@ public class SwerveConstants extends MwConstants {
     public final double CONTROLLER_DEADBAND = 0.05;
     public final double MAX_TRANSLATION_RATE = getDoubleConstant("com", "max_translation_rate");
     public final double MAX_ANGULAR_RATE = getDoubleConstant("com", "max_angular_rate");
-    public final double MAX_CRAWL_RATE = MAX_TRANSLATION_RATE / 4.0;
+    public final double MAX_CRAWL_RATE = 0.5;
     public final PhoenixPIDController HEADING_CONTROLLER = new PhoenixPIDController(7.3, 0.0, 0.07);
 
     // =============================================================================
     // CHOREO PATH FOLLOWING CONSTANTS
     // =============================================================================
 
-    public boolean FLIP_TRAJECTORY_ON_RED = true;
+    public boolean FLIP_TRAJECTORY_ON_RED = false;
     public final double CHOREO_TRANSLATION_ERROR_MARGIN = Units.inchesToMeters(1.0);
     public final double CHOREO_X_CONTROLLER_KP = 0.0;
     public final double CHOREO_X_CONTROLLER_KI = 0.0;
@@ -121,12 +120,12 @@ public class SwerveConstants extends MwConstants {
     public final double CHOREO_Y_CONTROLLER_KP = 0.0;
     public final double CHOREO_Y_CONTROLLER_KI = 0.0;
     public final double CHOREO_Y_CONTROLLER_KD = 0.0;
-    public final double CHOREO_TRANSLATION_CONTROLLER_KP = 0.0;
+    public final double CHOREO_TRANSLATION_CONTROLLER_KP = 7.0;
     public final double CHOREO_TRANSLATION_CONTROLLER_KI = 0.0;
     public final double CHOREO_TRANSLATION_CONTROLLER_KD = 0.0;
-    public final double CHOREO_THETA_CONTROLLER_KP = 0.0;
+    public final double CHOREO_THETA_CONTROLLER_KP = 7.3;
     public final double CHOREO_THETA_CONTROLLER_KI = 0.0;
-    public final double CHOREO_THETA_CONTROLLER_KD = 0.0;
+    public final double CHOREO_THETA_CONTROLLER_KD = 0.07;
     public final double CHOREO_VELOCITY_ERROR_MARGIN = 0.2;
 
     // =============================================================================
@@ -215,7 +214,7 @@ public class SwerveConstants extends MwConstants {
         FR_DRIVE_MOTOR_CONFIG.getAsFXConfig().MotorOutput.Inverted =
                 PhoenixUtil.toInvertedValue(getBoolConstant("fr", "invert_drive"));
         FR_MODULE_CONFIG.drive_motor_config = FR_DRIVE_MOTOR_CONFIG;
-        
+
         final MotorConfig FR_STEER_MOTOR_CONFIG = new MotorConfig(STEER_MOTOR_CONFIG_FRONT);
         FR_STEER_MOTOR_CONFIG.can_id = getIntConstant("fr", "steer_id");
         FR_MODULE_CONFIG.steer_motor_config = FR_STEER_MOTOR_CONFIG;

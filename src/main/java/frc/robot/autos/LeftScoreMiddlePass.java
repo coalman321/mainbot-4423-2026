@@ -13,122 +13,120 @@ import frc.robot.subsystems.swerve.SwerveSubsystem;
 
 public class LeftScoreMiddlePass extends Auto {
 
-    public LeftScoreMiddlePass() {
-        // Register trajectories first
-        // These should be loaded in the order they will be used to ensure correct start poses
-        loadTrajectory(ChoreoTraj.LeftScore.name());
-        loadTrajectory(ChoreoTraj.LeftScoreMiddle.name());
-        loadTrajectory(ChoreoTraj.MiddleShoot1.name());
-        loadTrajectory(ChoreoTraj.MiddleShoot2.name());
-        loadTrajectory(ChoreoTraj.MiddleShoot2Climb.name());
+        public LeftScoreMiddlePass() {
+                // Register trajectories first
+                // These should be loaded in the order they will be used to ensure correct start
+                // poses
+                loadTrajectory(ChoreoTraj.LeftScore.name());
+                loadTrajectory(ChoreoTraj.LeftScoreMiddle.name());
+                loadTrajectory(ChoreoTraj.MiddleShoot1.name());
+                loadTrajectory(ChoreoTraj.MiddleShoot2.name());
+                loadTrajectory(ChoreoTraj.MiddleShoot2Climb.name());
 
-        // Add commands here to execute during the auto
-        addCommands(
+                // Add commands here to execute during the auto
+                addCommands(
 
-                // goes into scoring begging spot
-                ShooterCommands.setSpinup(),
-                IntakeCommands.setIntakeStatePickup(),
-                Commands.runOnce(
-                        () ->
-                                SwerveSubsystem.getInstance()
-                                        .setDesiredChoreoTrajectory(
-                                                getTrajectory(ChoreoTraj.LeftScore.name()))),
-                Commands.startEnd(
-                                () ->
-                                        SwerveSubsystem.getInstance()
-                                                .setWantedState(SwerveStates.CHOREO_PATH),
-                                () ->
-                                        SwerveSubsystem.getInstance()
-                                                .setWantedState(SwerveStates.FIELD_CENTRIC))
-                        .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
-                        .withTimeout(2),
+                                // goes into scoring begging spot
+                                ShooterCommands.setSpinup(),
+                                IntakeCommands.setIntakeStatePickup(),
+                                Commands.runOnce(
+                                                () -> SwerveSubsystem.getInstance()
+                                                                .setDesiredChoreoTrajectory(
+                                                                                getTrajectory(ChoreoTraj.LeftScore
+                                                                                                .name()))),
+                                Commands.startEnd(
+                                                () -> SwerveSubsystem.getInstance()
+                                                                .setWantedState(SwerveStates.CHOREO_PATH),
+                                                () -> SwerveSubsystem.getInstance()
+                                                                .setWantedState(SwerveStates.FIELD_CENTRIC))
+                                                .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
+                                                .withTimeout(2),
 
-                // scores after pullout
-                Commands.runOnce(() -> ShooterSubsystem.getInstance().setAutoShoot(true)),
-                Commands.runOnce(
-                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SHOOT)),
-                new WaitCommand(2),
-                Commands.runOnce(
-                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP)),
+                                // scores after pullout
+                                Commands.runOnce(
+                                                () -> ShooterSubsystem.getInstance()
+                                                                .setWantedState(ShooterStates.SHOOT)),
+                                // scores after pullout
+                                new WaitCommand(2),
+                                Commands.runOnce(
+                                                () -> ShooterSubsystem.getInstance()
+                                                                .setWantedState(ShooterStates.SPIN_UP)),
+                                // moves to outpost
+                                Commands.runOnce(
+                                                () -> SwerveSubsystem.getInstance()
+                                                                .setDesiredChoreoTrajectory(
+                                                                                getTrajectory(ChoreoTraj.LeftScoreMiddle
+                                                                                                .name()))),
+                                Commands.startEnd(
+                                                () -> SwerveSubsystem.getInstance()
+                                                                .setWantedState(SwerveStates.CHOREO_PATH),
+                                                () -> SwerveSubsystem.getInstance()
+                                                                .setWantedState(SwerveStates.FIELD_CENTRIC))
+                                                .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
+                                                .withTimeout(2),
 
-                // moves to outpost
-                Commands.runOnce(
-                        () ->
-                                SwerveSubsystem.getInstance()
-                                        .setDesiredChoreoTrajectory(
-                                                getTrajectory(ChoreoTraj.LeftScoreMiddle.name()))),
-                Commands.startEnd(
-                                () ->
-                                        SwerveSubsystem.getInstance()
-                                                .setWantedState(SwerveStates.CHOREO_PATH),
-                                () ->
-                                        SwerveSubsystem.getInstance()
-                                                .setWantedState(SwerveStates.FIELD_CENTRIC))
-                        .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
-                        .withTimeout(2),
+                                // moves to outpost scoring
 
-                // moves to outpost scoring
+                                Commands.runOnce(
+                                                () -> SwerveSubsystem.getInstance()
+                                                                .setDesiredChoreoTrajectory(
+                                                                                getTrajectory(ChoreoTraj.MiddleShoot1
+                                                                                                .name()))),
+                                Commands.startEnd(
+                                                () -> SwerveSubsystem.getInstance()
+                                                                .setWantedState(SwerveStates.CHOREO_PATH),
+                                                () -> SwerveSubsystem.getInstance()
+                                                                .setWantedState(SwerveStates.FIELD_CENTRIC))
+                                                .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
+                                                .withTimeout(2),
 
-                Commands.runOnce(
-                        () ->
-                                SwerveSubsystem.getInstance()
-                                        .setDesiredChoreoTrajectory(
-                                                getTrajectory(ChoreoTraj.MiddleShoot1.name()))),
-                Commands.startEnd(
-                                () ->
-                                        SwerveSubsystem.getInstance()
-                                                .setWantedState(SwerveStates.CHOREO_PATH),
-                                () ->
-                                        SwerveSubsystem.getInstance()
-                                                .setWantedState(SwerveStates.FIELD_CENTRIC))
-                        .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
-                        .withTimeout(2),
+                                // scores in outpost scoring
+                                Commands.runOnce(
+                                                () -> ShooterSubsystem.getInstance()
+                                                                .setWantedState(ShooterStates.SHOOT)),
+                                // scores after pullout
+                                new WaitCommand(2),
+                                Commands.runOnce(
+                                                () -> ShooterSubsystem.getInstance()
+                                                                .setWantedState(ShooterStates.SPIN_UP)),
+                                Commands.runOnce(
+                                                () -> SwerveSubsystem.getInstance()
+                                                                .setDesiredChoreoTrajectory(
+                                                                                getTrajectory(ChoreoTraj.MiddleShoot2
+                                                                                                .name()))),
+                                Commands.startEnd(
+                                                () -> SwerveSubsystem.getInstance()
+                                                                .setWantedState(SwerveStates.CHOREO_PATH),
+                                                () -> SwerveSubsystem.getInstance()
+                                                                .setWantedState(SwerveStates.FIELD_CENTRIC))
+                                                .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
+                                                .withTimeout(2),
 
-                // scores in outpost scoring
-                Commands.runOnce(
-                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SHOOT)),
-                new WaitCommand(3),
-                Commands.runOnce(
-                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP)),
-                Commands.runOnce(
-                        () ->
-                                SwerveSubsystem.getInstance()
-                                        .setDesiredChoreoTrajectory(
-                                                getTrajectory(ChoreoTraj.MiddleShoot2.name()))),
-                Commands.startEnd(
-                                () ->
-                                        SwerveSubsystem.getInstance()
-                                                .setWantedState(SwerveStates.CHOREO_PATH),
-                                () ->
-                                        SwerveSubsystem.getInstance()
-                                                .setWantedState(SwerveStates.FIELD_CENTRIC))
-                        .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
-                        .withTimeout(2),
+                                // scores in outpost scoring
+                                Commands.runOnce(
+                                                () -> ShooterSubsystem.getInstance()
+                                                                .setWantedState(ShooterStates.SHOOT)),
+                                // scores after pullout
+                                new WaitCommand(2),
+                                Commands.runOnce(
+                                                () -> ShooterSubsystem.getInstance()
+                                                                .setWantedState(ShooterStates.SPIN_UP)),
+                                Commands.runOnce(
+                                                () -> SwerveSubsystem.getInstance()
+                                                                .setDesiredChoreoTrajectory(
+                                                                                getTrajectory(
+                                                                                                ChoreoTraj.MiddleShoot2Climb
+                                                                                                                .name()))),
+                                Commands.startEnd(
+                                                () -> SwerveSubsystem.getInstance()
+                                                                .setWantedState(SwerveStates.CHOREO_PATH),
+                                                () -> SwerveSubsystem.getInstance()
+                                                                .setWantedState(SwerveStates.FIELD_CENTRIC))
+                                                .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
+                                                .withTimeout(2),
+                                ClimberCommands.toggleClimb());
 
-                // scores in outpost scoring
-                Commands.runOnce(
-                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SHOOT)),
-                new WaitCommand(3),
-                Commands.runOnce(
-                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP)),
-                Commands.runOnce(
-                        () ->
-                                SwerveSubsystem.getInstance()
-                                        .setDesiredChoreoTrajectory(
-                                                getTrajectory(
-                                                        ChoreoTraj.MiddleShoot2Climb.name()))),
-                Commands.startEnd(
-                                () ->
-                                        SwerveSubsystem.getInstance()
-                                                .setWantedState(SwerveStates.CHOREO_PATH),
-                                () ->
-                                        SwerveSubsystem.getInstance()
-                                                .setWantedState(SwerveStates.FIELD_CENTRIC))
-                        .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
-                        .withTimeout(2),
-                ClimberCommands.toggleClimb());
+                // NEED TO ADD CLIMB COMMAND
 
-        // NEED TO ADD CLIMB COMMAND
-
-    }
+        }
 }

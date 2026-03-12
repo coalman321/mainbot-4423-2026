@@ -23,8 +23,11 @@ import frc.robot.autos.RightScoreDepot;
 import frc.robot.autos.RightScoreDepotClimb;
 import frc.robot.autos.RightScoreOutpost;
 import frc.robot.autos.RightScoreOutpostClimb;
+import frc.robot.autos.RightScoreOutpostDepotClimb;
 import frc.robot.lib2026.FieldConstants;
 import frc.robot.lib2026.FieldRegions;
+import frc.robot.subsystems.Jiggler.JigglerConstants.JigglerStates;
+import frc.robot.subsystems.Jiggler.JigglerSubsystem;
 import frc.robot.subsystems.Pickup.PickupConstants.PickupStates;
 import frc.robot.subsystems.Pickup.PickupSubsystem;
 import frc.robot.subsystems.climber.ClimberConstants.ClimberStates;
@@ -38,7 +41,7 @@ import java.util.Optional;
 
 public class Robot extends TimedRobot {
 
-    private Alliance alliance_ = null; // Current alliance, used to set driver perspective
+    private Alliance alliance_ = Alliance.Blue; // Current alliance, used to set driver perspective
     private RobotContainer robot_container_;
 
     public Robot() {
@@ -60,6 +63,7 @@ public class Robot extends TimedRobot {
         AutoManager.getInstance().registerAutos(new LeftScoreMiddlePass());
         AutoManager.getInstance().registerAutos(new LeftScoreOutpostClimb());
         AutoManager.getInstance().registerAutos(new LeftScoreOutpost());
+        AutoManager.getInstance().registerAutos(new RightScoreOutpostDepotClimb());
 
         AllianceFlipUtil.configureFieldGeometry(
                 FieldConstants.FIELD_SYMMETRY_TYPE, FieldConstants.FIELD_CENTER);
@@ -101,9 +105,9 @@ public class Robot extends TimedRobot {
 
     @Override
     public void autonomousInit() {
-        ClimberSubsystem.getInstance().setWantedState(ClimberStates.READY);
         Auto selected_auto = AutoManager.getInstance().getSelectedAuto();
         CommandScheduler.getInstance().schedule(selected_auto);
+        ClimberSubsystem.getInstance().setWantedState(ClimberStates.READY);
     }
 
     @Override
@@ -116,9 +120,9 @@ public class Robot extends TimedRobot {
     public void teleopInit() {
         CommandScheduler.getInstance().cancelAll();
         SwerveSubsystem.getInstance().setWantedState(SwerveStates.FIELD_CENTRIC);
-        ClimberSubsystem.getInstance().setWantedState(ClimberStates.READY);
         PickupSubsystem.getInstance().setWantedState(PickupStates.IDLE);
         ShooterSubsystem.getInstance().setWantedState(ShooterStates.IDLE);
+        JigglerSubsystem.getInstance().setWantedState(JigglerStates.IDLE);
     }
 
     @Override

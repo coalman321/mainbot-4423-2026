@@ -28,7 +28,7 @@ public abstract class OI {
     private static CommandXboxController operator_controller_ = new CommandXboxController(1);
 
     private static Translation2d translationStart = new Translation2d(3.5, 4.0);
-    private static Rotation2d rotationStart = Rotation2d.fromRadians(0);
+    private static Rotation2d rotationStart = Rotation2d.fromDegrees(180);
 
     private static Pose2d startPose = new Pose2d(translationStart, rotationStart);
 
@@ -38,13 +38,13 @@ public abstract class OI {
         // Driver Controls
         driver_controller_.rightStick().onTrue(SwerveSubsystem.getInstance().toggleFieldCentric());
         driver_controller_.rightTrigger().whileTrue(ShooterCommands.Shoot());
-        driver_controller_.rightBumper().toggleOnTrue(ShooterCommands.AutoShoot());
         driver_controller_.leftBumper().whileTrue(ShooterCommands.releaseBalls());
         driver_controller_.y().onTrue(ShooterCommands.ReduceSpeed());
         driver_controller_.b().onTrue(ShooterCommands.shooterIdle());
         driver_controller_.leftBumper().onTrue(PickupCommands.setPickupStatesReverse());
         driver_controller_.a().toggleOnTrue(PickupCommands.setPickupStatesPickup());
         driver_controller_.start().onTrue(ShooterCommands.setManualMode());
+        driver_controller_.leftTrigger().whileTrue(ShooterCommands.toggleRotationLock());
 
         // Operator Controls
         operator_controller_.povDown().whileTrue(ShooterCommands.AdjustSpeedNeg());

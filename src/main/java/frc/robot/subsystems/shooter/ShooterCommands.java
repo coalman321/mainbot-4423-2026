@@ -22,12 +22,6 @@ public class ShooterCommands {
         return Commands.runOnce(() -> ShooterSubsystem.getInstance().adjustSpeedNeg());
     }
 
-    public static Command AutoShoot() {
-        return Commands.startEnd(
-                () -> ShooterSubsystem.getInstance().setAutoShoot(true),
-                () -> ShooterSubsystem.getInstance().setAutoShoot(false));
-    }
-
     public static Command Shoot() {
         return Commands.startEnd(
                 () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SHOOT),
@@ -58,5 +52,11 @@ public class ShooterCommands {
     public static Command setManualMode() {
         return Commands.runOnce(
                 () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.MANUAL));
+    }
+
+    public static Command toggleRotationLock() {
+        return Commands.startEnd(
+                () -> ShooterSubsystem.getInstance().toggleFieldCentricRotationLock(),
+                () -> ShooterSubsystem.getInstance().toggleFieldCentric());
     }
 }

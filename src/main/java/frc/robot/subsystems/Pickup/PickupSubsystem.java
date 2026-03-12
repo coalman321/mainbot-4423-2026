@@ -11,7 +11,6 @@ import com.revrobotics.spark.SparkBase.ControlType;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.config.SparkFlexConfig;
-import com.revrobotics.spark.config.SparkFlexConfig.Presets;
 import dev.doglog.DogLog;
 import frc.robot.subsystems.Pickup.PickupConstants.PickupStates;
 import java.util.Arrays;
@@ -33,6 +32,8 @@ public class PickupSubsystem extends MwSubsystem<PickupStates, PickupConstants> 
     private SparkClosedLoopController pickupControl;
     private RelativeEncoder pickupSensor;
 
+    private SparkFlex followerMotor;
+    private SparkFlexConfig followerConfig;
     // set default velocity gains
     private double VelKp_ = CONSTANTS.VEL_KP;
     private double VelKi_ = CONSTANTS.VEL_KI;
@@ -60,8 +61,8 @@ public class PickupSubsystem extends MwSubsystem<PickupStates, PickupConstants> 
         pickupConfig.disableFollowerMode(); // disable follower mode
         pickupConfig.closedLoop.feedbackSensor(
                 FeedbackSensor.kPrimaryEncoder); // Use motor feedback sensor
-
-        pickupConfig.apply(Presets.REV_Vortex); // DEBUG??
+        pickupConfig.secondaryCurrentLimit(CONSTANTS.MOTOR_CURRENT_LIMIT);
+        pickupConfig.smartCurrentLimit(CONSTANTS.MOTOR_CURRENT_LIMIT);
         /*
          * Configure encoder conversion factors
          * Technically not needed as using integrated encoder and unity gear ratio
@@ -69,28 +70,31 @@ public class PickupSubsystem extends MwSubsystem<PickupStates, PickupConstants> 
         pickupConfig.encoder.positionConversionFactor(1).velocityConversionFactor(1);
 
         // Configure closed loop control
-        // kSlot 1 is velocity control
         pickupConfig
                 .closedLoop
                 .feedbackSensor(FeedbackSensor.kPrimaryEncoder)
                 .p(VelKp_, ClosedLoopSlot.kSlot1)
                 .i(VelKi_, ClosedLoopSlot.kSlot1)
                 .d(VelKd_, ClosedLoopSlot.kSlot1);
-        // .feedForward
-        // .kS(VelKs_, ClosedLoopSlot.kSlot1) // Constant offset in Volts
-        // .kV(VelKv_, ClosedLoopSlot.kSlot1) // Velocity feedforward gain Volts / RPM
-        // .kA(VelKa_, ClosedLoopSlot.kSlot1); // Accelertion feedford gain Volts / RPM/sec
 
         pickupConfig.inverted(CONSTANTS.PICKUP_INVERTED);
 
         pickupMotor.configure(
                 pickupConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
-        // pickupConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+
+        followerMotor =
+                new SparkFlex(
+                        CONSTANTS.PICKUP_ID_FOLLOWER,
+                        com.revrobotics.spark.SparkLowLevel.MotorType.kBrushless);
+
+        followerConfig = new SparkFlexConfig();
+        followerConfig.secondaryCurrentLimit(CONSTANTS.MOTOR_CURRENT_LIMIT);
+        followerConfig.follow(CONSTANTS.PICKUP_ID, CONSTANTS.PICKUP_INVERTED);
+
+        followerMotor.configure(
+                followerConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
 
         // Set initial conditions
-
-        // system_state_ = PickupStates.PICKUP; // ADDED FOR DEBUG
-        // setTargetVelocity(55); // ADDED FOR DEBUG
 
         system_state_ = PickupStates.IDLE; // REMOVED FOR DEBUG
         setTargetDutyCycle(CONSTANTS.IDLE_DC); // REMOVED FOR DEBUG
@@ -180,10 +184,10 @@ public class PickupSubsystem extends MwSubsystem<PickupStates, PickupConstants> 
                 setTargetDutyCycle(CONSTANTS.IDLE_DC);
                 break;
             case PICKUP:
-                setTargetDutyCycle(CONSTANTS.INTAKE_DUTY_CYCLE);
+                setTargetVelocity(CONSTANTS.PICKUP_SPEED);
                 break;
             case REVERSE:
-                setTargetDutyCycle(-CONSTANTS.INTAKE_DUTY_CYCLE);
+                setTargetVelocity(CONSTANTS.REVERSE_SPEED);
                 break;
             case PROFILE:
                 break;
@@ -200,20 +204,6 @@ public class PickupSubsystem extends MwSubsystem<PickupStates, PickupConstants> 
         DogLog.log(getSubsystemKey() + "BussVoltage", pickupMotor.getBusVoltage());
 
         DogLog.log(getSubsystemKey() + "Slot", pickupControl.getSelectedSlot());
-
-        // // read current velocity from the motor encoder if available, fallback to
-        // // pickupSensor
-        // double currentVelocity = 0.0;
-        // if (pickupMotor != null) {
-        // try {
-        // currentVelocity = pickupMotor.getEncoder().getVelocity();
-        // } catch (Exception e) {
-        // currentVelocity = pickupSensor != null ? pickupSensor.getVelocity() : 0.0;
-        // }
-        // } else if (pickupSensor != null) {
-        // currentVelocity = pickupSensor.getVelocity();
-        // }
-
     }
 
     public void setTargetDutyCycle(double DC) {

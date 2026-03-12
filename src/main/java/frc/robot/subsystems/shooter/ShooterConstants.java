@@ -31,6 +31,8 @@ public class ShooterConstants extends MwConstants {
     public final boolean SHOOTER_INVERTED = false;
     public final boolean SHOOTER_INVERTED_FOLLOWER = true;
     public final double SHOOTER_GEAR_RATIO = 1.0;
+    public final double MAX_CURRENT_LIMIT = 40.0; // Amps
+
     public final double SHOOTER_WHEEL_RADIUS_METERS = Units.inchesToMeters(2);
     public final double SHOOTER_WHEEL_MASS_KG = 2.3; // kg, approximate
     public final double SHOOTER_WHEEL_INERTIA =
@@ -61,28 +63,39 @@ public class ShooterConstants extends MwConstants {
     public final MotorConfig INDEX_MOTOR_CONFIG = new MotorConfig();
 
     // Control Setpoints
+    public final double INDEXER_SHOOT_SPEED = 350; // ???
+    public final double INDEXER_LOAD_SPEED = -350; // ??? UNITS
     public final double SHOOT_DUTY_CYCLE_REDUCED = 0.3; // 50% power for shooting
-    public final double INDEXER_DUTY_CYCLE = -0.3; // 30% power for indexing
-    public final double INDEXER_DUTY_CYCLE_STORE = 0.3;
+    //     public final double INDEXER_DUTY_CYCLE = -0.2; // 30% power for indexing
+    //     public final double INDEXER_DUTY_CYCLE_STORE = 0.2;
     public final double TRACTION_EFF_SHOOTER = 1.0;
 
     // Adjustments
-    public final double SHOOTER_ADJUSTMENTS_SPEED = 4.0; // adjustments(intial guess)
-    public final double SHOOTER_ADJUSTMENTS_ANGLE = 2.0;
+    public final double SHOOTER_ADJUSTMENTS_SPEED = Units.degreesToRadians(4.0); // adjustments(intial guess)
+    public final double SHOOTER_ADJUSTMENTS_ANGLE = Units.degreesToRadians(2.0);
     public final double SHOOTER_ADJUSTMENTS_ANGLE_MAX = 200; // needs change later
-    public final double SHOOTER_ADJUSTMENTS_SPEED_MAX = 300; // needs changed later
+    public final double SHOOTER_ADJUSTMENTS_SPEED_MAX = 200; // needs changed later
     public final double SHOOTING_SPEED_MINIMUM_VELOCITY =
             Units.rotationsPerMinuteToRadiansPerSecond(
-                    5); // number subtracted from shooting speed for range flywheel speed can be
-    public final double HEADING_ANGLE_TOLERANCE = Units.degreesToRadians(5);
+                    300); // number subtracted from shooting speed for range flywheel speed can be
+    public final double HEADING_ANGLE_TOLERANCE = Units.degreesToRadians(10);
 
     public final SlotConfigs SHOOTER_VELOCITY_GAINS =
             new SlotConfigs()
-                    .withKP(0.0)
+                    .withKP(0.4)
                     .withKI(0.0)
                     .withKD(0.0)
-                    .withKS(0.0)
-                    .withKV(0.125)
+                    .withKS(0.073547) // volts
+                    .withKV(0.113426) // volts per rps
+                    .withKA(0.0);
+
+    public final SlotConfigs INDEXER_VELOCITY_GAINS =
+            new SlotConfigs()
+                    .withKP(0.5)
+                    .withKI(0.0)
+                    .withKD(0.0)
+                    .withKS(0.3405)
+                    .withKV(0.1116)
                     .withKA(0.0);
 
     public ShooterConstants() {
@@ -92,6 +105,11 @@ public class ShooterConstants extends MwConstants {
         INDEX_MOTOR_CONFIG.can_id = INDEXER_ID;
         INDEX_MOTOR_CONFIG.motor_type = TalonMotorType.X60;
         INDEX_MOTOR_CONFIG.canbus_name = "rio";
+        indexerConfig.Slot1 = Slot1Configs.from(INDEXER_VELOCITY_GAINS);
+        indexerConfig.CurrentLimits.StatorCurrentLimit = MAX_CURRENT_LIMIT;
+        indexerConfig.CurrentLimits.StatorCurrentLimitEnable = true;
+        indexerConfig.CurrentLimits.SupplyCurrentLimit = MAX_CURRENT_LIMIT;
+        indexerConfig.CurrentLimits.SupplyCurrentLimitEnable = true;
         INDEX_MOTOR_CONFIG.apply(indexerConfig);
 
         SHOOTER_MOTOR_CONFIG.can_id = SHOOTER_ID;
@@ -99,6 +117,10 @@ public class ShooterConstants extends MwConstants {
         SHOOTER_MOTOR_CONFIG.canbus_name = "rio";
         shooterConfig.MotorOutput.Inverted = PhoenixUtil.toInvertedValue(SHOOTER_INVERTED);
         shooterConfig.Slot1 = Slot1Configs.from(SHOOTER_VELOCITY_GAINS);
+        shooterConfig.CurrentLimits.StatorCurrentLimit = MAX_CURRENT_LIMIT;
+        shooterConfig.CurrentLimits.StatorCurrentLimitEnable = true;
+        shooterConfig.CurrentLimits.SupplyCurrentLimit = MAX_CURRENT_LIMIT;
+        shooterConfig.CurrentLimits.SupplyCurrentLimitEnable = true;
         SHOOTER_MOTOR_CONFIG.apply(shooterConfig);
 
         SHOOTER_MOTOR_CONFIG_FOLLOWER.can_id = SHOOTER_ID_FOLLOWER;
@@ -106,7 +128,11 @@ public class ShooterConstants extends MwConstants {
         SHOOTER_MOTOR_CONFIG_FOLLOWER.canbus_name = "rio";
         shooterFollowerConfig.MotorOutput.Inverted =
                 PhoenixUtil.toInvertedValue(SHOOTER_INVERTED_FOLLOWER);
-        
+        shooterFollowerConfig.CurrentLimits.StatorCurrentLimit = MAX_CURRENT_LIMIT;
+        shooterFollowerConfig.CurrentLimits.StatorCurrentLimitEnable = true;
+        shooterFollowerConfig.CurrentLimits.SupplyCurrentLimit = MAX_CURRENT_LIMIT;
+        shooterFollowerConfig.CurrentLimits.SupplyCurrentLimitEnable = true;
+
         SHOOTER_MOTOR_CONFIG_FOLLOWER.apply(shooterFollowerConfig);
     }
 }

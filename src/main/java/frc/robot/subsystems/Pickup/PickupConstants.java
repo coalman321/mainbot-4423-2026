@@ -28,8 +28,8 @@ public class PickupConstants extends MwConstants {
     final double VEL_KA = 0.0;
 
     final double IDLE_DC = 0.0;
-    double PICKUP_SPEED = 1600;
-    double REVERSE_SPEED = -1600;
+    double PICKUP_SPEED = 1000;
+    double REVERSE_SPEED = -1000;
     // public final double INTAKE_GEAR_RATIO = 1.0; // gear ratio here ex 1.0;
 
     // Control Setpoints

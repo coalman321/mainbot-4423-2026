@@ -11,4 +11,8 @@ public class ClimberCommands {
                 () -> ClimberSubsystem.getInstance().setWantedState(ClimberStates.READY),
                 () -> ClimberSubsystem.getInstance().setWantedState(ClimberStates.CLIMBING_UP));
     }
+
+    public static Command stowClimber() {
+        return Commands.runOnce(() -> ClimberSubsystem.getInstance().setWantedState(ClimberStates.IDLE));
+    }
 }

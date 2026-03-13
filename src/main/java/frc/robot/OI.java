@@ -52,11 +52,8 @@ public abstract class OI {
         operator_controller_.povUp().whileTrue(ShooterCommands.AdjustSpeedPos());
         operator_controller_.povLeft().onTrue(ShooterCommands.AdjustAngleNeg());
         operator_controller_.povRight().onTrue(ShooterCommands.AdjustAnglePos());
-        operator_controller_
-                .x()
-                .toggleOnTrue(
-                        ClimberCommands.toggleClimb()
-                                .onlyIf(ClimberSubsystem.getInstance()::isClimberReady));
+        operator_controller_.x().toggleOnTrue(ClimberCommands.toggleClimb());
+        operator_controller_.start().onTrue(ClimberCommands.stowClimber());
 
         SmartDashboard.putData(
                 "Set Wheel Offsets",
@@ -98,7 +95,8 @@ public abstract class OI {
     }
 
     /**
-     * @return driver controller joystick pov angle in degs. empty if nothing is pressed
+     * @return driver controller joystick pov angle in degs. empty if nothing is
+     *         pressed
      */
     public static Optional<Rotation2d> getDriverJoystickPOV() {
         int pov = driver_controller_.getHID().getPOV();
@@ -142,11 +140,10 @@ public abstract class OI {
                     }
                 }
 
-                boolean shift1Active =
-                        switch (alliance.get()) {
-                            case Red -> !redInactiveFirst;
-                            case Blue -> redInactiveFirst;
-                        };
+                boolean shift1Active = switch (alliance.get()) {
+                    case Red -> !redInactiveFirst;
+                    case Blue -> redInactiveFirst;
+                };
 
                 if (matchTime > 130) {
                     hubActive = true;

@@ -59,16 +59,16 @@ public class ShooterConstants extends MwConstants {
     // Indexer Mech Config
     public final int INDEXER_ID = 11;
     public final boolean INDEXER_INVERTED = false;
-    public final double INDEXER_GEAR_RATIO = 1.0;
+    public final double INDEXER_GEAR_RATIO = 4.16;
     public final MotorConfig INDEX_MOTOR_CONFIG = new MotorConfig();
 
     // Control Setpoints
-    public final double INDEXER_SHOOT_SPEED = 350; // ???
-    public final double INDEXER_LOAD_SPEED = -350; // ??? UNITS
+    public final double INDEXER_SHOOT_SPEED = Units.rotationsPerMinuteToRadiansPerSecond(600); // ???
+    public final double INDEXER_LOAD_SPEED = Units.rotationsPerMinuteToRadiansPerSecond(-600); // ??? UNITS
     public final double SHOOT_DUTY_CYCLE_REDUCED = 0.3; // 50% power for shooting
     //     public final double INDEXER_DUTY_CYCLE = -0.2; // 30% power for indexing
     //     public final double INDEXER_DUTY_CYCLE_STORE = 0.2;
-    public final double TRACTION_EFF_SHOOTER = 1.0;
+    public final double TRACTION_EFF_SHOOTER = 0.65;
 
     // Adjustments
     public final double SHOOTER_ADJUSTMENTS_SPEED = Units.degreesToRadians(4.0); // adjustments(intial guess)

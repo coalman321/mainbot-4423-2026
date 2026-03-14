@@ -13,6 +13,7 @@ public class ClimberCommands {
     }
 
     public static Command stowClimber() {
-        return Commands.runOnce(() -> ClimberSubsystem.getInstance().setWantedState(ClimberStates.IDLE));
+        return Commands.runOnce(
+                () -> ClimberSubsystem.getInstance().setWantedState(ClimberStates.IDLE));
     }
 }

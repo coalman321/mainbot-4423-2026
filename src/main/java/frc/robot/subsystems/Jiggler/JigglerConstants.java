@@ -16,9 +16,8 @@ public class JigglerConstants extends MwConstants {
     public final int JIGGLER_ID = 15; // ID here;
     public final boolean JIGGLER_INVERTED = true; // true or false;
 
-
-
     final double IDLE_DC = 0.0;
+    double JIGGLER_DUTY_CYCLE = 0.15; // power here; // 20% power for intaking
     double JIGGLER_SPEED = 500;
     double REVERSE_SPEED = -500;
     // public final double INTAKE_GEAR_RATIO = 1.0; // gear ratio here ex 1.0;

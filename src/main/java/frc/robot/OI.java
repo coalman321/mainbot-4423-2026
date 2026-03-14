@@ -13,6 +13,7 @@ import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
+import frc.robot.subsystems.Jiggler.JigglerCommands;
 import frc.robot.subsystems.Pickup.PickupCommands;
 import frc.robot.subsystems.climber.ClimberCommands;
 import frc.robot.subsystems.climber.ClimberSubsystem;
@@ -54,6 +55,7 @@ public abstract class OI {
         operator_controller_.povRight().onTrue(ShooterCommands.AdjustAnglePos());
         operator_controller_.x().toggleOnTrue(ClimberCommands.toggleClimb());
         operator_controller_.start().onTrue(ClimberCommands.stowClimber());
+        operator_controller_.rightBumper().toggleOnTrue(JigglerCommands.setStatePickup());
 
         SmartDashboard.putData(
                 "Set Wheel Offsets",
@@ -95,8 +97,7 @@ public abstract class OI {
     }
 
     /**
-     * @return driver controller joystick pov angle in degs. empty if nothing is
-     *         pressed
+     * @return driver controller joystick pov angle in degs. empty if nothing is pressed
      */
     public static Optional<Rotation2d> getDriverJoystickPOV() {
         int pov = driver_controller_.getHID().getPOV();
@@ -140,10 +141,11 @@ public abstract class OI {
                     }
                 }
 
-                boolean shift1Active = switch (alliance.get()) {
-                    case Red -> !redInactiveFirst;
-                    case Blue -> redInactiveFirst;
-                };
+                boolean shift1Active =
+                        switch (alliance.get()) {
+                            case Red -> !redInactiveFirst;
+                            case Blue -> redInactiveFirst;
+                        };
 
                 if (matchTime > 130) {
                     hubActive = true;

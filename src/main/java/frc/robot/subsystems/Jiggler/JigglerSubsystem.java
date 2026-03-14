@@ -8,11 +8,10 @@ import com.revrobotics.ResetMode;
 import com.revrobotics.spark.ClosedLoopSlot;
 import com.revrobotics.spark.SparkBase.ControlType;
 import com.revrobotics.spark.SparkClosedLoopController;
-import com.revrobotics.spark.SparkFlex;
-import com.revrobotics.spark.config.SparkFlexConfig;
+import com.revrobotics.spark.SparkMax;
+import com.revrobotics.spark.config.SparkMaxConfig;
 import dev.doglog.DogLog;
 import frc.robot.subsystems.Jiggler.JigglerConstants.JigglerStates;
-
 import java.util.Arrays;
 import java.util.List;
 
@@ -27,8 +26,8 @@ public class JigglerSubsystem extends MwSubsystem<JigglerStates, JigglerConstant
     }
 
     // Declare motor classes
-    private SparkFlex JigglerMotor;
-    private SparkFlexConfig JigglerConfig;
+    private SparkMax JigglerMotor;
+    private SparkMaxConfig JigglerConfig;
     private RelativeEncoder jigglerSensor;
     private SparkClosedLoopController jigglerControl;
 
@@ -40,11 +39,11 @@ public class JigglerSubsystem extends MwSubsystem<JigglerStates, JigglerConstant
 
         // Initialize the SPARKFLEX and get encoder and closed loop controller
         JigglerMotor =
-                new SparkFlex(
+                new SparkMax(
                         CONSTANTS.JIGGLER_ID,
                         com.revrobotics.spark.SparkLowLevel.MotorType.kBrushless);
 
-        JigglerConfig = new SparkFlexConfig();
+        JigglerConfig = new SparkMaxConfig();
 
         // Configure encoder conversion factors
         JigglerConfig.encoder.positionConversionFactor(1).velocityConversionFactor(1);
@@ -78,10 +77,10 @@ public class JigglerSubsystem extends MwSubsystem<JigglerStates, JigglerConstant
                 setTargetDutyCycle(CONSTANTS.IDLE_DC);
                 break;
             case FORWARD:
-                setTargetDutyCycle(CONSTANTS.INTAKE_DUTY_CYCLE);
+                setTargetDutyCycle(CONSTANTS.JIGGLER_DUTY_CYCLE);
                 break;
             case REVERSE:
-                setTargetDutyCycle(-CONSTANTS.INTAKE_DUTY_CYCLE);
+                setTargetDutyCycle(-CONSTANTS.JIGGLER_DUTY_CYCLE);
                 break;
             case PROFILE:
                 setTargetDutyCycle(profileSetpoint);

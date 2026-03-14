@@ -7,6 +7,8 @@ import com.ctre.phoenix6.signals.NeutralModeValue;
 import com.marswars.mechanisms.MotorConfig;
 import com.marswars.mechanisms.MotorConfig.TalonMotorType;
 import com.marswars.subsystem.MwConstants;
+import com.marswars.util.PhoenixUtil;
+
 import edu.wpi.first.math.util.Units;
 
 public class ClimberConstants extends MwConstants {
@@ -57,6 +59,7 @@ public class ClimberConstants extends MwConstants {
         TalonFXConfiguration config = new TalonFXConfiguration();
         config.Slot0 = Slot0Configs.from(CLIMBER_POSITION_GAINS);
         config.MotorOutput.NeutralMode = NeutralModeValue.Brake;
+        config.MotorOutput.Inverted = PhoenixUtil.toInvertedValue(CLIMBER_INVERTED);
         CLIMBER_MOTOR_CONFIG.apply(config);
     }
 }

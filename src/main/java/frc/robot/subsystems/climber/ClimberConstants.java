@@ -14,6 +14,7 @@ public class ClimberConstants extends MwConstants {
     public enum ClimberStates {
         READY,
         CLIMBING_UP,
+        STOWED,
         IDLE,
         PROFILE
     }

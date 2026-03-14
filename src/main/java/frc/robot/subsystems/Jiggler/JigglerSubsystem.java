@@ -12,7 +12,6 @@ import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.config.SparkFlexConfig;
 import dev.doglog.DogLog;
 import frc.robot.subsystems.Jiggler.JigglerConstants.JigglerStates;
-
 import java.util.Arrays;
 import java.util.List;
 

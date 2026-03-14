@@ -109,7 +109,10 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
             system_state_ = ShooterStates.RELEASE_BALLS;
         } else if (wanted == ShooterStates.REDUCED_SPEED) {
             system_state_ = ShooterStates.REDUCED_SPEED;
-        } else if (wanted == ShooterStates.MANUAL) {
+        } else if(wanted == ShooterStates.AUTO_SHOOT){
+            system_state_ = ShooterStates.AUTO_SHOOT;
+        }
+            else if (wanted == ShooterStates.MANUAL) {
             system_state_ = ShooterStates.MANUAL;
         } else if (wanted == ShooterStates.PROFILE) {
             system_state_ = ShooterStates.PROFILE;
@@ -183,6 +186,11 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
             case MANUAL:
                 flywheel_.setTargetVelocity(shootingSpeedTotalAdj);
                 indexer_.setTargetVelocity(CONSTANTS.INDEXER_SHOOT_SPEED);
+                break;
+            case AUTO_SHOOT:
+                flywheel_.setTargetVelocity(shootingSpeed + shootingSpeedTotalAdj);
+                indexer_.setTargetVelocity(CONSTANTS.INDEXER_SHOOT_SPEED);
+                SwerveSubsystem.getInstance().setWantedState(SwerveStates.FIELD_CENTRIC_ROTATION_LOCK);
                 break;
             case PROFILE:
                 break; // does nothing

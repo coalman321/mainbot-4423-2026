@@ -32,7 +32,7 @@ public class PickupConstants extends MwConstants {
     double REVERSE_SPEED = -1500;
     public final double INTAKE_GEAR_RATIO = 1.0 / 3.0; // gear ratio here ex 1.0;
 
-    // Control Setpoin
+    // Control Setpoint
     public final double INTAKE_DUTY_CYCLE = 0.2; // power here; // 50% power for intaking
 
     public PickupConstants() {

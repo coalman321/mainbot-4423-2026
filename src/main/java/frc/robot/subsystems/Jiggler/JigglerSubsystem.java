@@ -78,10 +78,10 @@ public class JigglerSubsystem extends MwSubsystem<JigglerStates, JigglerConstant
                 setTargetDutyCycle(CONSTANTS.IDLE_DC);
                 break;
             case FORWARD:
-                setTargetDutyCycle(CONSTANTS.JIGGLER_DUTY_CYCLE);
+                setTargetDutyCycle(CONSTANTS.JIGGLER_DUTY_CYCLE + jigglerTotalAdjustment);
                 break;
             case REVERSE:
-                setTargetDutyCycle(-CONSTANTS.JIGGLER_DUTY_CYCLE);
+                setTargetDutyCycle(-CONSTANTS.JIGGLER_DUTY_CYCLE - jigglerTotalAdjustment);
                 break;
             case PROFILE:
                 setTargetDutyCycle(profileSetpoint);

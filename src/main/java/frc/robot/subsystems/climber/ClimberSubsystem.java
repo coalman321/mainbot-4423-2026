@@ -75,7 +75,8 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
                 break;
 
             case STOWED:
-                system_state_ = ClimberStates.PROFILE;
+                system_state_ = ClimberStates.STOWED;
+                break;
 
             case IDLE:
             default:

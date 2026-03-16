@@ -43,7 +43,7 @@ public class LeftScoreOutpost extends Auto {
 
                 // scores after pullout
                 Commands.runOnce(
-                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SHOOT)),
+                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.AUTO_SHOOT)),
                 // scores after pullout
                 new WaitCommand(2),
                 Commands.runOnce(
@@ -84,7 +84,7 @@ public class LeftScoreOutpost extends Auto {
 
                 // scores in outpost scoring
                 Commands.runOnce(
-                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SHOOT)),
+                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.AUTO_SHOOT)),
                 new WaitCommand(2.5),
                 Commands.runOnce(
                         () ->

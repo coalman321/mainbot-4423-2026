@@ -47,7 +47,7 @@ public class RightScoreOutpostDepotClimb extends Auto {
 
                 // scores after pullout
                 Commands.runOnce(
-                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SHOOT)),
+                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.AUTO_SHOOT)),
                 // scores after pullout
                 new WaitCommand(2),
                 Commands.runOnce(
@@ -89,7 +89,7 @@ public class RightScoreOutpostDepotClimb extends Auto {
 
                 // scores in outpost scoring
                 Commands.runOnce(
-                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SHOOT)),
+                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.AUTO_SHOOT)),
                 new WaitCommand(2.5),
                 Commands.runOnce(
                         () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP)),
@@ -123,7 +123,7 @@ public class RightScoreOutpostDepotClimb extends Auto {
                         .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
                         .withTimeout(3),
                 Commands.runOnce(
-                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SHOOT)),
+                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.AUTO_SHOOT)),
                 new WaitCommand(2),
                 Commands.runOnce(
                         () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP)),

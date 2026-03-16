@@ -40,7 +40,7 @@ public class CenterScoreDepot extends Auto {
                         .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
                         .withTimeout(2),
                 Commands.runOnce(
-                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SHOOT)),
+                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.AUTO_SHOOT)),
                 // scores after pullout
                 new WaitCommand(2),
                 Commands.runOnce(
@@ -83,12 +83,11 @@ public class CenterScoreDepot extends Auto {
                 // scores in outpost scoring
 
                 Commands.runOnce(
-                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SHOOT)),
-                new WaitCommand(2.5),
+                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.AUTO_SHOOT)),
+                // scores after pullout
+                new WaitCommand(2),
                 Commands.runOnce(
-                        () ->
-                                ShooterSubsystem.getInstance()
-                                        .setWantedState(ShooterStates.SPIN_UP)));
+                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP)));
 
         // NEED TO ADD CLIMB COMMAND
 

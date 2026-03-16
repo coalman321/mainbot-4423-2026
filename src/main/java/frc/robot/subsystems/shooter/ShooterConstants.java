@@ -16,10 +16,8 @@ public class ShooterConstants extends MwConstants {
         IDLE,
         REDUCED_SPEED,
         SPIN_UP,
-        SCORING,
         SHOOT,
-        AIMING,
-        PASSING,
+        AUTO_SHOOT,
         RELEASE_BALLS,
         MANUAL,
         PROFILE

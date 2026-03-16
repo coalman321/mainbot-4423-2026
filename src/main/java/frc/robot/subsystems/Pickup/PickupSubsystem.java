@@ -11,6 +11,8 @@ import com.revrobotics.spark.SparkBase.ControlType;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.config.SparkFlexConfig;
+import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
+
 import dev.doglog.DogLog;
 import frc.robot.subsystems.Pickup.PickupConstants.PickupStates;
 import java.util.Arrays;
@@ -82,6 +84,8 @@ public class PickupSubsystem extends MwSubsystem<PickupStates, PickupConstants> 
 
         pickupConfig.inverted(CONSTANTS.PICKUP_INVERTED);
 
+        pickupConfig.idleMode(IdleMode.kCoast);
+
         pickupMotor.configure(
                 pickupConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
 
@@ -93,6 +97,8 @@ public class PickupSubsystem extends MwSubsystem<PickupStates, PickupConstants> 
         followerConfig = new SparkFlexConfig();
         followerConfig.secondaryCurrentLimit(CONSTANTS.MOTOR_CURRENT_LIMIT);
         followerConfig.follow(CONSTANTS.PICKUP_ID, CONSTANTS.PICKUP_INVERTED);
+
+        followerConfig.idleMode(IdleMode.kCoast);
 
         followerMotor.configure(
                 followerConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);

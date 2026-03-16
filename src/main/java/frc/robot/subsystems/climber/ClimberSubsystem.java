@@ -74,7 +74,10 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
                 system_state_ = ClimberStates.PROFILE;
                 break;
 
-            case IDLE:
+            case STOWED:
+                system_state_ = ClimberStates.PROFILE;
+            
+                case IDLE:
             default:
                 system_state_ = ClimberStates.IDLE;
                 break;
@@ -105,9 +108,13 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
                 // External command controls target
                 break;
 
-            case IDLE:
-            default:
+            case STOWED:
                 climber_mech_.setTargetPosition(CONSTANTS.STOWED_ANGLE_RAD);
+                break;
+            
+                case IDLE:
+            default:
+                climber_mech_.setTargetDutyCycle(0.0);
                 break;
         }
     }

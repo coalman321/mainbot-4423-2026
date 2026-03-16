@@ -33,6 +33,7 @@ public class JigglerSubsystem extends MwSubsystem<JigglerStates, JigglerConstant
 
     // PROFILE tunables / manual setpoint
     private double profileSetpoint = 0.0;
+    private double jigglerTotalAdjustment = 0.0;
 
     public JigglerSubsystem() {
         super(JigglerStates.IDLE, new JigglerConstants());
@@ -94,6 +95,7 @@ public class JigglerSubsystem extends MwSubsystem<JigglerStates, JigglerConstant
         DogLog.log(getSubsystemKey() + "ControlMotorCurrent", JigglerMotor.getOutputCurrent());
         DogLog.log(getSubsystemKey() + "MotorTemperature", JigglerMotor.getMotorTemperature());
         DogLog.log(getSubsystemKey() + "BussVoltage", JigglerMotor.getBusVoltage());
+        DogLog.log(getSubsystemKey() + "Adjustment", jigglerTotalAdjustment);
     }
 
     public void setTargetDutyCycle(double DC) {
@@ -106,6 +108,20 @@ public class JigglerSubsystem extends MwSubsystem<JigglerStates, JigglerConstant
 
     public void setTargetVoltage(double vel) {
         jigglerControl.setSetpoint(vel, ControlType.kVoltage);
+    }
+
+    public void adjustJigglerSpeedPos() {
+        jigglerTotalAdjustment += CONSTANTS.JIGGLER_ADJUSTMENT;
+        if (jigglerTotalAdjustment > CONSTANTS.JIGGLER_MAX_ADJUSTMENT) {
+            jigglerTotalAdjustment = CONSTANTS.JIGGLER_MAX_ADJUSTMENT;
+        }
+    }
+
+    public void adjustJigglerSpeedNeg() {
+        jigglerTotalAdjustment -= CONSTANTS.JIGGLER_ADJUSTMENT;
+        if (jigglerTotalAdjustment < -0.2) {
+            jigglerTotalAdjustment = -0.2;
+        }
     }
 
     @Override

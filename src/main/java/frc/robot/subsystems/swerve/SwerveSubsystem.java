@@ -91,6 +91,7 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
     private ChassisRequest.RobotCentricFacingAngle robot_centric_rotation_lock_request_;
     private ChassisRequest.ApplyFieldSpeeds field_speeds_request_;
     private ChassisRequest.ApplyChassisSpeeds chassis_speeds_request_;
+    private ChassisRequest.SwerveDriveBrake brake_request_;
 
     // getInstance
     public static SwerveSubsystem getInstance() {
@@ -136,7 +137,7 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
                         .withDriveRequestType(DriveControlMode.OPEN_LOOP)
                         .withSteerRequestType(SteerControlMode.CLOSED_LOOP)
                         .withDeadband(CONSTANTS.MAX_TRANSLATION_RATE * 0.01)
-                        .withRotationalDeadband(CONSTANTS.MAX_ANGULAR_RATE * 0.01)
+                        .withRotationalDeadband(CONSTANTS.MAX_ANGULAR_RATE * 0.001)
                         .withHeadingController(CONSTANTS.HEADING_CONTROLLER)
                         .withXPositiveReference(XPositiveReference.OperatorPerspective);
         choreo_rotation_lock_request_ =
@@ -162,6 +163,7 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
                 new ChassisRequest.ApplyChassisSpeeds()
                         .withDriveRequestType(DriveControlMode.CLOSED_LOOP)
                         .withSteerRequestType(SteerControlMode.CLOSED_LOOP);
+        brake_request_ = new ChassisRequest.SwerveDriveBrake();
 
         TunablePid.create(getSubsystemKey() + "TractorBeam/Gains", tractor_beam_controller_);
         TunablePid.create(
@@ -280,6 +282,7 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
                             SwerveStates.CRAWL_FIELD_CENTRIC_ROTATION_LOCK;
                     case CHASSIS_SPEEDS_ROTATION_LOCK -> SwerveStates.CHASSIS_SPEEDS_ROTATION_LOCK;
                     case TUNING -> SwerveStates.TUNING;
+                    case BRAKE -> SwerveStates.BRAKE;
                     default -> SwerveStates.IDLE;
                 };
     }
@@ -371,6 +374,10 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
             case TUNING:
                 swerve_mech_.setChassisRequest(
                         chassis_speeds_request_.withSpeeds(desired_chassis_speeds_));
+                break;
+            case BRAKE:
+                swerve_mech_.setChassisRequest(brake_request_);
+                desired_chassis_speeds_ = removeOperatorPerspective(controller_inputs);
                 break;
             case IDLE:
             default:

@@ -7,9 +7,11 @@ import dev.doglog.DogLog;
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
+import frc.robot.subsystems.Jiggler.JigglerConstants.JigglerStates;
+import frc.robot.subsystems.Jiggler.JigglerSubsystem;
+import frc.robot.subsystems.Pickup.PickupConstants.PickupStates;
+import frc.robot.subsystems.Pickup.PickupSubsystem;
 import frc.robot.subsystems.climber.ClimberConstants.ClimberStates;
-import frc.robot.subsystems.intake.IntakeConstants.IntakeStates;
-import frc.robot.subsystems.intake.IntakeSubsystem;
 import frc.robot.subsystems.shooter.ShooterConstants.ShooterStates;
 import frc.robot.subsystems.shooter.ShooterSubsystem;
 import java.util.Arrays;
@@ -155,7 +157,8 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
     public void cancelSubsystemOutput() {
         if (system_state_ == ClimberStates.CLIMBING_UP) {
             ShooterSubsystem.getInstance().setWantedState(ShooterStates.IDLE);
-            IntakeSubsystem.getInstance().setWantedState(IntakeStates.IDLE);
+            PickupSubsystem.getInstance().setWantedState(PickupStates.IDLE);
+            JigglerSubsystem.getInstance().setWantedState(JigglerStates.IDLE);
         }
     }
 

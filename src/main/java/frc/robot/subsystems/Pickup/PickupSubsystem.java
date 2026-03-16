@@ -67,7 +67,10 @@ public class PickupSubsystem extends MwSubsystem<PickupStates, PickupConstants> 
          * Configure encoder conversion factors
          * Technically not needed as using integrated encoder and unity gear ratio
          */
-        pickupConfig.encoder.positionConversionFactor(1).velocityConversionFactor(1);
+        pickupConfig
+                .encoder
+                .positionConversionFactor(CONSTANTS.INTAKE_GEAR_RATIO)
+                .velocityConversionFactor(CONSTANTS.INTAKE_GEAR_RATIO);
 
         // Configure closed loop control
         pickupConfig

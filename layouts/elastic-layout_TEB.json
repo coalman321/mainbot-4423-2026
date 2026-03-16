@@ -129,20 +129,6 @@
             },
             "children": [
               {
-                "title": "Seed Field Centric",
-                "x": 0.0,
-                "y": 0.0,
-                "width": 256.0,
-                "height": 128.0,
-                "type": "Command",
-                "properties": {
-                  "topic": "/SmartDashboard/Zero Yaw",
-                  "period": 0.06,
-                  "show_type": false,
-                  "maximize_button_space": false
-                }
-              },
-              {
                 "title": "Yaw",
                 "x": 0.0,
                 "y": 0.0,
@@ -162,6 +148,20 @@
                     "type": "double"
                   },
                   "show_submit_button": false
+                }
+              },
+              {
+                "title": "Zero Yaw",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 256.0,
+                "height": 128.0,
+                "type": "Command",
+                "properties": {
+                  "topic": "/SmartDashboard/Zero Yaw",
+                  "period": 0.06,
+                  "show_type": true,
+                  "maximize_button_space": false
                 }
               }
             ]
@@ -240,7 +240,7 @@
             "x": 0.0,
             "y": 0.0,
             "width": 1024.0,
-            "height": 512.0,
+            "height": 384.0,
             "type": "Field",
             "properties": {
               "topic": "/SmartDashboard/Subsystems/PoseEstimator/Field",
@@ -259,7 +259,7 @@
           {
             "title": "Auto Chooser",
             "x": 0.0,
-            "y": 512.0,
+            "y": 384.0,
             "width": 512.0,
             "height": 128.0,
             "type": "ComboBox Chooser",
@@ -272,12 +272,24 @@
           {
             "title": "FMSInfo",
             "x": 512.0,
-            "y": 512.0,
+            "y": 384.0,
             "width": 512.0,
             "height": 128.0,
             "type": "FMSInfo",
             "properties": {
               "topic": "/FMSInfo",
+              "period": 0.06
+            }
+          },
+          {
+            "title": "Alerts",
+            "x": 384.0,
+            "y": 512.0,
+            "width": 256.0,
+            "height": 384.0,
+            "type": "Alerts",
+            "properties": {
+              "topic": "/SmartDashboard/Alerts",
               "period": 0.06
             }
           }
@@ -350,6 +362,18 @@
               "period": 0.06,
               "data_type": "double[]"
             }
+          },
+          {
+            "title": "Alerts",
+            "x": 512.0,
+            "y": 512.0,
+            "width": 256.0,
+            "height": 384.0,
+            "type": "Alerts",
+            "properties": {
+              "topic": "/SmartDashboard/Alerts",
+              "period": 0.06
+            }
           }
         ]
       }
@@ -361,7 +385,7 @@
           {
             "title": "List Layout",
             "x": 1152.0,
-            "y": 512.0,
+            "y": 640.0,
             "width": 256.0,
             "height": 256.0,
             "type": "List Layout",
@@ -413,20 +437,6 @@
             },
             "children": [
               {
-                "title": "Seed Field Centric",
-                "x": 1408.0,
-                "y": 128.0,
-                "width": 256.0,
-                "height": 128.0,
-                "type": "Command",
-                "properties": {
-                  "topic": "/SmartDashboard/Zero Yaw",
-                  "period": 0.06,
-                  "show_type": false,
-                  "maximize_button_space": false
-                }
-              },
-              {
                 "title": "Yaw",
                 "x": 0.0,
                 "y": 0.0,
@@ -445,6 +455,20 @@
                     "schema_name": "Pose2d",
                     "type": "double"
                   }
+                }
+              },
+              {
+                "title": "Zero Yaw",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 256.0,
+                "height": 128.0,
+                "type": "Command",
+                "properties": {
+                  "topic": "/SmartDashboard/Zero Yaw",
+                  "period": 0.06,
+                  "show_type": true,
+                  "maximize_button_space": false
                 }
               }
             ]
@@ -506,23 +530,6 @@
             }
           },
           {
-            "title": "Auto Shoot Active",
-            "x": 1152.0,
-            "y": 128.0,
-            "width": 256.0,
-            "height": 128.0,
-            "type": "Boolean Box",
-            "properties": {
-              "topic": "/Robot/Subsystem/Shooter/autoShoot",
-              "period": 0.06,
-              "data_type": "boolean",
-              "true_color": 4283215696,
-              "false_color": 4294198070,
-              "true_icon": "None",
-              "false_icon": "None"
-            }
-          },
-          {
             "title": "Distance To Hub",
             "x": 512.0,
             "y": 512.0,
@@ -538,7 +545,7 @@
           {
             "title": "Can Shoot",
             "x": 1152.0,
-            "y": 256.0,
+            "y": 128.0,
             "width": 256.0,
             "height": 128.0,
             "type": "Boolean Box",
@@ -550,6 +557,18 @@
               "false_color": 4294198070,
               "true_icon": "None",
               "false_icon": "None"
+            }
+          },
+          {
+            "title": "Alerts",
+            "x": 1152.0,
+            "y": 256.0,
+            "width": 256.0,
+            "height": 384.0,
+            "type": "Alerts",
+            "properties": {
+              "topic": "/SmartDashboard/Alerts",
+              "period": 0.06
             }
           }
         ]
@@ -1137,6 +1156,18 @@
               "data_type": "double",
               "show_submit_button": false
             }
+          },
+          {
+            "title": "Alerts",
+            "x": 256.0,
+            "y": 512.0,
+            "width": 256.0,
+            "height": 384.0,
+            "type": "Alerts",
+            "properties": {
+              "topic": "/SmartDashboard/Alerts",
+              "period": 0.06
+            }
           }
         ]
       }
@@ -1147,7 +1178,7 @@
         "layouts": [
           {
             "title": "Climber Data",
-            "x": 1152.0,
+            "x": 1024.0,
             "y": 0.0,
             "width": 256.0,
             "height": 512.0,
@@ -1376,8 +1407,8 @@
           },
           {
             "title": "Climber Overrides",
-            "x": 1408.0,
-            "y": 0.0,
+            "x": 1024.0,
+            "y": 512.0,
             "width": 256.0,
             "height": 384.0,
             "type": "List Layout",
@@ -1597,7 +1628,7 @@
           },
           {
             "title": "Climber Gains",
-            "x": 896.0,
+            "x": 768.0,
             "y": 0.0,
             "width": 256.0,
             "height": 384.0,
@@ -1698,7 +1729,7 @@
             "title": "Pickup Velocity",
             "x": 0.0,
             "y": 384.0,
-            "width": 384.0,
+            "width": 256.0,
             "height": 256.0,
             "type": "Graph",
             "properties": {
@@ -1714,7 +1745,7 @@
           },
           {
             "title": "Pickup Control Output",
-            "x": 384.0,
+            "x": 256.0,
             "y": 384.0,
             "width": 256.0,
             "height": 256.0,
@@ -1746,7 +1777,7 @@
           },
           {
             "title": "Climber Angle",
-            "x": 896.0,
+            "x": 512.0,
             "y": 384.0,
             "width": 256.0,
             "height": 256.0,
@@ -1764,7 +1795,7 @@
           },
           {
             "title": "Climber Current",
-            "x": 1408.0,
+            "x": 768.0,
             "y": 384.0,
             "width": 256.0,
             "height": 256.0,
@@ -1774,7 +1805,7 @@
               "period": 0.033,
               "data_type": "double",
               "time_displayed": 5.0,
-              "min_value": -10.0,
+              "min_value": -50.0,
               "max_value": 50.0,
               "color": 4278238420,
               "line_width": 2.0
@@ -1789,8 +1820,8 @@
         "layouts": [
           {
             "title": "Metadata",
-            "x": 1280.0,
-            "y": 0.0,
+            "x": 1024.0,
+            "y": 384.0,
             "width": 384.0,
             "height": 512.0,
             "type": "List Layout",
@@ -2430,6 +2461,82 @@
                 }
               }
             ]
+          },
+          {
+            "title": "Jiggler Data",
+            "x": 256.0,
+            "y": 512.0,
+            "width": 256.0,
+            "height": 384.0,
+            "type": "List Layout",
+            "properties": {
+              "label_position": "TOP"
+            },
+            "children": [
+              {
+                "title": "State",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Robot/Subsystem/Jiggler/State",
+                  "period": 0.06,
+                  "data_type": "enum",
+                  "struct_meta": {
+                    "path": [
+                      "variant"
+                    ],
+                    "schema_name": "JigglerStates",
+                    "type": "enum"
+                  },
+                  "show_submit_button": false
+                }
+              },
+              {
+                "title": "ControlMotorCurrent",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Robot/Subsystem/Jiggler/ControlMotorCurrent",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": false
+                }
+              },
+              {
+                "title": "MotorTemperature",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Robot/Subsystem/Jiggler/MotorTemperature",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": false
+                }
+              },
+              {
+                "title": "Velocity",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Robot/Subsystem/Jiggler/Velocity",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": false
+                }
+              }
+            ]
           }
         ],
         "containers": [
@@ -2450,7 +2557,7 @@
           {
             "title": "bus_voltage",
             "x": 256.0,
-            "y": 512.0,
+            "y": 384.0,
             "width": 256.0,
             "height": 128.0,
             "type": "Text Display",
@@ -2459,6 +2566,18 @@
               "period": 0.06,
               "data_type": "double",
               "show_submit_button": false
+            }
+          },
+          {
+            "title": "Alerts",
+            "x": 512.0,
+            "y": 384.0,
+            "width": 256.0,
+            "height": 384.0,
+            "type": "Alerts",
+            "properties": {
+              "topic": "/SmartDashboard/Alerts",
+              "period": 0.06
             }
           }
         ]
@@ -2470,7 +2589,7 @@
         "layouts": [
           {
             "title": "Encoder Values",
-            "x": 1408.0,
+            "x": 768.0,
             "y": 0.0,
             "width": 256.0,
             "height": 256.0,
@@ -2536,13 +2655,68 @@
                 }
               }
             ]
+          },
+          {
+            "title": "Rotation Lock Gains",
+            "x": 1280.0,
+            "y": 0.0,
+            "width": 128.0,
+            "height": 384.0,
+            "type": "List Layout",
+            "properties": {
+              "label_position": "TOP"
+            },
+            "children": [
+              {
+                "title": "kD",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Tunable/Subsystem/Swerve/RotationLock/Gains/kD",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": true
+                }
+              },
+              {
+                "title": "kI",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Tunable/Subsystem/Swerve/RotationLock/Gains/kI",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": true
+                }
+              },
+              {
+                "title": "kP",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Tunable/Subsystem/Swerve/RotationLock/Gains/kP",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": true
+                }
+              }
+            ]
           }
         ],
         "containers": [
           {
             "title": "Heading Pose Controller",
             "x": 512.0,
-            "y": 512.0,
+            "y": 256.0,
             "width": 256.0,
             "height": 384.0,
             "type": "PIDController",
@@ -2553,8 +2727,8 @@
           },
           {
             "title": "Heading Traj Controller",
-            "x": 1280.0,
-            "y": 512.0,
+            "x": 1024.0,
+            "y": 0.0,
             "width": 256.0,
             "height": 384.0,
             "type": "PIDController",
@@ -2578,7 +2752,7 @@
           {
             "title": "Y Traj Controller",
             "x": 1024.0,
-            "y": 512.0,
+            "y": 384.0,
             "width": 256.0,
             "height": 384.0,
             "type": "PIDController",
@@ -2590,7 +2764,7 @@
           {
             "title": "Y Pose Controller",
             "x": 256.0,
-            "y": 512.0,
+            "y": 384.0,
             "width": 256.0,
             "height": 384.0,
             "type": "PIDController",
@@ -2602,7 +2776,7 @@
           {
             "title": "X Traj Controller",
             "x": 768.0,
-            "y": 512.0,
+            "y": 256.0,
             "width": 256.0,
             "height": 384.0,
             "type": "PIDController",
@@ -2613,10 +2787,10 @@
           },
           {
             "title": "Field",
-            "x": 640.0,
+            "x": 256.0,
             "y": 0.0,
-            "width": 768.0,
-            "height": 512.0,
+            "width": 512.0,
+            "height": 256.0,
             "type": "Field",
             "properties": {
               "topic": "/SmartDashboard/Subsystems/PoseEstimator/Field",
@@ -2647,24 +2821,10 @@
             }
           },
           {
-            "title": "Seed Field Centric",
-            "x": 0.0,
-            "y": 256.0,
-            "width": 256.0,
-            "height": 128.0,
-            "type": "Command",
-            "properties": {
-              "topic": "/SmartDashboard/Commands/Seed Field Centric",
-              "period": 0.06,
-              "show_type": false,
-              "maximize_button_space": false
-            }
-          },
-          {
             "title": "Robot Location",
             "x": 256.0,
-            "y": 384.0,
-            "width": 384.0,
+            "y": 256.0,
+            "width": 256.0,
             "height": 128.0,
             "type": "Large Text Display",
             "properties": {
@@ -2675,9 +2835,9 @@
           },
           {
             "title": "YawPositionDeg",
-            "x": 384.0,
+            "x": 128.0,
             "y": 0.0,
-            "width": 256.0,
+            "width": 128.0,
             "height": 128.0,
             "type": "Large Text Display",
             "properties": {
@@ -2690,7 +2850,7 @@
             "title": "Request Type",
             "x": 0.0,
             "y": 128.0,
-            "width": 384.0,
+            "width": 128.0,
             "height": 128.0,
             "type": "Large Text Display",
             "properties": {
@@ -2701,9 +2861,9 @@
           },
           {
             "title": "Driver Perspective",
-            "x": 384.0,
+            "x": 128.0,
             "y": 128.0,
-            "width": 256.0,
+            "width": 128.0,
             "height": 128.0,
             "type": "Large Text Display",
             "properties": {
@@ -2721,8 +2881,8 @@
           },
           {
             "title": "Swerve Drive",
-            "x": 1408.0,
-            "y": 256.0,
+            "x": 512.0,
+            "y": 640.0,
             "width": 256.0,
             "height": 256.0,
             "type": "SwerveDrive",
@@ -2737,7 +2897,7 @@
             "title": "variant",
             "x": 0.0,
             "y": 0.0,
-            "width": 384.0,
+            "width": 128.0,
             "height": 128.0,
             "type": "Text Display",
             "properties": {
@@ -2752,6 +2912,20 @@
                 "type": "enum"
               },
               "show_submit_button": false
+            }
+          },
+          {
+            "title": "Zero Yaw",
+            "x": 0.0,
+            "y": 256.0,
+            "width": 256.0,
+            "height": 128.0,
+            "type": "Command",
+            "properties": {
+              "topic": "/SmartDashboard/Zero Yaw",
+              "period": 0.06,
+              "show_type": true,
+              "maximize_button_space": false
             }
           }
         ]

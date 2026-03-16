@@ -25,4 +25,12 @@ public class JigglerCommands {
                 () -> JigglerSubsystem.getInstance().setWantedState(JigglerStates.FORWARD),
                 () -> JigglerSubsystem.getInstance().setWantedState(JigglerStates.IDLE));
     }
+
+    public static Command adjustJigglerPos() {
+        return Commands.runOnce(() -> JigglerSubsystem.getInstance().adjustJigglerSpeedPos());
+    }
+
+    public static Command adjustJigglerNeg() {
+        return Commands.runOnce(() -> JigglerSubsystem.getInstance().adjustJigglerSpeedNeg());
+    }
 }

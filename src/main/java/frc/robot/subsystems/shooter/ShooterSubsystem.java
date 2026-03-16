@@ -207,6 +207,8 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                         .getFieldPose()
                         .getTranslation()
                         .getDistance(hubTarget.toTranslation2d()));
+        DogLog.log(getSubsystemKey() + "AdjustmentAngle", headingAngleTotalAdj);
+        DogLog.log(getSubsystemKey() + "AdjustmentSpeed", shootingSpeedTotalAdj);
     }
 
     // adds positive adjsutment to shooter target angle

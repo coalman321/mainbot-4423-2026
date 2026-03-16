@@ -51,11 +51,14 @@ public abstract class OI {
         // Operator Controls
         operator_controller_.povDown().whileTrue(ShooterCommands.AdjustSpeedNeg());
         operator_controller_.povUp().whileTrue(ShooterCommands.AdjustSpeedPos());
-        operator_controller_.povLeft().onTrue(ShooterCommands.AdjustAngleNeg());
-        operator_controller_.povRight().onTrue(ShooterCommands.AdjustAnglePos());
+        operator_controller_.povLeft().onTrue(ShooterCommands.AdjustAnglePos());
+        operator_controller_.povRight().onTrue(ShooterCommands.AdjustAngleNeg());
         operator_controller_.x().toggleOnTrue(ClimberCommands.toggleClimb());
         operator_controller_.start().onTrue(ClimberCommands.stowClimber());
-        operator_controller_.rightBumper().toggleOnTrue(JigglerCommands.setStatePickup());
+        operator_controller_.rightBumper().toggleOnTrue(JigglerCommands.setPickupStatesPickup());
+        operator_controller_.a().onTrue(JigglerCommands.adjustJigglerNeg());
+        operator_controller_.y().onTrue(JigglerCommands.adjustJigglerPos());
+        operator_controller_.b().toggleOnTrue(ShooterCommands.toggleBrakeMode());
 
         SmartDashboard.putData(
                 "Set Wheel Offsets",

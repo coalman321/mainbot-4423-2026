@@ -40,9 +40,9 @@ public record ChoreoTraj(
             new ChoreoTraj(
                     "DepotScoreClimb1",
                     OptionalInt.empty(),
-                    11.93565,
+                    1.60482,
                     new Pose2d(1.633, 5.159, Rotation2d.fromRadians(2.874)),
-                    new Pose2d(1.35, 4, Rotation2d.fromRadians(-0.077)));
+                    new Pose2d(1.526, 4.137, Rotation2d.fromRadians(3.142)));
     public static final ChoreoTraj DepotScoreClimb2 =
             new ChoreoTraj(
                     "DepotScoreClimb2",
@@ -68,9 +68,9 @@ public record ChoreoTraj(
             new ChoreoTraj(
                     "LeftScoreMiddle",
                     OptionalInt.empty(),
-                    2.1076,
+                    2.04698,
                     new Pose2d(2.292, 5.365, Rotation2d.fromRadians(-0.606)),
-                    new Pose2d(7.803, 6.237, Rotation2d.fromRadians(1.582)));
+                    new Pose2d(7.925, 6.949, Rotation2d.fromRadians(-1.593)));
     public static final ChoreoTraj LeftScoreOutpost =
             new ChoreoTraj(
                     "LeftScoreOutpost",
@@ -89,16 +89,16 @@ public record ChoreoTraj(
             new ChoreoTraj(
                     "MiddleScoreDepot",
                     OptionalInt.empty(),
-                    1.22299,
+                    2.00594,
                     new Pose2d(2.271, 3.985, Rotation2d.fromRadians(0)),
-                    new Pose2d(0.455, 6.195, Rotation2d.fromRadians(0)));
+                    new Pose2d(0.579, 5.974, Rotation2d.fromRadians(3.142)));
     public static final ChoreoTraj MiddleScoreOutpost =
             new ChoreoTraj(
                     "MiddleScoreOutpost",
                     OptionalInt.empty(),
-                    1.42317,
+                    1.38602,
                     new Pose2d(2.271, 3.985, Rotation2d.fromRadians(0)),
-                    new Pose2d(0.224, 0.8, Rotation2d.fromRadians(3.142)));
+                    new Pose2d(0.636, 0.637, Rotation2d.fromRadians(3.142)));
     public static final ChoreoTraj MiddleShoot1 =
             new ChoreoTraj(
                     "MiddleShoot1",
@@ -110,23 +110,23 @@ public record ChoreoTraj(
             new ChoreoTraj(
                     "MiddleShoot2",
                     OptionalInt.empty(),
-                    1.02962,
+                    0.92516,
                     new Pose2d(7.764, 5.652, Rotation2d.fromRadians(-1.571)),
                     new Pose2d(7.775, 3.186, Rotation2d.fromRadians(3.111)));
     public static final ChoreoTraj MiddleShoot2Climb =
             new ChoreoTraj(
                     "MiddleShoot2Climb",
                     OptionalInt.empty(),
-                    1.92282,
+                    2.12713,
                     new Pose2d(7.803, 3.08, Rotation2d.fromRadians(-1.571)),
-                    new Pose2d(1.418, 3.445, Rotation2d.fromRadians(0)));
+                    new Pose2d(1.532, 3.357, Rotation2d.fromRadians(3.142)));
     public static final ChoreoTraj OutpostClimb =
             new ChoreoTraj(
                     "OutpostClimb",
                     OptionalInt.empty(),
-                    1.39551,
+                    1.46736,
                     new Pose2d(0.499, 0.627, Rotation2d.fromRadians(3.142)),
-                    new Pose2d(1.396, 3.75, Rotation2d.fromRadians(0.588)));
+                    new Pose2d(1.641, 3.277, Rotation2d.fromRadians(3.142)));
     public static final ChoreoTraj OutpostScore =
             new ChoreoTraj(
                     "OutpostScore",
@@ -138,23 +138,23 @@ public record ChoreoTraj(
             new ChoreoTraj(
                     "OutpostScoreClimb",
                     OptionalInt.empty(),
-                    1.50611,
+                    1.66653,
                     new Pose2d(1.488, 1.842, Rotation2d.fromRadians(0.598)),
-                    new Pose2d(1.498, 3.29, Rotation2d.fromRadians(0)));
+                    new Pose2d(1.498, 3.29, Rotation2d.fromRadians(3.142)));
     public static final ChoreoTraj OutpostScoreClimb2 =
             new ChoreoTraj(
                     "OutpostScoreClimb2",
                     OptionalInt.empty(),
-                    1.83548,
+                    1.63642,
                     new Pose2d(1.488, 1.842, Rotation2d.fromRadians(0.598)),
-                    new Pose2d(1.362, 3.59, Rotation2d.fromRadians(-0.088)));
+                    new Pose2d(1.497, 3.363, Rotation2d.fromRadians(3.142)));
     public static final ChoreoTraj OutpostScoreDepot =
             new ChoreoTraj(
                     "OutpostScoreDepot",
                     OptionalInt.empty(),
-                    2.07513,
+                    2.00955,
                     new Pose2d(1.488, 1.842, Rotation2d.fromRadians(0.598)),
-                    new Pose2d(0.319, 5.964, Rotation2d.fromRadians(3.138)));
+                    new Pose2d(0.608, 5.902, Rotation2d.fromRadians(3.138)));
     public static final ChoreoTraj RightScore =
             new ChoreoTraj(
                     "RightScore",
@@ -176,6 +176,27 @@ public record ChoreoTraj(
                     1.04657,
                     new Pose2d(2.292, 2.707, Rotation2d.fromRadians(0.464)),
                     new Pose2d(0.613, 0.685, Rotation2d.fromRadians(3.142)));
+    public static final ChoreoTraj MiddlePickupLeftRight =
+            new ChoreoTraj(
+                    "MiddlePickupLeftRight",
+                    OptionalInt.empty(),
+                    1.35176,
+                    new Pose2d(7.925, 6.949, Rotation2d.fromRadians(-1.593)),
+                    new Pose2d(7.781, 2.317, Rotation2d.fromRadians(-1.571)));
+    public static final ChoreoTraj PickupLeftRightScore =
+            new ChoreoTraj(
+                    "PickupLeftRightScore",
+                    OptionalInt.empty(),
+                    1.76553,
+                    new Pose2d(7.781, 2.317, Rotation2d.fromRadians(-1.571)),
+                    new Pose2d(2.426, 2.507, Rotation2d.fromRadians(-2.407)));
+    public static final ChoreoTraj LeftRightScoreClimb =
+            new ChoreoTraj(
+                    "LeftRightScoreClimb",
+                    OptionalInt.empty(),
+                    0.955,
+                    new Pose2d(2.426, 2.507, Rotation2d.fromRadians(-2.407)),
+                    new Pose2d(1.521, 3.29, Rotation2d.fromRadians(3.142)));
 
     /**
      * A map between trajectory names and their corresponding data. This allows for trajectory data
@@ -204,7 +225,10 @@ public record ChoreoTraj(
                     Map.entry("OutpostScoreDepot", OutpostScoreDepot),
                     Map.entry("RightScore", RightScore),
                     Map.entry("RightScoreDepot", RightScoreDepot),
-                    Map.entry("RightScoreOutpost", RightScoreOutpost));
+                    Map.entry("RightScoreOutpost", RightScoreOutpost),
+                    Map.entry("MiddlePickupLeftRight", MiddlePickupLeftRight),
+                    Map.entry("PickupLeftRightScore", PickupLeftRightScore),
+                    Map.entry("LeftRightScoreClimb", LeftRightScoreClimb));
 
     /**
      * Looks up the ChoreoTraj segment of the given overall ChoreoTraj. WARNING: will raise an

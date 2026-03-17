@@ -92,8 +92,8 @@ public class ShooterConstants extends MwConstants {
 
     public final SlotConfigs INDEXER_VELOCITY_GAINS =
             new SlotConfigs()
-                    .withKP(0.5)
-                    .withKI(0.0)
+                    .withKP(1.0)
+                    .withKI(3.0)
                     .withKD(0.0)
                     .withKS(0.3405)
                     .withKV(0.1116)

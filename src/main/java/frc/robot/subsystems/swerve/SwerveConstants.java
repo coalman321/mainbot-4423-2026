@@ -46,6 +46,8 @@ public class SwerveConstants extends MwConstants {
         CRAWL_FIELD_CENTRIC_ROTATION_LOCK,
         /** Manual tuning mode for testing chassis speeds. */
         TUNING,
+        /** Brake mode locking the wheels in an x pattern */
+        BRAKE,
         /** Idle state with no movement commands. */
         IDLE
     }
@@ -89,7 +91,7 @@ public class SwerveConstants extends MwConstants {
 
     public final double DRIVE_INERTIA = 0.025; // kg*m^2, inertia of the drive motor
     public final double STEER_INERTIA = 0.004; // kg*m^2, inertia of the steer motor
-    public final double DRIVE_FRICTION_VOLTAGE = 0.2;
+    public final double DRIVE_FRICTION_VOLTAGE = 0.6;
     public final double STEER_FRICTION_VOLTAGE = 0.2;
 
     public final double SLIP_CURRENT_AMPS = getDoubleConstant("com", "slip_current");
@@ -106,7 +108,8 @@ public class SwerveConstants extends MwConstants {
     public final double MAX_TRANSLATION_RATE = getDoubleConstant("com", "max_translation_rate");
     public final double MAX_ANGULAR_RATE = getDoubleConstant("com", "max_angular_rate");
     public final double MAX_CRAWL_RATE = 0.5;
-    public final PhoenixPIDController HEADING_CONTROLLER = new PhoenixPIDController(7.3, 0.0, 0.07);
+    public final PhoenixPIDController HEADING_CONTROLLER =
+            new PhoenixPIDController(4.0, 10.0, 0.07);
 
     // =============================================================================
     // CHOREO PATH FOLLOWING CONSTANTS
@@ -123,8 +126,8 @@ public class SwerveConstants extends MwConstants {
     public final double CHOREO_TRANSLATION_CONTROLLER_KP = 7.0;
     public final double CHOREO_TRANSLATION_CONTROLLER_KI = 0.0;
     public final double CHOREO_TRANSLATION_CONTROLLER_KD = 0.0;
-    public final double CHOREO_THETA_CONTROLLER_KP = 7.3;
-    public final double CHOREO_THETA_CONTROLLER_KI = 0.0;
+    public final double CHOREO_THETA_CONTROLLER_KP = 4.0;
+    public final double CHOREO_THETA_CONTROLLER_KI = 10.0;
     public final double CHOREO_THETA_CONTROLLER_KD = 0.07;
     public final double CHOREO_VELOCITY_ERROR_MARGIN = 0.2;
 

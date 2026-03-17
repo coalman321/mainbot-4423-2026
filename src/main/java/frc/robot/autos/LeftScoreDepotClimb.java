@@ -45,7 +45,9 @@ public class LeftScoreDepotClimb extends Auto {
 
                 // scores after pullout
                 Commands.runOnce(
-                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.AUTO_SHOOT)),
+                        () ->
+                                ShooterSubsystem.getInstance()
+                                        .setWantedState(ShooterStates.AUTO_SHOOT)),
                 // scores after pullout
                 new WaitCommand(2),
                 Commands.runOnce(
@@ -86,7 +88,9 @@ public class LeftScoreDepotClimb extends Auto {
 
                 // scores in outpost scoring
                 Commands.runOnce(
-                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.AUTO_SHOOT)),
+                        () ->
+                                ShooterSubsystem.getInstance()
+                                        .setWantedState(ShooterStates.AUTO_SHOOT)),
                 new WaitCommand(3),
                 Commands.runOnce(
                         () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP)),

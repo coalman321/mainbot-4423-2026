@@ -950,20 +950,6 @@
             },
             "children": [
               {
-                "title": "FW DC SetPoint",
-                "x": 0.0,
-                "y": 0.0,
-                "width": 128.0,
-                "height": 128.0,
-                "type": "Text Display",
-                "properties": {
-                  "topic": "/Tunable/Subsystem/Shooter/FxFlywheel/DutyCycle/Setpoint",
-                  "period": 0.06,
-                  "data_type": "double",
-                  "show_submit_button": true
-                }
-              },
-              {
                 "title": "FW DC Setpoint",
                 "x": 0.0,
                 "y": 0.0,
@@ -972,6 +958,20 @@
                 "type": "Text Display",
                 "properties": {
                   "topic": "/Tunable/Subsystem/Shooter/Flywheel/DutyCycle/Setpoint",
+                  "period": 0.06,
+                  "data_type": "double",
+                  "show_submit_button": true
+                }
+              },
+              {
+                "title": "FW Vel Setpoint",
+                "x": 0.0,
+                "y": 0.0,
+                "width": 128.0,
+                "height": 128.0,
+                "type": "Text Display",
+                "properties": {
+                  "topic": "/Tunable/Subsystem/Shooter/Flywheel/VelocityGains/Setpoint",
                   "period": 0.06,
                   "data_type": "double",
                   "show_submit_button": true

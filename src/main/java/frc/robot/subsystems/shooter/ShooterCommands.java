@@ -3,6 +3,8 @@ package frc.robot.subsystems.shooter;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import frc.robot.subsystems.shooter.ShooterConstants.ShooterStates;
+import frc.robot.subsystems.swerve.SwerveConstants.SwerveStates;
+import frc.robot.subsystems.swerve.SwerveSubsystem;
 
 public class ShooterCommands {
 
@@ -58,5 +60,11 @@ public class ShooterCommands {
         return Commands.startEnd(
                 () -> ShooterSubsystem.getInstance().toggleFieldCentricRotationLock(),
                 () -> ShooterSubsystem.getInstance().toggleFieldCentric());
+    }
+
+    public static Command toggleBrakeMode() {
+        return Commands.startEnd(
+                () -> SwerveSubsystem.getInstance().setWantedState(SwerveStates.BRAKE),
+                () -> SwerveSubsystem.getInstance().setWantedState(SwerveStates.FIELD_CENTRIC));
     }
 }

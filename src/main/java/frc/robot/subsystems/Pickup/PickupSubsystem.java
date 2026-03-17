@@ -10,6 +10,7 @@ import com.revrobotics.spark.FeedbackSensor;
 import com.revrobotics.spark.SparkBase.ControlType;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkFlex;
+import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 import com.revrobotics.spark.config.SparkFlexConfig;
 import dev.doglog.DogLog;
 import frc.robot.subsystems.Pickup.PickupConstants.PickupStates;
@@ -67,7 +68,10 @@ public class PickupSubsystem extends MwSubsystem<PickupStates, PickupConstants> 
          * Configure encoder conversion factors
          * Technically not needed as using integrated encoder and unity gear ratio
          */
-        pickupConfig.encoder.positionConversionFactor(1).velocityConversionFactor(1);
+        pickupConfig
+                .encoder
+                .positionConversionFactor(CONSTANTS.INTAKE_GEAR_RATIO)
+                .velocityConversionFactor(CONSTANTS.INTAKE_GEAR_RATIO);
 
         // Configure closed loop control
         pickupConfig
@@ -78,6 +82,8 @@ public class PickupSubsystem extends MwSubsystem<PickupStates, PickupConstants> 
                 .d(VelKd_, ClosedLoopSlot.kSlot1);
 
         pickupConfig.inverted(CONSTANTS.PICKUP_INVERTED);
+
+        pickupConfig.idleMode(IdleMode.kCoast);
 
         pickupMotor.configure(
                 pickupConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
@@ -90,6 +96,8 @@ public class PickupSubsystem extends MwSubsystem<PickupStates, PickupConstants> 
         followerConfig = new SparkFlexConfig();
         followerConfig.secondaryCurrentLimit(CONSTANTS.MOTOR_CURRENT_LIMIT);
         followerConfig.follow(CONSTANTS.PICKUP_ID, CONSTANTS.PICKUP_INVERTED);
+
+        followerConfig.idleMode(IdleMode.kCoast);
 
         followerMotor.configure(
                 followerConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);

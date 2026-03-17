@@ -13,6 +13,7 @@ import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
+import frc.robot.subsystems.Jiggler.JigglerCommands;
 import frc.robot.subsystems.Pickup.PickupCommands;
 import frc.robot.subsystems.climber.ClimberCommands;
 import frc.robot.subsystems.climber.ClimberSubsystem;
@@ -45,17 +46,19 @@ public abstract class OI {
         driver_controller_.a().toggleOnTrue(PickupCommands.setPickupStatesPickup());
         driver_controller_.start().onTrue(ShooterCommands.setManualMode());
         driver_controller_.leftTrigger().whileTrue(ShooterCommands.toggleRotationLock());
+        driver_controller_.rightBumper().whileTrue(PickupCommands.setPickupStatesReverse());
 
         // Operator Controls
         operator_controller_.povDown().whileTrue(ShooterCommands.AdjustSpeedNeg());
         operator_controller_.povUp().whileTrue(ShooterCommands.AdjustSpeedPos());
-        operator_controller_.povLeft().onTrue(ShooterCommands.AdjustAngleNeg());
-        operator_controller_.povRight().onTrue(ShooterCommands.AdjustAnglePos());
-        operator_controller_
-                .x()
-                .toggleOnTrue(
-                        ClimberCommands.toggleClimb()
-                                .onlyIf(ClimberSubsystem.getInstance()::isClimberReady));
+        operator_controller_.povLeft().onTrue(ShooterCommands.AdjustAnglePos());
+        operator_controller_.povRight().onTrue(ShooterCommands.AdjustAngleNeg());
+        operator_controller_.x().toggleOnTrue(ClimberCommands.toggleClimb());
+        operator_controller_.start().onTrue(ClimberCommands.stowClimber());
+        operator_controller_.rightBumper().toggleOnTrue(JigglerCommands.setPickupStatesPickup());
+        operator_controller_.a().onTrue(JigglerCommands.adjustJigglerNeg());
+        operator_controller_.y().onTrue(JigglerCommands.adjustJigglerPos());
+        operator_controller_.b().toggleOnTrue(ShooterCommands.toggleBrakeMode());
 
         SmartDashboard.putData(
                 "Set Wheel Offsets",

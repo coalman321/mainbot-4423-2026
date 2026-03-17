@@ -38,14 +38,16 @@ public abstract class OI {
 
         // Driver Controls
         driver_controller_.rightStick().onTrue(SwerveSubsystem.getInstance().toggleFieldCentric());
+        
         driver_controller_.rightTrigger().whileTrue(ShooterCommands.Shoot());
         driver_controller_.leftBumper().whileTrue(ShooterCommands.releaseBalls());
         driver_controller_.y().onTrue(ShooterCommands.ReduceSpeed());
         driver_controller_.b().onTrue(ShooterCommands.shooterIdle());
-        driver_controller_.leftBumper().onTrue(PickupCommands.setPickupStatesReverse());
-        driver_controller_.a().toggleOnTrue(PickupCommands.setPickupStatesPickup());
         driver_controller_.start().onTrue(ShooterCommands.setManualMode());
         driver_controller_.leftTrigger().whileTrue(ShooterCommands.toggleRotationLock());
+
+        driver_controller_.leftBumper().onTrue(PickupCommands.setPickupStatesReverse());
+        driver_controller_.a().toggleOnTrue(PickupCommands.setPickupStatesPickup());
         driver_controller_.rightBumper().whileTrue(PickupCommands.setPickupStatesReverse());
 
         // Operator Controls
@@ -53,12 +55,17 @@ public abstract class OI {
         operator_controller_.povUp().whileTrue(ShooterCommands.AdjustSpeedPos());
         operator_controller_.povLeft().onTrue(ShooterCommands.AdjustAnglePos());
         operator_controller_.povRight().onTrue(ShooterCommands.AdjustAngleNeg());
+        operator_controller_.b().toggleOnTrue(ShooterCommands.toggleBrakeMode());
+        
         operator_controller_.x().toggleOnTrue(ClimberCommands.toggleClimb());
         operator_controller_.start().onTrue(ClimberCommands.stowClimber());
+        operator_controller_.rightTrigger().toggleOnTrue(ClimberCommands.adjClimberPos());
+        operator_controller_.leftTrigger().toggleOnTrue(ClimberCommands.adjClimberNeg());
+
         operator_controller_.rightBumper().toggleOnTrue(JigglerCommands.setPickupStatesPickup());
         operator_controller_.a().onTrue(JigglerCommands.adjustJigglerNeg());
         operator_controller_.y().onTrue(JigglerCommands.adjustJigglerPos());
-        operator_controller_.b().toggleOnTrue(ShooterCommands.toggleBrakeMode());
+        
 
         SmartDashboard.putData(
                 "Set Wheel Offsets",

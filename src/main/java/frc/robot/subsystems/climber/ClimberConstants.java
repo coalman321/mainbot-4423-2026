@@ -16,6 +16,8 @@ public class ClimberConstants extends MwConstants {
         READY,
         CLIMBING_UP,
         STOWED,
+        ADJUST_POS,
+        ADJUST_NEG,
         IDLE,
         PROFILE
     }
@@ -28,7 +30,7 @@ public class ClimberConstants extends MwConstants {
     public final double ARM_LENGTH_METERS = Units.inchesToMeters(5.895);
     public final double ARM_MASS_KG = Units.lbsToKilograms(115.0);
     public final double MIN_ANGLE_RAD = Units.degreesToRadians(-60.0);
-    public final double MAX_ANGLE_RAD = Units.degreesToRadians(103.0);
+    public final double MAX_ANGLE_RAD = Units.degreesToRadians(120.0);
 
     public final MotorConfig CLIMBER_MOTOR_CONFIG = new MotorConfig();
 
@@ -40,8 +42,12 @@ public class ClimberConstants extends MwConstants {
     public final double CLIMBER_VOLTAGE_FF = 0.0;
 
     // Climber tolerances
-    public final double READY_TOLERANCE_RAD = Units.degreesToRadians(2.0);
+    public final double READY_TOLERANCE_RAD = Units.degreesToRadians(1.0);
     public final double CLIMB_TOLERANCE_RAD = Units.degreesToRadians(2.0);
+
+    // Climber adjustments 
+    public final double CLIMBER_ADJUST_POS_DC = 0.3;
+    public final double CLIMBER_ADJUST_NEG_DC = -0.3;
 
     public final SlotConfigs CLIMBER_POSITION_GAINS =
             new SlotConfigs()

@@ -35,15 +35,14 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
     private ClimberSubsystem() {
         super(ClimberStates.IDLE, new ClimberConstants());
 
-        climber_mech_ =
-                new ArmMech(
-                        getSubsystemKey(),
-                        List.of(CONSTANTS.CLIMBER_MOTOR_CONFIG),
-                        CONSTANTS.CLIMBER_GEAR_RATIO,
-                        CONSTANTS.ARM_LENGTH_METERS,
-                        CONSTANTS.ARM_MASS_KG,
-                        CONSTANTS.MIN_ANGLE_RAD,
-                        CONSTANTS.MAX_ANGLE_RAD);
+        climber_mech_ = new ArmMech(
+                getSubsystemKey(),
+                List.of(CONSTANTS.CLIMBER_MOTOR_CONFIG),
+                CONSTANTS.CLIMBER_GEAR_RATIO,
+                CONSTANTS.ARM_LENGTH_METERS,
+                CONSTANTS.ARM_MASS_KG,
+                CONSTANTS.MIN_ANGLE_RAD,
+                CONSTANTS.MAX_ANGLE_RAD);
 
         DogLog.tunable(
                 getSubsystemKey() + "Climber/FeedForward",
@@ -59,7 +58,11 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
     public void handleStateTransition(ClimberStates wanted) {
         switch (wanted) {
             case READY:
-                system_state_ = ClimberStates.READY;
+                if (isClimberReady() == false) {
+                    system_state_ = ClimberStates.READY;
+                } else if (isClimberReady()) {
+                    system_state_ = ClimberStates.IDLE;
+                }
                 break;
 
             case CLIMBING_UP:
@@ -70,17 +73,36 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
                 }
                 break;
 
+            case STOWED:
+                if (isClimberStowed() == false) {
+                    system_state_ = ClimberStates.STOWED;
+                } else if (isClimberStowed()) {
+                    system_state_ = ClimberStates.IDLE;
+                }
+
+                break;
+
+            case ADJUST_POS:
+                if (system_state_ != ClimberStates.CLIMBING_UP) {
+                    system_state_ = ClimberStates.ADJUST_POS;
+                }
+                break;
+
+            case ADJUST_NEG:
+                if (system_state_ != ClimberStates.CLIMBING_UP) {
+                    system_state_ = ClimberStates.ADJUST_NEG;
+                }
+                break;
+
             case PROFILE:
                 system_state_ = ClimberStates.PROFILE;
                 break;
 
-            case STOWED:
-                system_state_ = ClimberStates.STOWED;
-                break;
-
             case IDLE:
             default:
-                system_state_ = ClimberStates.IDLE;
+                if (system_state_ != ClimberStates.CLIMBING_UP) {
+                    system_state_ = ClimberStates.IDLE;
+                }
                 break;
         }
     }
@@ -105,12 +127,20 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
                 cancelSubsystemOutput();
                 break;
 
-            case PROFILE:
-                // External command controls target
-                break;
-
             case STOWED:
                 climber_mech_.setTargetPosition(CONSTANTS.STOWED_ANGLE_RAD);
+                break;
+
+            case ADJUST_POS:
+                climber_mech_.setTargetDutyCycle(CONSTANTS.CLIMBER_ADJUST_POS_DC);
+                break;
+
+            case ADJUST_NEG:
+                climber_mech_.setTargetDutyCycle(CONSTANTS.CLIMBER_ADJUST_NEG_DC);
+                break;
+
+            case PROFILE:
+                // External command controls target
                 break;
 
             case IDLE:
@@ -135,7 +165,8 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
     }
 
     /**
-     * Checks if the climber is in position to start climbing (i.e. at the ready position)
+     * Checks if the climber is in position to start climbing (i.e. at the ready
+     * position)
      *
      * @return true if the climber is at the ready position, false otherwise
      */
@@ -159,7 +190,8 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
     }
 
     /**
-     * Cancels other subsystems' outputs if the climber is climbing up, to prevent other motors from
+     * Cancels other subsystems' outputs if the climber is climbing up, to prevent
+     * other motors from
      * applying torque to the climber and causing instability
      */
     public void cancelSubsystemOutput() {
@@ -171,11 +203,21 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
     }
 
     /**
-     * Zeros the climber angle by setting the current position of the climber mech to 0
+     * Zeros the climber angle by setting the current position of the climber mech
+     * to 0
      *
      * @return a command that zeros the climber angle
      */
     public Command zeroClimberAngle() {
         return Commands.runOnce(() -> climber_mech_.setCurrentPosition(0.0));
+    }
+
+    /**
+     * Checks if climber is stowed 
+     * @return true if the climber is in the stowed position, false otherwise
+     */
+    public boolean isClimberStowed() {
+        return MathUtil.isNear(CONSTANTS.STOWED_ANGLE_RAD, climber_mech_.getCurrentPosition(),
+                CONSTANTS.STOW_TOLERANCE_RAD);
     }
 }

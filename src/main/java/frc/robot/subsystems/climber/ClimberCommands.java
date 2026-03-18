@@ -16,4 +16,14 @@ public class ClimberCommands {
         return Commands.runOnce(
                 () -> ClimberSubsystem.getInstance().setWantedState(ClimberStates.STOWED));
     }
+
+    public static Command adjClimberPos() {
+        return Commands.startEnd(() -> ClimberSubsystem.getInstance().setWantedState(ClimberStates.ADJUST_POS),
+                () -> ClimberSubsystem.getInstance().setWantedState(ClimberStates.IDLE));
+    }
+
+    public static Command adjClimberNeg() {
+        return Commands.startEnd(() -> ClimberSubsystem.getInstance().setWantedState(ClimberStates.ADJUST_NEG),
+                () -> ClimberSubsystem.getInstance().setWantedState(ClimberStates.IDLE));
+    }
 }

@@ -74,7 +74,12 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
                 break;
 
             case STOWED:
-                system_state_ = ClimberStates.STOWED;
+                if (climber_mech_.getCurrentPosition() != CONSTANTS.STOWED_ANGLE_RAD) {
+                    system_state_ = ClimberStates.STOWED;
+                } else if (climber_mech_.getCurrentPosition() == CONSTANTS.STOWED_ANGLE_RAD) {
+                    system_state_ = ClimberStates.IDLE;
+                }
+
                 break;
 
             case ADJUST_POS:

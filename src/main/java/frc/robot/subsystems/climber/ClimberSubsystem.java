@@ -74,9 +74,9 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
                 break;
 
             case STOWED:
-                if (climber_mech_.getCurrentPosition() != CONSTANTS.STOWED_ANGLE_RAD) {
+                if (isClimberStowed() == false) {
                     system_state_ = ClimberStates.STOWED;
-                } else if (climber_mech_.getCurrentPosition() == CONSTANTS.STOWED_ANGLE_RAD) {
+                } else if (isClimberStowed()) {
                     system_state_ = ClimberStates.IDLE;
                 }
 
@@ -210,5 +210,14 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
      */
     public Command zeroClimberAngle() {
         return Commands.runOnce(() -> climber_mech_.setCurrentPosition(0.0));
+    }
+
+    /**
+     * Checks if climber is stowed 
+     * @return true if the climber is in the stowed position, false otherwise
+     */
+    public boolean isClimberStowed() {
+        return MathUtil.isNear(CONSTANTS.STOWED_ANGLE_RAD, climber_mech_.getCurrentPosition(),
+                CONSTANTS.STOW_TOLERANCE_RAD);
     }
 }

@@ -44,6 +44,7 @@ public class ClimberConstants extends MwConstants {
     // Climber tolerances
     public final double READY_TOLERANCE_RAD = Units.degreesToRadians(1.0);
     public final double CLIMB_TOLERANCE_RAD = Units.degreesToRadians(2.0);
+    public final double STOW_TOLERANCE_RAD = Units.degreesToRadians(2.0);
 
     // Climber adjustments 
     public final double CLIMBER_ADJUST_POS_DC = 0.3;

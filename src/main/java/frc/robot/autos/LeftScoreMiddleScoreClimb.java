@@ -37,7 +37,7 @@ public class LeftScoreMiddleScoreClimb extends Auto {
                                         SwerveSubsystem.getInstance()
                                                 .setWantedState(SwerveStates.FIELD_CENTRIC))
                         .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
-                        .withTimeout(2),
+                        .withTimeout(7),
 
                 // scores after pullout
                 Commands.runOnce(
@@ -62,7 +62,7 @@ public class LeftScoreMiddleScoreClimb extends Auto {
                                         SwerveSubsystem.getInstance()
                                                 .setWantedState(SwerveStates.FIELD_CENTRIC))
                         .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
-                        .withTimeout(2),
+                        .withTimeout(7),
 
                 // moves to outpost scoring
 
@@ -80,7 +80,7 @@ public class LeftScoreMiddleScoreClimb extends Auto {
                                         SwerveSubsystem.getInstance()
                                                 .setWantedState(SwerveStates.FIELD_CENTRIC))
                         .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
-                        .withTimeout(2),
+                        .withTimeout(7),
                 Commands.runOnce(
                         () ->
                                 SwerveSubsystem.getInstance()
@@ -95,7 +95,7 @@ public class LeftScoreMiddleScoreClimb extends Auto {
                                         SwerveSubsystem.getInstance()
                                                 .setWantedState(SwerveStates.FIELD_CENTRIC))
                         .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
-                        .withTimeout(2),
+                        .withTimeout(7),
 
                 // scores in outpost scoring
                 Commands.runOnce(

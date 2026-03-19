@@ -41,6 +41,8 @@ public class Robot extends TimedRobot {
 
     public Robot() {
         // Load the subsystems
+        AllianceFlipUtil.configureFieldGeometry(
+                FieldConstants.FIELD_SYMMETRY_TYPE, FieldConstants.FIELD_CENTER);
         robot_container_ = RobotContainer.getInstance();
 
         ShooterSubsystem.getInstance().completeBind();
@@ -64,8 +66,7 @@ public class Robot extends TimedRobot {
                         new LeftScoreMiddleScoreClimb(),
                         new Shoot());
 
-        AllianceFlipUtil.configureFieldGeometry(
-                FieldConstants.FIELD_SYMMETRY_TYPE, FieldConstants.FIELD_CENTER);
+        
     }
 
     @Override

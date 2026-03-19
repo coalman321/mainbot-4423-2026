@@ -68,7 +68,8 @@ public class ShooterCommands {
                 () -> SwerveSubsystem.getInstance().setWantedState(SwerveStates.FIELD_CENTRIC));
     }
 
-    public static Command autoShoot(){
-        return Commands.runOnce(() -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.AUTO_SHOOT));
-    } 
+    public static Command autoShoot() {
+        return Commands.runOnce(
+                () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.AUTO_SHOOT));
+    }
 }

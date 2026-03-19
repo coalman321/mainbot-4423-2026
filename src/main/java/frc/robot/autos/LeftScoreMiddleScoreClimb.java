@@ -3,8 +3,8 @@ package frc.robot.autos;
 import com.marswars.auto.Auto;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.WaitCommand;
+import frc.robot.subsystems.Pickup.PickupCommands;
 import frc.robot.subsystems.climber.ClimberCommands;
-import frc.robot.subsystems.intake.IntakeCommands;
 import frc.robot.subsystems.shooter.ShooterCommands;
 import frc.robot.subsystems.shooter.ShooterConstants.ShooterStates;
 import frc.robot.subsystems.shooter.ShooterSubsystem;
@@ -24,7 +24,7 @@ public class LeftScoreMiddleScoreClimb extends Auto {
 
                 // goes into scoring begging spot
                 ShooterCommands.setSpinup(),
-                IntakeCommands.setIntakeStatePickup(),
+                PickupCommands.setPickupStatesPickup().withTimeout(0.1),
                 Commands.runOnce(
                         () ->
                                 SwerveSubsystem.getInstance()

@@ -12,6 +12,7 @@ import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import frc.robot.autos.CenterScoreOutpostClimb;
+import frc.robot.autos.LeftScoreClimb;
 import frc.robot.autos.LeftScoreMiddlePass;
 import frc.robot.autos.LeftScoreMiddleScoreClimb;
 import frc.robot.autos.LeftScoreOutpost;
@@ -64,7 +65,8 @@ public class Robot extends TimedRobot {
                         new LeftScoreOutpost(),
                         // new RightScoreOutpostDepotClimb(),
                         new LeftScoreMiddleScoreClimb(),
-                        new Shoot());
+                        new Shoot(),
+                        new LeftScoreClimb());
     }
 
     @Override

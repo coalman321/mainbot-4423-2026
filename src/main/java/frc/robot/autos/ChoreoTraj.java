@@ -62,7 +62,7 @@ public record ChoreoTraj(
 	public static final ChoreoTraj LeftScore = new ChoreoTraj(
 	    "LeftScore",
 	    OptionalInt.empty(),
-	    1.05337,
+	    2.45624,
 	    new Pose2d(3.495, 5.438, Rotation2d.fromRadians(3.142)),
 	    new Pose2d(2.292, 5.365, Rotation2d.fromRadians(2.607))
 	);
@@ -76,7 +76,7 @@ public record ChoreoTraj(
 	public static final ChoreoTraj LeftScoreMiddle = new ChoreoTraj(
 	    "LeftScoreMiddle",
 	    OptionalInt.empty(),
-	    4.13899,
+	    3.16381,
 	    new Pose2d(2.292, 5.365, Rotation2d.fromRadians(2.464)),
 	    new Pose2d(7.925, 6.949, Rotation2d.fromRadians(-1.572))
 	);
@@ -97,7 +97,7 @@ public record ChoreoTraj(
 	public static final ChoreoTraj MiddlePickupLeftRight = new ChoreoTraj(
 	    "MiddlePickupLeftRight",
 	    OptionalInt.empty(),
-	    3.19414,
+	    2.45637,
 	    new Pose2d(7.925, 6.949, Rotation2d.fromRadians(-1.593)),
 	    new Pose2d(7.781, 2.317, Rotation2d.fromRadians(-1.565))
 	);
@@ -181,7 +181,7 @@ public record ChoreoTraj(
 	public static final ChoreoTraj PickupLeftRightScore = new ChoreoTraj(
 	    "PickupLeftRightScore",
 	    OptionalInt.empty(),
-	    3.68108,
+	    2.81957,
 	    new Pose2d(7.781, 2.317, Rotation2d.fromRadians(-1.585)),
 	    new Pose2d(2.426, 2.507, Rotation2d.fromRadians(-2.407))
 	);
@@ -205,6 +205,13 @@ public record ChoreoTraj(
 	    1.85699,
 	    new Pose2d(2.292, 2.707, Rotation2d.fromRadians(0.464)),
 	    new Pose2d(0.613, 0.685, Rotation2d.fromRadians(3.142))
+	);
+	public static final ChoreoTraj LeftScoreClimb = new ChoreoTraj(
+	    "LeftScoreClimb",
+	    OptionalInt.empty(),
+	    2.26848,
+	    new Pose2d(2.239, 5.296, Rotation2d.fromRadians(2.607)),
+	    new Pose2d(1.481, 4.127, Rotation2d.fromRadians(3.142))
 	);
 
     /**
@@ -237,7 +244,8 @@ public record ChoreoTraj(
 		Map.entry("PickupLeftRightScore", PickupLeftRightScore),
 		Map.entry("RightScore", RightScore),
 		Map.entry("RightScoreDepot", RightScoreDepot),
-		Map.entry("RightScoreOutpost", RightScoreOutpost)
+		Map.entry("RightScoreOutpost", RightScoreOutpost),
+		Map.entry("LeftScoreClimb", LeftScoreClimb)
     );
 
     /**

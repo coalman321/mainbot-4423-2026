@@ -10,11 +10,13 @@ import com.marswars.subsystem.SubsystemIoBase;
 import dev.doglog.DogLog;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.geometry.Translation3d;
 import edu.wpi.first.math.util.Units;
 import edu.wpi.first.wpilibj.DataLogManager;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
+import edu.wpi.first.wpilibj2.command.Commands;
 import frc.robot.lib2026.FieldRegions;
 import frc.robot.subsystems.localization.LocalizationSubsystem;
 import frc.robot.subsystems.shooter.ShooterConstants.ShooterStates;
@@ -54,6 +56,10 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
     private double tractionEffShooter = 0.65;
 
     private SendableChooser<Double> selectedAngleOfShooter;
+
+    private static Translation2d translationStart = new Translation2d(3.5, 4.0);
+    private static Rotation2d rotationStart = Rotation2d.fromDegrees(180);
+    private static Pose2d startPose = new Pose2d(translationStart, rotationStart);
 
     public void completeBind() {
         selectedAngleOfShooter.onChange(this::selectTrajectory);
@@ -99,6 +105,10 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                 getSubsystemKey() + "Flywheel/EffFactor",
                 CONSTANTS.TRACTION_EFF_SHOOTER,
                 (val) -> tractionEffShooter = val);
+    SmartDashboard.putData(
+                "Reset Field Pose",
+                Commands.runOnce(
+                        () -> LocalizationSubsystem.getInstance().resetPoseEstimator(startPose)));
     }
 
     @Override
@@ -217,6 +227,7 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                         .getDistance(hubTarget.toTranslation2d()));
         DogLog.log(getSubsystemKey() + "AdjustmentAngle", headingAngleTotalAdj);
         DogLog.log(getSubsystemKey() + "AdjustmentSpeed", shootingSpeedTotalAdj);
+        
     }
 
     // adds positive adjsutment to shooter target angle
@@ -256,6 +267,7 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
         leftPassTarget = AllianceFlipUtil.apply(leftPassTarget);
         rightPassTarget = AllianceFlipUtil.apply(rightPassTarget);
         hubTarget = AllianceFlipUtil.apply(hubTarget);
+        startPose = AllianceFlipUtil.apply(startPose);
     }
 
     // gets launch velocity

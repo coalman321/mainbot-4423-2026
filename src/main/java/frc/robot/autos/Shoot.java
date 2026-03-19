@@ -20,8 +20,7 @@ public class Shoot extends Auto {
 
                 // goes into scoring begging spot
                 ShooterCommands.setSpinup(),
-                PickupCommands.setPickupStatesPickup(),
-                new WaitCommand(2),
+                PickupCommands.setPickupStatesPickup().withTimeout(0.5),
                 Commands.runOnce(
                         () ->
                                 ShooterSubsystem.getInstance()

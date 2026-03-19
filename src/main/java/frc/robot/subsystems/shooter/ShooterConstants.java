@@ -20,6 +20,8 @@ public class ShooterConstants extends MwConstants {
         AUTO_SHOOT,
         RELEASE_BALLS,
         MANUAL,
+        FORCE_SHOOT,
+        FORCE_SHOOT_SPINUP,
         PROFILE
     }
 
@@ -69,6 +71,8 @@ public class ShooterConstants extends MwConstants {
     //     public final double INDEXER_DUTY_CYCLE = -0.2; // 30% power for indexing
     //     public final double INDEXER_DUTY_CYCLE_STORE = 0.2;
     public final double TRACTION_EFF_SHOOTER = 0.65;
+
+    public final double SHOOTER_SPEED_FORCE = 465.0;
 
     // Adjustments
     public final double SHOOTER_ADJUSTMENTS_SPEED =

@@ -72,4 +72,9 @@ public class ShooterCommands {
         return Commands.runOnce(
                 () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.AUTO_SHOOT));
     }
+    public static Command forceShoot() {
+        return Commands.startEnd(
+                () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.FORCE_SHOOT),
+                () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.FORCE_SHOOT_SPINUP));
+    }
 }

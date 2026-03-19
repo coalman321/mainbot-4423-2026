@@ -4,15 +4,41 @@
 
 package frc.robot;
 
-import dev.doglog.DogLog;
+import com.marswars.auto.Auto;
+import com.marswars.auto.AutoManager;
+import com.marswars.geometry.AllianceFlipUtil;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
+import frc.robot.autos.CenterScoreDepot;
+import frc.robot.autos.CenterScoreDepotClimb;
+import frc.robot.autos.CenterScoreOutpostClimb;
+import frc.robot.autos.LeftScoreDepotClimb;
+import frc.robot.autos.LeftScoreMiddlePass;
+import frc.robot.autos.LeftScoreMiddleScoreClimb;
+import frc.robot.autos.LeftScoreOutpost;
+import frc.robot.autos.LeftScoreOutpostClimb;
+import frc.robot.autos.RightScoreDepot;
+import frc.robot.autos.RightScoreDepotClimb;
+import frc.robot.autos.RightScoreOutpost;
+import frc.robot.autos.RightScoreOutpostClimb;
+import frc.robot.autos.RightScoreOutpostDepotClimb;
+import frc.robot.autos.Shoot;
+import frc.robot.lib2026.FieldConstants;
+import frc.robot.lib2026.FieldRegions;
+import frc.robot.subsystems.Jiggler.JigglerConstants.JigglerStates;
+import frc.robot.subsystems.Jiggler.JigglerSubsystem;
+import frc.robot.subsystems.Pickup.PickupConstants.PickupStates;
+import frc.robot.subsystems.Pickup.PickupSubsystem;
+import frc.robot.subsystems.climber.ClimberConstants.ClimberStates;
+import frc.robot.subsystems.climber.ClimberSubsystem;
+import frc.robot.subsystems.shooter.ShooterConstants.ShooterStates;
+import frc.robot.subsystems.shooter.ShooterSubsystem;
 import frc.robot.subsystems.swerve.SwerveConstants;
+import frc.robot.subsystems.swerve.SwerveConstants.SwerveStates;
 import frc.robot.subsystems.swerve.SwerveSubsystem;
 import java.util.Optional;
-import org.ironmaple.simulation.SimulatedArena;
 
 public class Robot extends TimedRobot {
 
@@ -23,8 +49,29 @@ public class Robot extends TimedRobot {
         // Load the subsystems
         robot_container_ = RobotContainer.getInstance();
 
+        ShooterSubsystem.getInstance().completeBind();
         // Configure External Interfaces
         OI.configureBindings();
+        // AutoManager.getInstance().registerAutos(new LeftScoreDepot());
+        AutoManager.getInstance()
+                .registerAutos(
+                        //new CenterScoreDepot(),
+                        new RightScoreOutpost(),
+                        new RightScoreOutpostClimb(),
+                        //new LeftScoreDepotClimb(),
+                        //new RightScoreDepotClimb(),
+                        //new RightScoreDepot(),
+                        //new CenterScoreDepotClimb(),
+                        new CenterScoreOutpostClimb(),
+                        new LeftScoreMiddlePass(),
+                        new LeftScoreOutpostClimb(),
+                        new LeftScoreOutpost(),
+                        //new RightScoreOutpostDepotClimb(),
+                        new LeftScoreMiddleScoreClimb(),
+                        new Shoot());
+
+        AllianceFlipUtil.configureFieldGeometry(
+                FieldConstants.FIELD_SYMMETRY_TYPE, FieldConstants.FIELD_CENTER);
     }
 
     @Override
@@ -32,12 +79,12 @@ public class Robot extends TimedRobot {
 
     @Override
     public void robotPeriodic() {
-        // updates data from chassis proxy server
         // Call the scheduler so that commands work for buttons
         CommandScheduler.getInstance().run();
 
         // run the main robot loop for each subsystem
         robot_container_.doControlLoop();
+        OI.isHubActive();
     }
 
     @Override
@@ -55,12 +102,18 @@ public class Robot extends TimedRobot {
                                 alliance_ == Alliance.Blue
                                         ? SwerveConstants.OperatorPerspective.BLUE_ALLIANCE
                                         : SwerveConstants.OperatorPerspective.RED_ALLIANCE);
+                FieldRegions.flipRegions();
+                ShooterSubsystem.getInstance().flipScoringTargets();
             }
         }
     }
 
     @Override
-    public void autonomousInit() {}
+    public void autonomousInit() {
+        Auto selected_auto = AutoManager.getInstance().getSelectedAuto();
+        CommandScheduler.getInstance().schedule(selected_auto);
+        ClimberSubsystem.getInstance().setWantedState(ClimberStates.READY);
+    }
 
     @Override
     public void autonomousPeriodic() {}
@@ -71,6 +124,10 @@ public class Robot extends TimedRobot {
     @Override
     public void teleopInit() {
         CommandScheduler.getInstance().cancelAll();
+        SwerveSubsystem.getInstance().setWantedState(SwerveStates.FIELD_CENTRIC);
+        PickupSubsystem.getInstance().setWantedState(PickupStates.IDLE);
+        ShooterSubsystem.getInstance().setWantedState(ShooterStates.IDLE);
+        JigglerSubsystem.getInstance().setWantedState(JigglerStates.IDLE);
     }
 
     @Override
@@ -79,6 +136,9 @@ public class Robot extends TimedRobot {
     @Override
     public void testInit() {
         CommandScheduler.getInstance().cancelAll();
+        ShooterSubsystem.getInstance().setWantedState(ShooterStates.PROFILE);
+        ClimberSubsystem.getInstance().setWantedState(ClimberStates.PROFILE);
+        PickupSubsystem.getInstance().setWantedState(PickupStates.PROFILE);
     }
 
     @Override
@@ -88,18 +148,8 @@ public class Robot extends TimedRobot {
     public void testExit() {}
 
     @Override
-    public void simulationInit() {
-        SimulatedArena.getInstance().resetFieldForAuto();
-    }
+    public void simulationInit() {}
 
     @Override
-    public void simulationPeriodic() {
-        SimulatedArena.getInstance().simulationPeriodic();
-        DogLog.log(
-                "FieldSimulation/Coral",
-                SimulatedArena.getInstance().getGamePiecesArrayByType("Coral"));
-        DogLog.log(
-                "FieldSimulation/Algae",
-                SimulatedArena.getInstance().getGamePiecesArrayByType("Algae"));
-    }
+    public void simulationPeriodic() {}
 }

@@ -1,0 +1,73 @@
+{
+ "name":"MiddleShoot1",
+ "version":3,
+ "snapshot":{
+  "waypoints":[
+    {"x":7.80273962020874, "y":6.236969470977783, "heading":4.71238898038469, "intervals":11, "split":false, "fixTranslation":true, "fixHeading":true, "overrideIntervals":false},
+    {"x":7.763760089874268, "y":5.6522698402404785, "heading":-1.5506027264955669, "intervals":22, "split":false, "fixTranslation":true, "fixHeading":true, "overrideIntervals":false}],
+  "constraints":[
+    {"from":"first", "to":null, "data":{"type":"StopPoint", "props":{}}, "enabled":true},
+    {"from":"last", "to":null, "data":{"type":"StopPoint", "props":{}}, "enabled":true},
+    {"from":"first", "to":"last", "data":{"type":"KeepInRectangle", "props":{"x":0.0, "y":0.0, "w":16.541, "h":8.0692}}, "enabled":false},
+    {"from":0, "to":1, "data":{"type":"MaxVelocity", "props":{"max":1.5}}, "enabled":true},
+    {"from":0, "to":1, "data":{"type":"MaxAngularVelocity", "props":{"max":2.0}}, "enabled":true}],
+  "targetDt":0.05
+ },
+ "params":{
+  "waypoints":[
+    {"x":{"exp":"7.80273962020874 m", "val":7.80273962020874}, "y":{"exp":"6.236969470977783 m", "val":6.236969470977783}, "heading":{"exp":"270 deg", "val":4.71238898038469}, "intervals":11, "split":false, "fixTranslation":true, "fixHeading":true, "overrideIntervals":false},
+    {"x":{"exp":"7.763760089874268 m", "val":7.763760089874268}, "y":{"exp":"5.6522698402404785 m", "val":5.6522698402404785}, "heading":{"exp":"-1.5506027264955669 rad", "val":-1.5506027264955669}, "intervals":22, "split":false, "fixTranslation":true, "fixHeading":true, "overrideIntervals":false}],
+  "constraints":[
+    {"from":"first", "to":null, "data":{"type":"StopPoint", "props":{}}, "enabled":true},
+    {"from":"last", "to":null, "data":{"type":"StopPoint", "props":{}}, "enabled":true},
+    {"from":"first", "to":"last", "data":{"type":"KeepInRectangle", "props":{"x":{"exp":"0 m", "val":0.0}, "y":{"exp":"0 m", "val":0.0}, "w":{"exp":"16.541 m", "val":16.541}, "h":{"exp":"8.0692 m", "val":8.0692}}}, "enabled":false},
+    {"from":0, "to":1, "data":{"type":"MaxVelocity", "props":{"max":{"exp":"1.5 m / s", "val":1.5}}}, "enabled":true},
+    {"from":0, "to":1, "data":{"type":"MaxAngularVelocity", "props":{"max":{"exp":"2 rad / s", "val":2.0}}}, "enabled":true}],
+  "targetDt":{
+   "exp":"0.05 s",
+   "val":0.05
+  }
+ },
+ "trajectory":{
+  "config":{
+   "frontLeft":{
+    "x":0.2794,
+    "y":0.2794
+   },
+   "backLeft":{
+    "x":-0.2794,
+    "y":0.2794
+   },
+   "mass":45.359237,
+   "inertia":6.0,
+   "gearing":6.5,
+   "radius":0.04572,
+   "vmax":628.3185307179587,
+   "tmax":1.2,
+   "cof":1.5,
+   "bumper":{
+    "front":0.53975,
+    "side":0.55245,
+    "back":0.53975
+   },
+   "differentialTrackWidth":0.5588
+  },
+  "sampleType":"Swerve",
+  "waypoints":[0.0,0.49677],
+  "samples":[
+    {"t":0.0, "x":7.80274, "y":6.23697, "heading":-1.5708, "vx":0.0, "vy":0.0, "omega":0.0, "ax":-0.97681, "ay":-14.65236, "alpha":0.00311, "fx":[-11.06136,-11.0946,-11.09238,-11.05915], "fy":[-166.15598,-166.15377,-166.15395,-166.15616]},
+    {"t":0.04516, "x":7.80174, "y":6.22203, "heading":-1.5708, "vx":-0.04411, "vy":-0.66172, "omega":0.00014, "ax":-0.97581, "ay":-14.63728, "alpha":0.0044, "fx":[-11.04356,-11.09051,-11.08738,-11.04045], "fy":[-165.98542,-165.9823,-165.9826,-165.98573]},
+    {"t":0.09032, "x":7.79876, "y":6.17722, "heading":-1.57079, "vx":-0.08818, "vy":-1.32275, "omega":0.00034, "ax":-0.25624, "ay":-3.84364, "alpha":1.08963, "fx":[0.22038,-6.08505,-5.97459,0.21642], "fy":[-40.88608,-40.83478,-46.2843,-46.33946]},
+    {"t":0.13548, "x":7.79451, "y":6.11356, "heading":-1.57077, "vx":-0.09975, "vy":-1.49634, "omega":0.04955, "ax":0.0, "ay":-0.00001, "alpha":0.67636, "fx":[1.81553,-1.81562,-1.81555,1.81561], "fy":[1.81552,1.81544,-1.81572,-1.81564]},
+    {"t":0.18064, "x":7.79001, "y":6.04598, "heading":-1.56854, "vx":-0.09975, "vy":-1.49634, "omega":0.08009, "ax":0.0, "ay":0.0, "alpha":0.29578, "fx":[0.79217,-0.79576,-0.79217,0.79576], "fy":[0.79576,0.79217,-0.79576,-0.79217]},
+    {"t":0.22581, "x":7.7855, "y":5.97841, "heading":-1.56492, "vx":-0.09975, "vy":-1.49634, "omega":0.09345, "ax":0.0, "ay":0.0, "alpha":0.0, "fx":[0.0,0.0,0.0,0.0], "fy":[0.0,0.0,0.0,0.0]},
+    {"t":0.27097, "x":7.781, "y":5.91083, "heading":-1.5607, "vx":-0.09975, "vy":-1.49634, "omega":0.09345, "ax":0.0, "ay":0.0, "alpha":-0.29578, "fx":[-0.78591,0.80194,0.78591,-0.80194], "fy":[-0.80194,-0.78591,0.80194,0.78591]},
+    {"t":0.31613, "x":7.77649, "y":5.84326, "heading":-1.55648, "vx":-0.09975, "vy":-1.49634, "omega":0.08009, "ax":0.0, "ay":0.00001, "alpha":-0.67636, "fx":[-1.78939,1.84139,1.78941,-1.84138], "fy":[-1.84129,-1.7893,1.84149,1.7895]},
+    {"t":0.36129, "x":7.77199, "y":5.77568, "heading":-1.55286, "vx":-0.09975, "vy":-1.49634, "omega":0.04955, "ax":0.25624, "ay":3.84364, "alpha":-1.08963, "fx":[-0.1633,6.13996,5.91772,-0.27154], "fy":[40.83638,40.8844,46.33245,46.29139]},
+    {"t":0.40645, "x":7.76774, "y":5.71202, "heading":-1.55062, "vx":-0.08818, "vy":-1.32275, "omega":0.00034, "ax":0.97581, "ay":14.63728, "alpha":-0.0044, "fx":[11.04407,11.09094,11.08687,11.04001], "fy":[165.98539,165.98227,165.98264,165.98575]},
+    {"t":0.45161, "x":7.76476, "y":5.66721, "heading":-1.55061, "vx":-0.04411, "vy":-0.66172, "omega":0.00014, "ax":0.97681, "ay":14.65236, "alpha":-0.00311, "fx":[11.06172,11.09491,11.09202,11.05884], "fy":[166.15596,166.15375,166.15397,166.15618]},
+    {"t":0.49677, "x":7.76376, "y":5.65227, "heading":-1.5506, "vx":0.0, "vy":0.0, "omega":0.0, "ax":0.0, "ay":0.0, "alpha":0.0, "fx":[0.0,0.0,0.0,0.0], "fy":[0.0,0.0,0.0,0.0]}],
+  "splits":[0]
+ },
+ "events":[]
+}

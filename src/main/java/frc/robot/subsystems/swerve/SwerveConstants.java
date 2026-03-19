@@ -109,7 +109,7 @@ public class SwerveConstants extends MwConstants {
     public final double MAX_ANGULAR_RATE = getDoubleConstant("com", "max_angular_rate");
     public final double MAX_CRAWL_RATE = 0.5;
     public final PhoenixPIDController HEADING_CONTROLLER =
-            new PhoenixPIDController(4.0, 10.0, 0.07);
+            new PhoenixPIDController(5.0, 10.0, 0.625);
 
     // =============================================================================
     // CHOREO PATH FOLLOWING CONSTANTS

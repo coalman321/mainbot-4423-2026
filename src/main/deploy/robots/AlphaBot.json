@@ -157,7 +157,7 @@
       "y_position": 10.875,
       "invert_drive": false,
       "module_type": "MK4I",
-      "module_gearing": "L3"
+      "module_gearing": "L2+"
     },
     "br": {
       "drive_id": 7,
@@ -167,7 +167,7 @@
       "y_position": -10.875,
       "invert_drive": false,
       "module_type": "MK4I",
-      "module_gearing": "L3"
+      "module_gearing": "L2+"
     }
   }
 }

@@ -14,7 +14,6 @@ import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import frc.robot.autos.CenterScoreDepot;
 import frc.robot.autos.CenterScoreDepotClimb;
 import frc.robot.autos.CenterScoreOutpostClimb;
-import frc.robot.autos.LeftScoreDepot;
 import frc.robot.autos.LeftScoreDepotClimb;
 import frc.robot.autos.LeftScoreMiddlePass;
 import frc.robot.autos.LeftScoreMiddleScoreClimb;
@@ -53,21 +52,23 @@ public class Robot extends TimedRobot {
         ShooterSubsystem.getInstance().completeBind();
         // Configure External Interfaces
         OI.configureBindings();
-        AutoManager.getInstance().registerAutos(new LeftScoreDepot());
-        AutoManager.getInstance().registerAutos(new CenterScoreDepot());
-        AutoManager.getInstance().registerAutos(new RightScoreOutpost());
-        AutoManager.getInstance().registerAutos(new RightScoreOutpostClimb());
-        AutoManager.getInstance().registerAutos(new LeftScoreDepotClimb());
-        AutoManager.getInstance().registerAutos(new RightScoreDepotClimb());
-        AutoManager.getInstance().registerAutos(new RightScoreDepot());
-        AutoManager.getInstance().registerAutos(new CenterScoreDepotClimb());
-        AutoManager.getInstance().registerAutos(new CenterScoreOutpostClimb());
-        AutoManager.getInstance().registerAutos(new LeftScoreMiddlePass());
-        AutoManager.getInstance().registerAutos(new LeftScoreOutpostClimb());
-        AutoManager.getInstance().registerAutos(new LeftScoreOutpost());
-        AutoManager.getInstance().registerAutos(new RightScoreOutpostDepotClimb());
-        AutoManager.getInstance().registerAutos(new LeftScoreMiddleScoreClimb());
-        AutoManager.getInstance().registerAutos(new Shoot());
+        // AutoManager.getInstance().registerAutos(new LeftScoreDepot());
+        AutoManager.getInstance()
+                .registerAutos(
+                        //new CenterScoreDepot(),
+                        new RightScoreOutpost(),
+                        new RightScoreOutpostClimb(),
+                        //new LeftScoreDepotClimb(),
+                        //new RightScoreDepotClimb(),
+                        //new RightScoreDepot(),
+                        //new CenterScoreDepotClimb(),
+                        new CenterScoreOutpostClimb(),
+                        new LeftScoreMiddlePass(),
+                        new LeftScoreOutpostClimb(),
+                        new LeftScoreOutpost(),
+                        //new RightScoreOutpostDepotClimb(),
+                        new LeftScoreMiddleScoreClimb(),
+                        new Shoot());
 
         AllianceFlipUtil.configureFieldGeometry(
                 FieldConstants.FIELD_SYMMETRY_TYPE, FieldConstants.FIELD_CENTER);

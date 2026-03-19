@@ -8,10 +8,15 @@ import frc.robot.subsystems.Pickup.PickupConstants.PickupStates;
 // import frc.robot.subsystems.intake.IntakeSubsystem;
 
 public class PickupCommands {
-    public static Command setPickupStatesPickup() {
+    public static Command togglePickupStatesPickup() {
         return Commands.startEnd(
                 () -> PickupSubsystem.getInstance().setWantedState(PickupStates.PICKUP),
                 () -> PickupSubsystem.getInstance().setWantedState(PickupStates.IDLE));
+    }
+
+    public static Command setPickupStatesPickup() {
+        return Commands.runOnce(
+                () -> PickupSubsystem.getInstance().setWantedState(PickupStates.PICKUP));
     }
 
     public static Command setPickupStatesIdle() {

@@ -38,7 +38,7 @@ public abstract class OI {
 
         // Driver Controls
         driver_controller_.rightStick().onTrue(SwerveSubsystem.getInstance().toggleFieldCentric());
-        
+
         driver_controller_.rightTrigger().whileTrue(ShooterCommands.Shoot());
         driver_controller_.leftBumper().whileTrue(ShooterCommands.releaseBalls());
         driver_controller_.y().onTrue(ShooterCommands.ReduceSpeed());
@@ -47,7 +47,7 @@ public abstract class OI {
         driver_controller_.leftTrigger().whileTrue(ShooterCommands.toggleRotationLock());
 
         driver_controller_.leftBumper().onTrue(PickupCommands.setPickupStatesReverse());
-        driver_controller_.a().toggleOnTrue(PickupCommands.setPickupStatesPickup());
+        driver_controller_.a().toggleOnTrue(PickupCommands.togglePickupStatesPickup());
         driver_controller_.rightBumper().whileTrue(PickupCommands.setPickupStatesReverse());
 
         // Operator Controls
@@ -56,7 +56,7 @@ public abstract class OI {
         operator_controller_.povLeft().onTrue(ShooterCommands.AdjustAnglePos());
         operator_controller_.povRight().onTrue(ShooterCommands.AdjustAngleNeg());
         operator_controller_.b().toggleOnTrue(ShooterCommands.toggleBrakeMode());
-        
+
         operator_controller_.x().toggleOnTrue(ClimberCommands.toggleClimb());
         operator_controller_.start().onTrue(ClimberCommands.stowClimber());
         operator_controller_.rightTrigger().toggleOnTrue(ClimberCommands.adjClimberPos());
@@ -65,7 +65,6 @@ public abstract class OI {
         operator_controller_.rightBumper().toggleOnTrue(JigglerCommands.setPickupStatesPickup());
         operator_controller_.a().onTrue(JigglerCommands.adjustJigglerNeg());
         operator_controller_.y().onTrue(JigglerCommands.adjustJigglerPos());
-        
 
         SmartDashboard.putData(
                 "Set Wheel Offsets",

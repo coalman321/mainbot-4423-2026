@@ -65,8 +65,6 @@ public class Robot extends TimedRobot {
                         // new RightScoreOutpostDepotClimb(),
                         new LeftScoreMiddleScoreClimb(),
                         new Shoot());
-
-        
     }
 
     @Override

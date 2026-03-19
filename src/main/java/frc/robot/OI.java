@@ -5,19 +5,15 @@
 package frc.robot;
 
 import dev.doglog.DogLog;
-import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
-import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
-import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import frc.robot.subsystems.Jiggler.JigglerCommands;
 import frc.robot.subsystems.Pickup.PickupCommands;
 import frc.robot.subsystems.climber.ClimberCommands;
 import frc.robot.subsystems.climber.ClimberSubsystem;
-import frc.robot.subsystems.localization.LocalizationSubsystem;
 import frc.robot.subsystems.shooter.ShooterCommands;
 import frc.robot.subsystems.swerve.SwerveSubsystem;
 import java.util.Optional;
@@ -28,10 +24,10 @@ public abstract class OI {
     private static CommandXboxController driver_controller_ = new CommandXboxController(0);
     private static CommandXboxController operator_controller_ = new CommandXboxController(1);
 
-    //private static Translation2d translationStart = new Translation2d(3.5, 4.0);
-    //private static Rotation2d rotationStart = Rotation2d.fromDegrees(180);
+    // private static Translation2d translationStart = new Translation2d(3.5, 4.0);
+    // private static Rotation2d rotationStart = Rotation2d.fromDegrees(180);
 
-    //private static Pose2d startPose = new Pose2d(translationStart, rotationStart);
+    // private static Pose2d startPose = new Pose2d(translationStart, rotationStart);
 
     public static void configureBindings() {
         DriverStation.silenceJoystickConnectionWarning(true);
@@ -78,7 +74,8 @@ public abstract class OI {
         // SmartDashboard.putData(
         //         "Reset Field Pose",
         //         Commands.runOnce(
-        //                 () -> LocalizationSubsystem.getInstance().resetPoseEstimator(startPose)));
+        //                 () ->
+        // LocalizationSubsystem.getInstance().resetPoseEstimator(startPose)));
         // driver_controller_.a().whileTrue(Commands.startEnd(() ->
         // Superstructure.getInstance().requestMove(Targets.L3), () ->
         // Superstructure.getInstance().requestMove(Targets.CORAL_INTAKE)));

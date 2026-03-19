@@ -105,7 +105,7 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                 getSubsystemKey() + "Flywheel/EffFactor",
                 CONSTANTS.TRACTION_EFF_SHOOTER,
                 (val) -> tractionEffShooter = val);
-    SmartDashboard.putData(
+        SmartDashboard.putData(
                 "Reset Field Pose",
                 Commands.runOnce(
                         () -> LocalizationSubsystem.getInstance().resetPoseEstimator(startPose)));
@@ -121,12 +121,11 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
             system_state_ = ShooterStates.REDUCED_SPEED;
         } else if (wanted == ShooterStates.AUTO_SHOOT) {
             system_state_ = ShooterStates.AUTO_SHOOT;
-        }else if(wanted == ShooterStates.FORCE_SHOOT){
+        } else if (wanted == ShooterStates.FORCE_SHOOT) {
             system_state_ = ShooterStates.FORCE_SHOOT;
-        }else if (wanted == ShooterStates.FORCE_SHOOT_SPINUP){
+        } else if (wanted == ShooterStates.FORCE_SHOOT_SPINUP) {
             system_state_ = ShooterStates.FORCE_SHOOT_SPINUP;
-        }
-        else if (wanted == ShooterStates.MANUAL) {
+        } else if (wanted == ShooterStates.MANUAL) {
             system_state_ = ShooterStates.MANUAL;
         } else if (wanted == ShooterStates.PROFILE) {
             system_state_ = ShooterStates.PROFILE;
@@ -207,10 +206,10 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                 SwerveSubsystem.getInstance()
                         .setWantedState(SwerveStates.FIELD_CENTRIC_ROTATION_LOCK);
                 break;
-                case FORCE_SHOOT:
-                    flywheel_.setTargetVelocity(CONSTANTS.SHOOTER_SPEED_FORCE);
-                    indexer_.setTargetVelocity(CONSTANTS.INDEXER_SHOOT_SPEED);
-                    break;
+            case FORCE_SHOOT:
+                flywheel_.setTargetVelocity(CONSTANTS.SHOOTER_SPEED_FORCE);
+                indexer_.setTargetVelocity(CONSTANTS.INDEXER_SHOOT_SPEED);
+                break;
             case FORCE_SHOOT_SPINUP:
                 flywheel_.setTargetVelocity(CONSTANTS.SHOOTER_SPEED_FORCE);
                 indexer_.setTargetVelocity(CONSTANTS.INDEXER_LOAD_SPEED);
@@ -240,7 +239,6 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                         .getDistance(hubTarget.toTranslation2d()));
         DogLog.log(getSubsystemKey() + "AdjustmentAngle", headingAngleTotalAdj);
         DogLog.log(getSubsystemKey() + "AdjustmentSpeed", shootingSpeedTotalAdj);
-        
     }
 
     // adds positive adjsutment to shooter target angle

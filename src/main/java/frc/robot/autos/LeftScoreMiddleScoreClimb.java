@@ -4,6 +4,7 @@ import com.marswars.auto.Auto;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.WaitCommand;
 import frc.robot.subsystems.Pickup.PickupCommands;
+import frc.robot.subsystems.climber.ClimberCommands;
 import frc.robot.subsystems.shooter.ShooterCommands;
 import frc.robot.subsystems.shooter.ShooterConstants.ShooterStates;
 import frc.robot.subsystems.shooter.ShooterSubsystem;
@@ -104,30 +105,25 @@ public class LeftScoreMiddleScoreClimb extends Auto {
                                         .setWantedState(ShooterStates.AUTO_SHOOT)),
                 // scores after pullout
                 new WaitCommand(2),
+                ClimberCommands.readyClimber(),
+                Commands.runOnce(
+                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP)),
                 Commands.runOnce(
                         () ->
-                                ShooterSubsystem.getInstance()
-                                        .setWantedState(ShooterStates.SPIN_UP)));
-        //                 ClimberCommands.toggleClimb(),
-        //                 Commands.runOnce(
-        //                                 () -> SwerveSubsystem.getInstance()
-        //                                                 .setDesiredChoreoTrajectory(
-        //                                                                 getTrajectory(
-        //
-        // ChoreoTraj.LeftRightScoreClimb
-        //
-        //       .name()))),
-        //                 Commands.startEnd(
-        //                                 () -> SwerveSubsystem.getInstance()
-        //
-        // .setWantedState(SwerveStates.CHOREO_PATH),
-        //                                 () -> SwerveSubsystem.getInstance()
-        //
-        // .setWantedState(SwerveStates.FIELD_CENTRIC))
-        //                                 .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
-        //                                 .withTimeout(2),
-
-        //                 new WaitCommand(2));
-        // ClimberCommands.toggleClimb();
+                                SwerveSubsystem.getInstance()
+                                        .setDesiredChoreoTrajectory(
+                                                getTrajectory(
+                                                        ChoreoTraj.LeftRightScoreClimb.name()))),
+                Commands.startEnd(
+                                () ->
+                                        SwerveSubsystem.getInstance()
+                                                .setWantedState(SwerveStates.CHOREO_PATH),
+                                () ->
+                                        SwerveSubsystem.getInstance()
+                                                .setWantedState(SwerveStates.FIELD_CENTRIC))
+                        .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
+                        .withTimeout(3),
+                new WaitCommand(1),
+                ClimberCommands.climbRobot());
     }
 }

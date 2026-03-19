@@ -59,11 +59,7 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
     public void handleStateTransition(ClimberStates wanted) {
         switch (wanted) {
             case READY:
-                if (isClimberReady() == false) {
-                    system_state_ = ClimberStates.READY;
-                } else if (isClimberReady()) {
-                    system_state_ = ClimberStates.IDLE;
-                }
+                system_state_ = ClimberStates.READY;
                 break;
 
             case CLIMBING_UP:

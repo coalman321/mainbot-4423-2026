@@ -5,11 +5,11 @@ import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import java.util.Map;
 import java.util.OptionalInt;
-
-// If these imports cause errors because you're not using ChoreoLib,
-// turn off "Include ChoreoLib-specific Helpers" in Choreo's codegen settings.
 import choreo.auto.AutoRoutine;
 import choreo.auto.AutoTrajectory;
+// If these imports cause errors because you're not using ChoreoLib,
+// turn off "Include ChoreoLib-specific Helpers" in Choreo's codegen settings.
+
 
 /**
  * A class containing the name, start pose, end pose, and total time of every Choreo trajectory.
@@ -206,13 +206,6 @@ public record ChoreoTraj(
 	    new Pose2d(2.292, 2.707, Rotation2d.fromRadians(0.464)),
 	    new Pose2d(0.613, 0.685, Rotation2d.fromRadians(3.142))
 	);
-	public static final ChoreoTraj TestPath = new ChoreoTraj(
-	    "TestPath",
-	    OptionalInt.empty(),
-	    8.20168,
-	    new Pose2d(2.5, 7.53, Rotation2d.fromRadians(-1.571)),
-	    new Pose2d(2.5, 1.419, Rotation2d.fromRadians(-1.571))
-	);
 
     /**
      * A map between trajectory names and their corresponding data.
@@ -244,8 +237,7 @@ public record ChoreoTraj(
 		Map.entry("PickupLeftRightScore", PickupLeftRightScore),
 		Map.entry("RightScore", RightScore),
 		Map.entry("RightScoreDepot", RightScoreDepot),
-		Map.entry("RightScoreOutpost", RightScoreOutpost),
-		Map.entry("TestPath", TestPath)
+		Map.entry("RightScoreOutpost", RightScoreOutpost)
     );
 
     /**

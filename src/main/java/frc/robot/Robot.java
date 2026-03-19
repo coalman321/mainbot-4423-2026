@@ -53,21 +53,21 @@ public class Robot extends TimedRobot {
         ShooterSubsystem.getInstance().completeBind();
         // Configure External Interfaces
         OI.configureBindings();
-        AutoManager.getInstance().registerAutos(new LeftScoreDepot());
-        AutoManager.getInstance().registerAutos(new CenterScoreDepot());
+        //AutoManager.getInstance().registerAutos(new LeftScoreDepot());
+        //AutoManager.getInstance().registerAutos(new CenterScoreDepot());
         AutoManager.getInstance().registerAutos(new RightScoreOutpost());
         AutoManager.getInstance().registerAutos(new RightScoreOutpostClimb());
-        AutoManager.getInstance().registerAutos(new LeftScoreDepotClimb());
-        AutoManager.getInstance().registerAutos(new RightScoreDepotClimb());
-        AutoManager.getInstance().registerAutos(new RightScoreDepot());
-        AutoManager.getInstance().registerAutos(new CenterScoreDepotClimb());
+        //AutoManager.getInstance().registerAutos(new LeftScoreDepotClimb());
+        //AutoManager.getInstance().registerAutos(new RightScoreDepotClimb());
+        //AutoManager.getInstance().registerAutos(new RightScoreDepot());
+        //AutoManager.getInstance().registerAutos(new CenterScoreDepotClimb());
         AutoManager.getInstance().registerAutos(new CenterScoreOutpostClimb());
         AutoManager.getInstance().registerAutos(new LeftScoreMiddlePass());
         AutoManager.getInstance().registerAutos(new LeftScoreOutpostClimb());
         AutoManager.getInstance().registerAutos(new LeftScoreOutpost());
         AutoManager.getInstance().registerAutos(new RightScoreOutpostDepotClimb());
         AutoManager.getInstance().registerAutos(new LeftScoreMiddleScoreClimb());
-        AutoManager.getInstance().registerAutos(new Shoot());
+        // AutoManager.getInstance().registerAutos(new Shoot());
 
         AllianceFlipUtil.configureFieldGeometry(
                 FieldConstants.FIELD_SYMMETRY_TYPE, FieldConstants.FIELD_CENTER);

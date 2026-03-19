@@ -35,15 +35,14 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
     private ClimberSubsystem() {
         super(ClimberStates.IDLE, new ClimberConstants());
 
-        climber_mech_ =
-                new ArmMech(
-                        getSubsystemKey(),
-                        List.of(CONSTANTS.CLIMBER_MOTOR_CONFIG),
-                        CONSTANTS.CLIMBER_GEAR_RATIO,
-                        CONSTANTS.ARM_LENGTH_METERS,
-                        CONSTANTS.ARM_MASS_KG,
-                        CONSTANTS.MIN_ANGLE_RAD,
-                        CONSTANTS.MAX_ANGLE_RAD);
+        climber_mech_ = new ArmMech(
+                getSubsystemKey(),
+                List.of(CONSTANTS.CLIMBER_MOTOR_CONFIG),
+                CONSTANTS.CLIMBER_GEAR_RATIO,
+                CONSTANTS.ARM_LENGTH_METERS,
+                CONSTANTS.ARM_MASS_KG,
+                CONSTANTS.MIN_ANGLE_RAD,
+                CONSTANTS.MAX_ANGLE_RAD);
 
         DogLog.tunable(
                 getSubsystemKey() + "Climber/FeedForward",
@@ -121,11 +120,9 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
                 break;
 
             case CLIMBING_UP:
-                // climber_mech_.setTargetPosition(CONSTANTS.CLIMB_TARGET_ANGLE_RAD);
-
                 climber_mech_.setTargetPositionWithFF(
                         CONSTANTS.CLIMB_TARGET_ANGLE_RAD, feed_forward);
-                cancelSubsystemOutput();
+                // cancelSubsystemOutput();
                 break;
 
             case STOWED:
@@ -166,7 +163,8 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
     }
 
     /**
-     * Checks if the climber is in position to start climbing (i.e. at the ready position)
+     * Checks if the climber is in position to start climbing (i.e. at the ready
+     * position)
      *
      * @return true if the climber is at the ready position, false otherwise
      */
@@ -190,7 +188,8 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
     }
 
     /**
-     * Cancels other subsystems' outputs if the climber is climbing up, to prevent other motors from
+     * Cancels other subsystems' outputs if the climber is climbing up, to prevent
+     * other motors from
      * applying torque to the climber and causing instability
      */
     public void cancelSubsystemOutput() {
@@ -202,7 +201,8 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
     }
 
     /**
-     * Zeros the climber angle by setting the current position of the climber mech to 0
+     * Zeros the climber angle by setting the current position of the climber mech
+     * to 0
      *
      * @return a command that zeros the climber angle
      */

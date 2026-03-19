@@ -11,19 +11,13 @@ import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
-import frc.robot.autos.CenterScoreDepot;
-import frc.robot.autos.CenterScoreDepotClimb;
 import frc.robot.autos.CenterScoreOutpostClimb;
-import frc.robot.autos.LeftScoreDepotClimb;
 import frc.robot.autos.LeftScoreMiddlePass;
 import frc.robot.autos.LeftScoreMiddleScoreClimb;
 import frc.robot.autos.LeftScoreOutpost;
 import frc.robot.autos.LeftScoreOutpostClimb;
-import frc.robot.autos.RightScoreDepot;
-import frc.robot.autos.RightScoreDepotClimb;
 import frc.robot.autos.RightScoreOutpost;
 import frc.robot.autos.RightScoreOutpostClimb;
-import frc.robot.autos.RightScoreOutpostDepotClimb;
 import frc.robot.autos.Shoot;
 import frc.robot.lib2026.FieldConstants;
 import frc.robot.lib2026.FieldRegions;
@@ -55,18 +49,18 @@ public class Robot extends TimedRobot {
         // AutoManager.getInstance().registerAutos(new LeftScoreDepot());
         AutoManager.getInstance()
                 .registerAutos(
-                        //new CenterScoreDepot(),
+                        // new CenterScoreDepot(),
                         new RightScoreOutpost(),
                         new RightScoreOutpostClimb(),
-                        //new LeftScoreDepotClimb(),
-                        //new RightScoreDepotClimb(),
-                        //new RightScoreDepot(),
-                        //new CenterScoreDepotClimb(),
+                        // new LeftScoreDepotClimb(),
+                        // new RightScoreDepotClimb(),
+                        // new RightScoreDepot(),
+                        // new CenterScoreDepotClimb(),
                         new CenterScoreOutpostClimb(),
                         new LeftScoreMiddlePass(),
                         new LeftScoreOutpostClimb(),
                         new LeftScoreOutpost(),
-                        //new RightScoreOutpostDepotClimb(),
+                        // new RightScoreOutpostDepotClimb(),
                         new LeftScoreMiddleScoreClimb(),
                         new Shoot());
 

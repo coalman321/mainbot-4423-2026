@@ -56,6 +56,7 @@ public abstract class OI {
         operator_controller_.povLeft().onTrue(ShooterCommands.AdjustAnglePos());
         operator_controller_.povRight().onTrue(ShooterCommands.AdjustAngleNeg());
         operator_controller_.b().toggleOnTrue(ShooterCommands.toggleBrakeMode());
+        operator_controller_.back().whileTrue(ShooterCommands.forceShoot());
 
         operator_controller_.x().toggleOnTrue(ClimberCommands.toggleClimb());
         operator_controller_.start().onTrue(ClimberCommands.stowClimber());

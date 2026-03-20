@@ -23,6 +23,7 @@ public class ShooterConstants extends MwConstants {
         FORCE_SHOOT,
         FORCE_SHOOT_SPINUP,
         AUTO_SHOOT_SET_SPEED,
+        AUTO_SHOOT_SET_SPINUP,
         PROFILE
     }
 

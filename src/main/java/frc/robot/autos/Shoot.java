@@ -3,6 +3,7 @@ package frc.robot.autos;
 import com.marswars.auto.Auto;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.WaitCommand;
+import edu.wpi.first.wpilibj2.command.WaitUntilCommand;
 import frc.robot.subsystems.Pickup.PickupCommands;
 import frc.robot.subsystems.shooter.ShooterCommands;
 import frc.robot.subsystems.shooter.ShooterConstants.ShooterStates;
@@ -20,6 +21,8 @@ public class Shoot extends Auto {
 
                 // goes into scoring begging spot
                 PickupCommands.setPickupStatesPickup(),
+                ShooterCommands.autoShootSetSpinup(),
+                new WaitCommand(2),
                 ShooterCommands.autoShootSetSpeed());
     }
 }

@@ -69,9 +69,9 @@ public record ChoreoTraj(
 	public static final ChoreoTraj LeftScoreClimb = new ChoreoTraj(
 	    "LeftScoreClimb",
 	    OptionalInt.empty(),
-	    2.26848,
+	    2.38465,
 	    new Pose2d(2.239, 5.296, Rotation2d.fromRadians(2.607)),
-	    new Pose2d(1.481, 4.127, Rotation2d.fromRadians(3.142))
+	    new Pose2d(1.373, 4.008, Rotation2d.fromRadians(3.142))
 	);
 	public static final ChoreoTraj LeftScoreDepot = new ChoreoTraj(
 	    "LeftScoreDepot",
@@ -195,9 +195,16 @@ public record ChoreoTraj(
 	public static final ChoreoTraj RightScore = new ChoreoTraj(
 	    "RightScore",
 	    OptionalInt.empty(),
-	    1.36935,
+	    2.38678,
 	    new Pose2d(3.456, 2.553, Rotation2d.fromRadians(-0.008)),
 	    new Pose2d(2.292, 2.707, Rotation2d.fromRadians(-2.652))
+	);
+	public static final ChoreoTraj RightScoreClimb = new ChoreoTraj(
+	    "RightScoreClimb",
+	    OptionalInt.empty(),
+	    2.44057,
+	    new Pose2d(2.307, 2.707, Rotation2d.fromRadians(-2.652)),
+	    new Pose2d(1.427, 3.52, Rotation2d.fromRadians(3.142))
 	);
 	public static final ChoreoTraj RightScoreDepot = new ChoreoTraj(
 	    "RightScoreDepot",
@@ -212,13 +219,6 @@ public record ChoreoTraj(
 	    1.85699,
 	    new Pose2d(2.292, 2.707, Rotation2d.fromRadians(0.464)),
 	    new Pose2d(0.613, 0.685, Rotation2d.fromRadians(3.142))
-	);
-	public static final ChoreoTraj RightScoreClimb = new ChoreoTraj(
-	    "RightScoreClimb",
-	    OptionalInt.empty(),
-	    2.13019,
-	    new Pose2d(2.307, 2.707, Rotation2d.fromRadians(-2.652)),
-	    new Pose2d(1.488, 3.352, Rotation2d.fromRadians(3.142))
 	);
 
     /**
@@ -251,9 +251,9 @@ public record ChoreoTraj(
 		Map.entry("OutpostScoreDepot", OutpostScoreDepot),
 		Map.entry("PickupLeftRightScore", PickupLeftRightScore),
 		Map.entry("RightScore", RightScore),
+		Map.entry("RightScoreClimb", RightScoreClimb),
 		Map.entry("RightScoreDepot", RightScoreDepot),
-		Map.entry("RightScoreOutpost", RightScoreOutpost),
-		Map.entry("RightScoreClimb", RightScoreClimb)
+		Map.entry("RightScoreOutpost", RightScoreOutpost)
     );
 
     /**

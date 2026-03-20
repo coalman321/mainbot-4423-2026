@@ -80,6 +80,11 @@ public class ShooterCommands {
                         ShooterSubsystem.getInstance()
                                 .setWantedState(ShooterStates.FORCE_SHOOT_SPINUP));
     }
+    
+    public static Command autoShootSetSpinup() {
+        return Commands.runOnce(() -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.AUTO_SHOOT_SET_SPINUP));
+    }
+    
     public static Command autoShootSetSpeed(){
         return Commands.runOnce(() -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.AUTO_SHOOT_SET_SPEED));
     }

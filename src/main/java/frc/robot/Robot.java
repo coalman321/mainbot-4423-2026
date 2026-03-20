@@ -15,9 +15,8 @@ import frc.robot.autos.LeftScoreClimb;
 import frc.robot.autos.LeftScoreMiddleLeftScore;
 import frc.robot.autos.LeftScoreMiddlePass;
 import frc.robot.autos.LeftScoreMiddleScoreClimb;
-import frc.robot.autos.LeftScoreOutpost;
 import frc.robot.autos.RightScoreClimb;
-import frc.robot.autos.RightScoreOutpost;
+import frc.robot.autos.RightScoreMiddleRightScore;
 import frc.robot.autos.Shoot;
 import frc.robot.lib2026.FieldConstants;
 import frc.robot.lib2026.FieldRegions;
@@ -50,14 +49,13 @@ public class Robot extends TimedRobot {
         OI.configureBindings();
         AutoManager.getInstance()
                 .registerAutos(
-                        new RightScoreOutpost(),
                         new LeftScoreMiddlePass(),
-                        new LeftScoreOutpost(),
                         new LeftScoreMiddleScoreClimb(),
                         new Shoot(),
                         new LeftScoreClimb(),
                         new RightScoreClimb(),
-                        new LeftScoreMiddleLeftScore());
+                        new LeftScoreMiddleLeftScore(),
+                        new RightScoreMiddleRightScore());
     }
 
     @Override

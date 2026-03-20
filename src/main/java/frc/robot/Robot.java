@@ -15,6 +15,7 @@ import frc.robot.autos.LeftScoreClimb;
 import frc.robot.autos.LeftScoreMiddleLeftScore;
 import frc.robot.autos.LeftScoreMiddlePass;
 import frc.robot.autos.LeftScoreMiddleScoreClimb;
+import frc.robot.autos.MiddleScoreClimb;
 import frc.robot.autos.RightScoreClimb;
 import frc.robot.autos.RightScoreMiddleRightScore;
 import frc.robot.autos.Shoot;
@@ -55,7 +56,8 @@ public class Robot extends TimedRobot {
                         new LeftScoreClimb(),
                         new RightScoreClimb(),
                         new LeftScoreMiddleLeftScore(),
-                        new RightScoreMiddleRightScore());
+                        new RightScoreMiddleRightScore(),
+                        new MiddleScoreClimb());
     }
 
     @Override

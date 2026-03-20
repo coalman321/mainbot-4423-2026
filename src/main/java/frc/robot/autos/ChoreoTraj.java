@@ -5,11 +5,11 @@ import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import java.util.Map;
 import java.util.OptionalInt;
-import choreo.auto.AutoRoutine;
-import choreo.auto.AutoTrajectory;
+
 // If these imports cause errors because you're not using ChoreoLib,
 // turn off "Include ChoreoLib-specific Helpers" in Choreo's codegen settings.
-
+import choreo.auto.AutoRoutine;
+import choreo.auto.AutoTrajectory;
 
 /**
  * A class containing the name, start pose, end pose, and total time of every Choreo trajectory.
@@ -65,6 +65,13 @@ public record ChoreoTraj(
 	    2.45624,
 	    new Pose2d(3.495, 5.438, Rotation2d.fromRadians(3.142)),
 	    new Pose2d(2.292, 5.365, Rotation2d.fromRadians(2.607))
+	);
+	public static final ChoreoTraj LeftScoreClimb = new ChoreoTraj(
+	    "LeftScoreClimb",
+	    OptionalInt.empty(),
+	    2.26848,
+	    new Pose2d(2.239, 5.296, Rotation2d.fromRadians(2.607)),
+	    new Pose2d(1.481, 4.127, Rotation2d.fromRadians(3.142))
 	);
 	public static final ChoreoTraj LeftScoreDepot = new ChoreoTraj(
 	    "LeftScoreDepot",
@@ -206,12 +213,12 @@ public record ChoreoTraj(
 	    new Pose2d(2.292, 2.707, Rotation2d.fromRadians(0.464)),
 	    new Pose2d(0.613, 0.685, Rotation2d.fromRadians(3.142))
 	);
-	public static final ChoreoTraj LeftScoreClimb = new ChoreoTraj(
-	    "LeftScoreClimb",
+	public static final ChoreoTraj RightScoreClimb = new ChoreoTraj(
+	    "RightScoreClimb",
 	    OptionalInt.empty(),
-	    2.26848,
-	    new Pose2d(2.239, 5.296, Rotation2d.fromRadians(2.607)),
-	    new Pose2d(1.481, 4.127, Rotation2d.fromRadians(3.142))
+	    2.13019,
+	    new Pose2d(2.307, 2.707, Rotation2d.fromRadians(-2.652)),
+	    new Pose2d(1.488, 3.352, Rotation2d.fromRadians(3.142))
 	);
 
     /**
@@ -225,6 +232,7 @@ public record ChoreoTraj(
 		Map.entry("DepotScoreClimb2", DepotScoreClimb2),
 		Map.entry("LeftRightScoreClimb", LeftRightScoreClimb),
 		Map.entry("LeftScore", LeftScore),
+		Map.entry("LeftScoreClimb", LeftScoreClimb),
 		Map.entry("LeftScoreDepot", LeftScoreDepot),
 		Map.entry("LeftScoreMiddle", LeftScoreMiddle),
 		Map.entry("LeftScoreOutpost", LeftScoreOutpost),
@@ -245,7 +253,7 @@ public record ChoreoTraj(
 		Map.entry("RightScore", RightScore),
 		Map.entry("RightScoreDepot", RightScoreDepot),
 		Map.entry("RightScoreOutpost", RightScoreOutpost),
-		Map.entry("LeftScoreClimb", LeftScoreClimb)
+		Map.entry("RightScoreClimb", RightScoreClimb)
     );
 
     /**

@@ -19,12 +19,7 @@ public class Shoot extends Auto {
         addCommands(
 
                 // goes into scoring begging spot
-                ShooterCommands.setSpinup(),
                 PickupCommands.setPickupStatesPickup(),
-                new WaitCommand(2),
-                Commands.runOnce(
-                        () ->
-                                ShooterSubsystem.getInstance()
-                                        .setWantedState(ShooterStates.AUTO_SHOOT)));
+                ShooterCommands.autoShootSetSpeed());
     }
 }

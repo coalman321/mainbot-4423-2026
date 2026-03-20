@@ -125,7 +125,9 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
             system_state_ = ShooterStates.FORCE_SHOOT;
         } else if (wanted == ShooterStates.FORCE_SHOOT_SPINUP) {
             system_state_ = ShooterStates.FORCE_SHOOT_SPINUP;
-        } else if (wanted == ShooterStates.MANUAL) {
+        } else if (wanted == ShooterStates.AUTO_SHOOT_SET_SPEED){
+            system_state_ = ShooterStates.AUTO_SHOOT_SET_SPEED;
+        }else if (wanted == ShooterStates.MANUAL) {
             system_state_ = ShooterStates.MANUAL;
         } else if (wanted == ShooterStates.PROFILE) {
             system_state_ = ShooterStates.PROFILE;
@@ -213,6 +215,10 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
             case FORCE_SHOOT_SPINUP:
                 flywheel_.setTargetVelocity(CONSTANTS.SHOOTER_SPEED_FORCE);
                 indexer_.setTargetVelocity(CONSTANTS.INDEXER_LOAD_SPEED);
+                break;
+            case AUTO_SHOOT_SET_SPEED:
+                flywheel_.setTargetVelocity(CONSTANTS.SHOOTER_SPEED__AUTO_SPEED);
+                indexer_.setTargetVelocity(CONSTANTS.INDEXER_SHOOT_SPEED);
                 break;
             case PROFILE:
                 break; // does nothing

@@ -5,11 +5,11 @@ import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import java.util.Map;
 import java.util.OptionalInt;
-
-// If these imports cause errors because you're not using ChoreoLib,
-// turn off "Include ChoreoLib-specific Helpers" in Choreo's codegen settings.
 import choreo.auto.AutoRoutine;
 import choreo.auto.AutoTrajectory;
+// If these imports cause errors because you're not using ChoreoLib,
+// turn off "Include ChoreoLib-specific Helpers" in Choreo's codegen settings.
+
 
 /**
  * A class containing the name, start pose, end pose, and total time of every Choreo trajectory.
@@ -48,7 +48,7 @@ public record ChoreoTraj(
 	public static final ChoreoTraj LeftScoreMiddle = new ChoreoTraj(
 	    "LeftScoreMiddle",
 	    OptionalInt.empty(),
-	    3.06161,
+	    4.00223,
 	    new Pose2d(2.292, 5.365, Rotation2d.fromRadians(2.464)),
 	    new Pose2d(7.707, 6.909, Rotation2d.fromRadians(-1.572))
 	);

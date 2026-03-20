@@ -11,15 +11,13 @@ import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
-import frc.robot.autos.CenterScoreOutpostClimb;
 import frc.robot.autos.LeftScoreClimb;
+import frc.robot.autos.LeftScoreMiddleLeftScore;
 import frc.robot.autos.LeftScoreMiddlePass;
 import frc.robot.autos.LeftScoreMiddleScoreClimb;
 import frc.robot.autos.LeftScoreOutpost;
-import frc.robot.autos.LeftScoreOutpostClimb;
 import frc.robot.autos.RightScoreClimb;
 import frc.robot.autos.RightScoreOutpost;
-import frc.robot.autos.RightScoreOutpostClimb;
 import frc.robot.autos.Shoot;
 import frc.robot.lib2026.FieldConstants;
 import frc.robot.lib2026.FieldRegions;
@@ -50,25 +48,16 @@ public class Robot extends TimedRobot {
         ShooterSubsystem.getInstance().completeBind();
         // Configure External Interfaces
         OI.configureBindings();
-        // AutoManager.getInstance().registerAutos(new LeftScoreDepot());
         AutoManager.getInstance()
                 .registerAutos(
-                        // new CenterScoreDepot(),
                         new RightScoreOutpost(),
-                        new RightScoreOutpostClimb(),
-                        // new LeftScoreDepotClimb(),
-                        // new RightScoreDepotClimb(),
-                        // new RightScoreDepot(),
-                        // new CenterScoreDepotClimb(),
-                        new CenterScoreOutpostClimb(),
                         new LeftScoreMiddlePass(),
-                        new LeftScoreOutpostClimb(),
                         new LeftScoreOutpost(),
-                        // new RightScoreOutpostDepotClimb(),
                         new LeftScoreMiddleScoreClimb(),
                         new Shoot(),
                         new LeftScoreClimb(),
-                        new RightScoreClimb());
+                        new RightScoreClimb(),
+                        new LeftScoreMiddleLeftScore());
     }
 
     @Override

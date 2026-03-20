@@ -71,28 +71,32 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
         selectedAngleOfShooter = new SendableChooser<Double>();
         selectedAngleOfShooter.setDefaultOption("Scoring (55)", 55.0);
         selectedAngleOfShooter.addOption("Passing 2 (45)", 45.0);
-        indexer_ = new RollerMech(
-                getSubsystemKey(),
-                List.of(CONSTANTS.INDEX_MOTOR_CONFIG),
-                CONSTANTS.INDEXER_GEAR_RATIO);
-        flywheel_ = new FlywheelMech(
-                getSubsystemKey(),
-                List.of(
-                        CONSTANTS.SHOOTER_MOTOR_CONFIG,
-                        CONSTANTS.SHOOTER_MOTOR_CONFIG_FOLLOWER),
-                CONSTANTS.SHOOTER_GEAR_RATIO,
-                CONSTANTS.SHOOTER_WHEEL_INERTIA,
-                CONSTANTS.SHOOTER_WHEEL_RADIUS_METERS);
-        trajectory_long_range = new LaunchTrajectory(
-                getSubsystemKey(),
-                CONSTANTS.HUB,
-                CONSTANTS.LAUNCH_HEIGHT,
-                CONSTANTS.LAUNCH_ANGLE_LONG);
-        trajectory_short_range = new LaunchTrajectory(
-                getSubsystemKey(),
-                CONSTANTS.HUB,
-                CONSTANTS.LAUNCH_HEIGHT,
-                CONSTANTS.LAUNCH_ANGLE_SHORT);
+        indexer_ =
+                new RollerMech(
+                        getSubsystemKey(),
+                        List.of(CONSTANTS.INDEX_MOTOR_CONFIG),
+                        CONSTANTS.INDEXER_GEAR_RATIO);
+        flywheel_ =
+                new FlywheelMech(
+                        getSubsystemKey(),
+                        List.of(
+                                CONSTANTS.SHOOTER_MOTOR_CONFIG,
+                                CONSTANTS.SHOOTER_MOTOR_CONFIG_FOLLOWER),
+                        CONSTANTS.SHOOTER_GEAR_RATIO,
+                        CONSTANTS.SHOOTER_WHEEL_INERTIA,
+                        CONSTANTS.SHOOTER_WHEEL_RADIUS_METERS);
+        trajectory_long_range =
+                new LaunchTrajectory(
+                        getSubsystemKey(),
+                        CONSTANTS.HUB,
+                        CONSTANTS.LAUNCH_HEIGHT,
+                        CONSTANTS.LAUNCH_ANGLE_LONG);
+        trajectory_short_range =
+                new LaunchTrajectory(
+                        getSubsystemKey(),
+                        CONSTANTS.HUB,
+                        CONSTANTS.LAUNCH_HEIGHT,
+                        CONSTANTS.LAUNCH_ANGLE_SHORT);
         trajectory_short_range.addVelocityPoint(3, 5);
         trajectory_long_range.addVelocityPoint(3, 5);
         trajectory = trajectory_short_range;
@@ -130,13 +134,15 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
         } else if (wanted == ShooterStates.PROFILE) {
             system_state_ = ShooterStates.PROFILE;
         } else if (wanted == ShooterStates.SHOOT
-                && (flywheel_.getCurrentVelocity() < shootingSpeed - CONSTANTS.SHOOTING_SPEED_MINIMUM_VELOCITY
-                        || flywheel_.getCurrentVelocity() > shootingSpeed
-                                + CONSTANTS.SHOOTING_SPEED_MINIMUM_VELOCITY)) {
+                && (flywheel_.getCurrentVelocity()
+                                < shootingSpeed - CONSTANTS.SHOOTING_SPEED_MINIMUM_VELOCITY
+                        || flywheel_.getCurrentVelocity()
+                                > shootingSpeed + CONSTANTS.SHOOTING_SPEED_MINIMUM_VELOCITY)) {
             system_state_ = ShooterStates.SPIN_UP;
 
         } else if (wanted == ShooterStates.SHOOT
-                && shootingSpeed - CONSTANTS.SHOOTING_SPEED_MINIMUM_VELOCITY < flywheel_.getCurrentVelocity()
+                && shootingSpeed - CONSTANTS.SHOOTING_SPEED_MINIMUM_VELOCITY
+                        < flywheel_.getCurrentVelocity()
                 && checkNoShootDistance()) {
             system_state_ = ShooterStates.SHOOT;
         } else {
@@ -146,8 +152,9 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
 
     @Override
     public void updateLogic(double timestamp) {
-        Pose2d current_pose = LocalizationSubsystem.getInstance()
-                .getFieldPose(); // makes a varible for current pose to be used in checking
+        Pose2d current_pose =
+                LocalizationSubsystem.getInstance()
+                        .getFieldPose(); // makes a varible for current pose to be used in checking
         // field regions
         if (FieldRegions.LEFT_PASS_REGION.contains(current_pose)) {
             trajectory.setTarget(leftPassTarget);
@@ -162,10 +169,11 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
         headingAngle = solution.heading_angle - Units.degreesToRadians(180);
         exitVelocity = solution.velocity;
 
-        shootingSpeed = solution.velocity
-                * 2.0
-                / CONSTANTS.SHOOTER_WHEEL_RADIUS_METERS
-                / tractionEffShooter;
+        shootingSpeed =
+                solution.velocity
+                        * 2.0
+                        / CONSTANTS.SHOOTER_WHEEL_RADIUS_METERS
+                        / tractionEffShooter;
         // updates the wanted target angle to the swerve subsystem
         SwerveSubsystem.getInstance()
                 .setDesiredRotationLock(
@@ -301,14 +309,16 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
 
     // checks distance from hub to see if fuel can score
     public boolean checkNoShootDistance() {
-        return CONSTANTS.DISTANCE_FROM_HUB_TO_SCORE < LocalizationSubsystem.getInstance()
-                .getFieldPose()
-                .getTranslation()
-                .getDistance(hubTarget.toTranslation2d());
+        return CONSTANTS.DISTANCE_FROM_HUB_TO_SCORE
+                < LocalizationSubsystem.getInstance()
+                        .getFieldPose()
+                        .getTranslation()
+                        .getDistance(hubTarget.toTranslation2d());
     }
 
     public void toggleFieldCentric() {
-        if (SwerveSubsystem.getInstance().getSystemState() == SwerveStates.FIELD_CENTRIC_ROTATION_LOCK) {
+        if (SwerveSubsystem.getInstance().getSystemState()
+                == SwerveStates.FIELD_CENTRIC_ROTATION_LOCK) {
             SwerveSubsystem.getInstance().setWantedState(SwerveStates.FIELD_CENTRIC);
         }
     }

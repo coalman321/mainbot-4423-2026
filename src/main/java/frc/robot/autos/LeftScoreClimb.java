@@ -36,7 +36,7 @@ public class LeftScoreClimb extends Auto {
                                         SwerveSubsystem.getInstance()
                                                 .setWantedState(SwerveStates.FIELD_CENTRIC))
                         .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
-                        .withTimeout(7),
+                        .withTimeout(3.5),
                 Commands.runOnce(
                         () ->
                                 ShooterSubsystem.getInstance()
@@ -59,7 +59,7 @@ public class LeftScoreClimb extends Auto {
                                         SwerveSubsystem.getInstance()
                                                 .setWantedState(SwerveStates.FIELD_CENTRIC))
                         .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
-                        .withTimeout(3),
+                        .withTimeout(5.5),
                 new WaitCommand(1),
                 ClimberCommands.climbRobot());
     }

@@ -33,7 +33,7 @@ public class MiddleScoreClimb extends Auto {
                         () -> SwerveSubsystem.getInstance()
                                 .setWantedState(SwerveStates.FIELD_CENTRIC))
                         .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
-                        .withTimeout(7),
+                        .withTimeout(5),
                 Commands.runOnce(
                         () -> ShooterSubsystem.getInstance()
                                 .setWantedState(ShooterStates.AUTO_SHOOT)),

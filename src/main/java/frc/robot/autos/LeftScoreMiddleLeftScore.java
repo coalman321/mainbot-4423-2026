@@ -21,7 +21,7 @@ public class LeftScoreMiddleLeftScore extends Auto {
         addCommands(
 
                 // goes into scoring begging spot
-                ShooterCommands.setSpinup(),
+                ShooterCommands.setSpinup().withTimeout(0.1),
                 PickupCommands.setPickupStatesPickup().withTimeout(0.1),
                 Commands.runOnce(
                         () ->
@@ -46,7 +46,7 @@ public class LeftScoreMiddleLeftScore extends Auto {
                 // scores after pullout
                 new WaitCommand(2),
                 Commands.runOnce(
-                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP)),
+                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP)).withTimeout(0.1),
                 // moves to outpost
                 Commands.runOnce(
                         () ->
@@ -77,9 +77,7 @@ public class LeftScoreMiddleLeftScore extends Auto {
                         .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
                         .withTimeout(6),
                 Commands.runOnce(
-                        () ->
-                                ShooterSubsystem.getInstance()
-                                        .setWantedState(ShooterStates.SPIN_UP)),
+                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP)).withTimeout(0.1),
                 Commands.runOnce(
                         () ->
                                 SwerveSubsystem.getInstance()

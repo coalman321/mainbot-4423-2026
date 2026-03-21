@@ -24,19 +24,23 @@ public class MiddleScoreClimb extends Auto {
                 PickupCommands.setPickupStatesPickup(),
                 ClimberCommands.readyClimber(),
                 Commands.runOnce(
-                        () -> SwerveSubsystem.getInstance()
-                                .setDesiredChoreoTrajectory(
-                                        getTrajectory(ChoreoTraj.MiddleScoreClimb.name()))),
+                        () ->
+                                SwerveSubsystem.getInstance()
+                                        .setDesiredChoreoTrajectory(
+                                                getTrajectory(ChoreoTraj.MiddleScoreClimb.name()))),
                 Commands.startEnd(
-                        () -> SwerveSubsystem.getInstance()
-                                .setWantedState(SwerveStates.CHOREO_PATH),
-                        () -> SwerveSubsystem.getInstance()
-                                .setWantedState(SwerveStates.FIELD_CENTRIC))
+                                () ->
+                                        SwerveSubsystem.getInstance()
+                                                .setWantedState(SwerveStates.CHOREO_PATH),
+                                () ->
+                                        SwerveSubsystem.getInstance()
+                                                .setWantedState(SwerveStates.FIELD_CENTRIC))
                         .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
                         .withTimeout(5),
                 Commands.runOnce(
-                        () -> ShooterSubsystem.getInstance()
-                                .setWantedState(ShooterStates.AUTO_SHOOT)),
+                        () ->
+                                ShooterSubsystem.getInstance()
+                                        .setWantedState(ShooterStates.AUTO_SHOOT)),
                 new WaitCommand(2),
                 ClimberCommands.climbRobot());
     }

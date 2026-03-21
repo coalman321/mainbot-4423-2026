@@ -44,7 +44,7 @@ public class RightScoreMiddleRightScore extends Auto {
                                 ShooterSubsystem.getInstance()
                                         .setWantedState(ShooterStates.AUTO_SHOOT)),
                 // scores after pullout
-                new WaitCommand(1),
+                new WaitCommand(2),
                 Commands.runOnce(
                         () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP)),
                 // moves to outpost

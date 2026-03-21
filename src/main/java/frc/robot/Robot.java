@@ -13,8 +13,6 @@ import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import frc.robot.autos.LeftScoreClimb;
 import frc.robot.autos.LeftScoreMiddleLeftScore;
-import frc.robot.autos.LeftScoreMiddlePass;
-import frc.robot.autos.LeftScoreMiddleScoreClimb;
 import frc.robot.autos.MiddleScoreClimb;
 import frc.robot.autos.RightScoreClimb;
 import frc.robot.autos.RightScoreMiddleRightScore;
@@ -50,8 +48,6 @@ public class Robot extends TimedRobot {
         OI.configureBindings();
         AutoManager.getInstance()
                 .registerAutos(
-                        new LeftScoreMiddlePass(),
-                        new LeftScoreMiddleScoreClimb(),
                         new Shoot(),
                         new LeftScoreClimb(),
                         new RightScoreClimb(),

@@ -59,12 +59,12 @@ public record ChoreoTraj(
 	    new Pose2d(6.127, 5.415, Rotation2d.fromRadians(2.601)),
 	    new Pose2d(2.292, 5.365, Rotation2d.fromRadians(2.607))
 	);
-	public static final ChoreoTraj MiddlePickupLeft = new ChoreoTraj(
-	    "MiddlePickupLeft",
+	public static final ChoreoTraj MiddlePickupLeftScore = new ChoreoTraj(
+	    "MiddlePickupLeftScore",
 	    OptionalInt.empty(),
-	    4.13851,
+	    6.72077,
 	    new Pose2d(7.707, 6.909, Rotation2d.fromRadians(-1.572)),
-	    new Pose2d(6.127, 5.415, Rotation2d.fromRadians(2.601))
+	    new Pose2d(2.292, 5.365, Rotation2d.fromRadians(2.607))
 	);
 	public static final ChoreoTraj MiddlePickupLeftRight = new ChoreoTraj(
 	    "MiddlePickupLeftRight",
@@ -73,12 +73,12 @@ public record ChoreoTraj(
 	    new Pose2d(7.925, 6.949, Rotation2d.fromRadians(-1.593)),
 	    new Pose2d(7.781, 2.317, Rotation2d.fromRadians(-1.565))
 	);
-	public static final ChoreoTraj MiddlePickupRight = new ChoreoTraj(
-	    "MiddlePickupRight",
+	public static final ChoreoTraj MiddlePickupRightScore = new ChoreoTraj(
+	    "MiddlePickupRightScore",
 	    OptionalInt.empty(),
-	    4.17841,
+	    6.74844,
 	    new Pose2d(7.707, 1.246, Rotation2d.fromRadians(1.571)),
-	    new Pose2d(6.105, 2.578, Rotation2d.fromRadians(-2.27))
+	    new Pose2d(2.292, 2.707, Rotation2d.fromRadians(-2.652))
 	);
 	public static final ChoreoTraj MiddleRightScore = new ChoreoTraj(
 	    "MiddleRightScore",
@@ -154,9 +154,9 @@ public record ChoreoTraj(
 		Map.entry("LeftScoreClimb", LeftScoreClimb),
 		Map.entry("LeftScoreMiddle", LeftScoreMiddle),
 		Map.entry("MiddleLeftScore", MiddleLeftScore),
-		Map.entry("MiddlePickupLeft", MiddlePickupLeft),
+		Map.entry("MiddlePickupLeftScore", MiddlePickupLeftScore),
 		Map.entry("MiddlePickupLeftRight", MiddlePickupLeftRight),
-		Map.entry("MiddlePickupRight", MiddlePickupRight),
+		Map.entry("MiddlePickupRightScore", MiddlePickupRightScore),
 		Map.entry("MiddleRightScore", MiddleRightScore),
 		Map.entry("MiddleScoreClimb", MiddleScoreClimb),
 		Map.entry("MiddleShoot1", MiddleShoot1),

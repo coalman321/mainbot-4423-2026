@@ -15,8 +15,7 @@ public class LeftScoreMiddleLeftScore extends Auto {
 
         loadTrajectory(ChoreoTraj.LeftScore.name());
         loadTrajectory(ChoreoTraj.LeftScoreMiddle.name());
-        loadTrajectory(ChoreoTraj.MiddlePickupLeft.name());
-        loadTrajectory(ChoreoTraj.MiddleLeftScore.name());
+        loadTrajectory(ChoreoTraj.MiddlePickupLeftScore.name());
 
         addCommands(
 
@@ -46,7 +45,10 @@ public class LeftScoreMiddleLeftScore extends Auto {
                 // scores after pullout
                 new WaitCommand(2),
                 Commands.runOnce(
-                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP)).withTimeout(0.1),
+                                () ->
+                                        ShooterSubsystem.getInstance()
+                                                .setWantedState(ShooterStates.SPIN_UP))
+                        .withTimeout(0.1),
                 // moves to outpost
                 Commands.runOnce(
                         () ->
@@ -66,7 +68,8 @@ public class LeftScoreMiddleLeftScore extends Auto {
                         () ->
                                 SwerveSubsystem.getInstance()
                                         .setDesiredChoreoTrajectory(
-                                                getTrajectory(ChoreoTraj.MiddlePickupLeft.name()))),
+                                                getTrajectory(
+                                                        ChoreoTraj.MiddlePickupLeftScore.name()))),
                 Commands.startEnd(
                                 () ->
                                         SwerveSubsystem.getInstance()
@@ -75,23 +78,7 @@ public class LeftScoreMiddleLeftScore extends Auto {
                                         SwerveSubsystem.getInstance()
                                                 .setWantedState(SwerveStates.FIELD_CENTRIC))
                         .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
-                        .withTimeout(4.3),
-                Commands.runOnce(
-                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP)).withTimeout(0.1),
-                Commands.runOnce(
-                        () ->
-                                SwerveSubsystem.getInstance()
-                                        .setDesiredChoreoTrajectory(
-                                                getTrajectory(ChoreoTraj.MiddleLeftScore.name()))),
-                Commands.startEnd(
-                                () ->
-                                        SwerveSubsystem.getInstance()
-                                                .setWantedState(SwerveStates.CHOREO_PATH),
-                                () ->
-                                        SwerveSubsystem.getInstance()
-                                                .setWantedState(SwerveStates.FIELD_CENTRIC))
-                        .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
-                        .withTimeout(3.5),
+                        .withTimeout(7),
                 Commands.runOnce(
                         () ->
                                 ShooterSubsystem.getInstance()

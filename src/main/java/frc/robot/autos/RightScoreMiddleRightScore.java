@@ -36,7 +36,7 @@ public class RightScoreMiddleRightScore extends Auto {
                                         SwerveSubsystem.getInstance()
                                                 .setWantedState(SwerveStates.FIELD_CENTRIC))
                         .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
-                        .withTimeout(7),
+                        .withTimeout(3),
 
                 // scores after pullout
                 Commands.runOnce(
@@ -61,7 +61,7 @@ public class RightScoreMiddleRightScore extends Auto {
                                         SwerveSubsystem.getInstance()
                                                 .setWantedState(SwerveStates.FIELD_CENTRIC))
                         .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
-                        .withTimeout(7),
+                        .withTimeout(4),
                 Commands.runOnce(
                         () ->
                                 SwerveSubsystem.getInstance()
@@ -93,7 +93,7 @@ public class RightScoreMiddleRightScore extends Auto {
                                         SwerveSubsystem.getInstance()
                                                 .setWantedState(SwerveStates.FIELD_CENTRIC))
                         .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
-                        .withTimeout(7),
+                        .withTimeout(4),
                 Commands.runOnce(
                         () ->
                                 ShooterSubsystem.getInstance()

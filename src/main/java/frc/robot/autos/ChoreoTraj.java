@@ -34,7 +34,7 @@ public record ChoreoTraj(
 	public static final ChoreoTraj LeftScore = new ChoreoTraj(
 	    "LeftScore",
 	    OptionalInt.empty(),
-	    2.45624,
+	    1.6653,
 	    new Pose2d(3.495, 5.438, Rotation2d.fromRadians(3.142)),
 	    new Pose2d(2.292, 5.365, Rotation2d.fromRadians(2.607))
 	);
@@ -62,7 +62,7 @@ public record ChoreoTraj(
 	public static final ChoreoTraj MiddlePickupLeft = new ChoreoTraj(
 	    "MiddlePickupLeft",
 	    OptionalInt.empty(),
-	    5.46079,
+	    4.13851,
 	    new Pose2d(7.707, 6.909, Rotation2d.fromRadians(-1.572)),
 	    new Pose2d(6.127, 5.415, Rotation2d.fromRadians(2.601))
 	);
@@ -76,7 +76,7 @@ public record ChoreoTraj(
 	public static final ChoreoTraj MiddlePickupRight = new ChoreoTraj(
 	    "MiddlePickupRight",
 	    OptionalInt.empty(),
-	    5.51286,
+	    4.17841,
 	    new Pose2d(7.707, 1.246, Rotation2d.fromRadians(1.571)),
 	    new Pose2d(6.105, 2.578, Rotation2d.fromRadians(-2.27))
 	);
@@ -125,7 +125,7 @@ public record ChoreoTraj(
 	public static final ChoreoTraj RightScore = new ChoreoTraj(
 	    "RightScore",
 	    OptionalInt.empty(),
-	    2.38678,
+	    1.61955,
 	    new Pose2d(3.456, 2.553, Rotation2d.fromRadians(-0.008)),
 	    new Pose2d(2.292, 2.707, Rotation2d.fromRadians(-2.652))
 	);

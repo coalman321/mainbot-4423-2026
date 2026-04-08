@@ -42,9 +42,9 @@ public abstract class OI {
         driver_controller_.start().onTrue(ShooterCommands.setManualMode());
         driver_controller_.leftTrigger().whileTrue(ShooterCommands.toggleRotationLock());
 
-        driver_controller_.leftBumper().whileTrue(PickupCommands.toglePickupStatesReverse());
+        driver_controller_.leftBumper().whileTrue(PickupCommands.togglePickupStatesReverse());
         driver_controller_.a().toggleOnTrue(PickupCommands.togglePickupStatesPickup());
-        driver_controller_.rightBumper().whileTrue(PickupCommands.toglePickupStatesReverse());
+        driver_controller_.rightBumper().whileTrue(PickupCommands.togglePickupStatesReverse());
 
         // Operator Controls
         operator_controller_.povDown().whileTrue(ShooterCommands.AdjustSpeedNeg());

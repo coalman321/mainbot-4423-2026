@@ -75,7 +75,7 @@ public class ShooterConstants extends MwConstants {
     public final double TRACTION_EFF_SHOOTER = 0.65;
 
     public final double SHOOTER_SPEED_FORCE = 465.0;
-    public final double SHOOTER_SPEED__AUTO_SPEED = 480.0;
+    public final double SHOOTER_SPEED_AUTO_SPEED = 480.0;
 
     // Adjustments
     public final double SHOOTER_ADJUSTMENTS_SPEED =

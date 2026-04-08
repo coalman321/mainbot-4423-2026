@@ -24,7 +24,7 @@ public class PickupCommands {
                 () -> PickupSubsystem.getInstance().setWantedState(PickupStates.IDLE));
     }
 
-    public static Command toglePickupStatesReverse() {
+    public static Command togglePickupStatesReverse() {
         return Commands.startEnd(
                 () -> PickupSubsystem.getInstance().setWantedState(PickupStates.REVERSE),
                 () -> PickupSubsystem.getInstance().setWantedState(PickupStates.PICKUP));

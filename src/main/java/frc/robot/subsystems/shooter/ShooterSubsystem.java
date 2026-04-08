@@ -219,12 +219,13 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                 indexer_.setTargetVelocity(CONSTANTS.INDEXER_LOAD_SPEED);
                 break;
             case AUTO_SHOOT_SET_SPEED:
-                flywheel_.setTargetVelocity(CONSTANTS.SHOOTER_SPEED__AUTO_SPEED);
+                flywheel_.setTargetVelocity(CONSTANTS.SHOOTER_SPEED_AUTO_SPEED);
                 indexer_.setTargetVelocity(CONSTANTS.INDEXER_SHOOT_SPEED);
                 break;
             case AUTO_SHOOT_SET_SPINUP:
-                flywheel_.setTargetVelocity(CONSTANTS.SHOOTER_SPEED__AUTO_SPEED);
-                indexer_.setTargetVelocity(-CONSTANTS.INDEXER_SHOOT_SPEED);
+                flywheel_.setTargetVelocity(CONSTANTS.SHOOTER_SPEED_AUTO_SPEED);
+                indexer_.setTargetVelocity(CONSTANTS.INDEXER_LOAD_SPEED);
+                break;
             case PROFILE:
                 break; // does nothing
         }

@@ -28,4 +28,14 @@ public class ClimberCommands {
                 () -> ClimberSubsystem.getInstance().setWantedState(ClimberStates.ADJUST_NEG),
                 () -> ClimberSubsystem.getInstance().setWantedState(ClimberStates.IDLE));
     }
+
+    public static Command readyClimber() {
+        return Commands.runOnce(
+                () -> ClimberSubsystem.getInstance().setWantedState(ClimberStates.READY));
+    }
+
+    public static Command climbRobot() {
+        return Commands.runOnce(
+                () -> ClimberSubsystem.getInstance().setWantedState(ClimberStates.CLIMBING_UP));
+    }
 }

@@ -93,6 +93,9 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
     private ChassisRequest.ApplyChassisSpeeds chassis_speeds_request_;
     private ChassisRequest.SwerveDriveBrake brake_request_;
 
+    //Tuning needs rmoved
+    private int loop = 0;
+
     // getInstance
     public static SwerveSubsystem getInstance() {
         if (instance_ == null) {
@@ -372,6 +375,14 @@ public class SwerveSubsystem extends MwSubsystem<SwerveStates, SwerveConstants> 
                 DogLog.log(getSubsystemKey() + "RotationLock/COR", desired_rotation_lock_cor_);
                 break;
             case TUNING:
+                // loop ++;
+                // if (loop >= CONSTANTS.RESET_LOOP_TIME){
+                //     loop = 0;
+                // }else if(loop >= CONSTANTS.SWITCH_LOOP_TIME){
+                //     setDesiredChassisSpeed(CONSTANTS.CHASSIS_SPEEDS_TUNING_OPPOSITE);
+                // }else if(loop >= 0){
+                //     setDesiredChassisSpeed(CONSTANTS.CHASSIS_SPEEDS_TUNING);
+                // }
                 swerve_mech_.setChassisRequest(
                         chassis_speeds_request_.withSpeeds(desired_chassis_speeds_));
                 break;

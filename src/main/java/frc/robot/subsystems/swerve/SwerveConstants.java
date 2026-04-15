@@ -9,6 +9,7 @@ import com.marswars.swerve_lib.module.SwerveModuleConfig;
 import com.marswars.util.PhoenixUtil;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation2d;
+import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.math.util.Units;
 
 public class SwerveConstants extends MwConstants {
@@ -110,7 +111,11 @@ public class SwerveConstants extends MwConstants {
     public final double MAX_CRAWL_RATE = 0.5;
     public final PhoenixPIDController HEADING_CONTROLLER =
             new PhoenixPIDController(5.0, 10.0, 0.625);
-
+    // Needs rmoved after tuning
+    public final ChassisSpeeds CHASSIS_SPEEDS_TUNING = new ChassisSpeeds(0.5, 0, 0);
+    public final ChassisSpeeds CHASSIS_SPEEDS_TUNING_OPPOSITE = new ChassisSpeeds(-0.5, 0, 0);
+    public final int RESET_LOOP_TIME = 100; // Number of loops to run in tuning mode before switching speeds to start
+    public final int SWITCH_LOOP_TIME = 50; // Number of loops to run in tuning mode before switching speeds
     // =============================================================================
     // CHOREO PATH FOLLOWING CONSTANTS
     // =============================================================================

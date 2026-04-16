@@ -3,34 +3,31 @@ package frc.robot.autos;
 import com.marswars.auto.Auto;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.WaitCommand;
-import frc.robot.subsystems.intake.IntakeCommands;
+import frc.robot.subsystems.Pickup.PickupCommands;
+import frc.robot.subsystems.climber.ClimberCommands;
 import frc.robot.subsystems.shooter.ShooterCommands;
 import frc.robot.subsystems.shooter.ShooterConstants.ShooterStates;
 import frc.robot.subsystems.shooter.ShooterSubsystem;
 import frc.robot.subsystems.swerve.SwerveConstants.SwerveStates;
 import frc.robot.subsystems.swerve.SwerveSubsystem;
 
-public class CenterScoreOutpost extends Auto {
+public class LeftScoreClimb extends Auto {
 
-    public CenterScoreOutpost() {
+    public LeftScoreClimb() {
         // Register trajectories first
         // These should be loaded in the order they will be used to ensure correct start
         // poses
-        loadTrajectory(ChoreoTraj.MiddleScore.name());
-        loadTrajectory(ChoreoTraj.MiddleScoreOutpost.name());
-        loadTrajectory(ChoreoTraj.OutpostScore.name());
-
+        loadTrajectory(ChoreoTraj.LeftScore.name());
+        loadTrajectory(ChoreoTraj.LeftScoreClimb.name());
         // Add commands here to execute during the auto
         addCommands(
-
-                // goes into scoring begging spot
                 ShooterCommands.setSpinup(),
-                IntakeCommands.setIntakeStatePickup(),
+                PickupCommands.setPickupStatesPickup(),
                 Commands.runOnce(
                         () ->
                                 SwerveSubsystem.getInstance()
                                         .setDesiredChoreoTrajectory(
-                                                getTrajectory(ChoreoTraj.MiddleScore.name()))),
+                                                getTrajectory(ChoreoTraj.LeftScore.name()))),
                 Commands.startEnd(
                                 () ->
                                         SwerveSubsystem.getInstance()
@@ -39,24 +36,21 @@ public class CenterScoreOutpost extends Auto {
                                         SwerveSubsystem.getInstance()
                                                 .setWantedState(SwerveStates.FIELD_CENTRIC))
                         .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
-                        .withTimeout(2),
-
-                // scores after pullout
+                        .withTimeout(3.5),
                 Commands.runOnce(
                         () ->
                                 ShooterSubsystem.getInstance()
                                         .setWantedState(ShooterStates.AUTO_SHOOT)),
                 // scores after pullout
                 new WaitCommand(2),
+                ClimberCommands.readyClimber(),
                 Commands.runOnce(
                         () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP)),
-                // moves to outpost
                 Commands.runOnce(
                         () ->
                                 SwerveSubsystem.getInstance()
                                         .setDesiredChoreoTrajectory(
-                                                getTrajectory(
-                                                        ChoreoTraj.MiddleScoreOutpost.name()))),
+                                                getTrajectory(ChoreoTraj.LeftScoreClimb.name()))),
                 Commands.startEnd(
                                 () ->
                                         SwerveSubsystem.getInstance()
@@ -65,36 +59,8 @@ public class CenterScoreOutpost extends Auto {
                                         SwerveSubsystem.getInstance()
                                                 .setWantedState(SwerveStates.FIELD_CENTRIC))
                         .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
-                        .withTimeout(2),
+                        .withTimeout(5.5),
                 new WaitCommand(1),
-
-                // moves to outpost scoring
-
-                Commands.runOnce(
-                        () ->
-                                SwerveSubsystem.getInstance()
-                                        .setDesiredChoreoTrajectory(
-                                                getTrajectory(ChoreoTraj.OutpostScore.name()))),
-                Commands.startEnd(
-                                () ->
-                                        SwerveSubsystem.getInstance()
-                                                .setWantedState(SwerveStates.CHOREO_PATH),
-                                () ->
-                                        SwerveSubsystem.getInstance()
-                                                .setWantedState(SwerveStates.FIELD_CENTRIC))
-                        .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
-                        .withTimeout(3),
-
-                // scores in outpost scoring
-                Commands.runOnce(
-                        () ->
-                                ShooterSubsystem.getInstance()
-                                        .setWantedState(ShooterStates.AUTO_SHOOT)),
-                // scores after pullout
-                new WaitCommand(2),
-                Commands.runOnce(
-                        () ->
-                                ShooterSubsystem.getInstance()
-                                        .setWantedState(ShooterStates.SPIN_UP)));
+                ClimberCommands.climbRobot());
     }
 }

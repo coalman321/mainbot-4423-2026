@@ -59,11 +59,7 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
     public void handleStateTransition(ClimberStates wanted) {
         switch (wanted) {
             case READY:
-                if (isClimberReady() == false) {
-                    system_state_ = ClimberStates.READY;
-                } else if (isClimberReady()) {
-                    system_state_ = ClimberStates.IDLE;
-                }
+                system_state_ = ClimberStates.READY;
                 break;
 
             case CLIMBING_UP:
@@ -121,11 +117,9 @@ public class ClimberSubsystem extends MwSubsystem<ClimberStates, ClimberConstant
                 break;
 
             case CLIMBING_UP:
-                // climber_mech_.setTargetPosition(CONSTANTS.CLIMB_TARGET_ANGLE_RAD);
-
                 climber_mech_.setTargetPositionWithFF(
                         CONSTANTS.CLIMB_TARGET_ANGLE_RAD, feed_forward);
-                cancelSubsystemOutput();
+                // cancelSubsystemOutput();
                 break;
 
             case STOWED:

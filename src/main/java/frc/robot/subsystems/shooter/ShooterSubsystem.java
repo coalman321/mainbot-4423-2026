@@ -10,11 +10,13 @@ import com.marswars.subsystem.SubsystemIoBase;
 import dev.doglog.DogLog;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.geometry.Translation3d;
 import edu.wpi.first.math.util.Units;
 import edu.wpi.first.wpilibj.DataLogManager;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
+import edu.wpi.first.wpilibj2.command.Commands;
 import frc.robot.lib2026.FieldRegions;
 import frc.robot.subsystems.localization.LocalizationSubsystem;
 import frc.robot.subsystems.shooter.ShooterConstants.ShooterStates;
@@ -54,6 +56,10 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
     private double tractionEffShooter = 0.65;
 
     private SendableChooser<Double> selectedAngleOfShooter;
+
+    private static Translation2d translationStart = new Translation2d(3.5, 4.0);
+    private static Rotation2d rotationStart = Rotation2d.fromDegrees(180);
+    private static Pose2d startPose = new Pose2d(translationStart, rotationStart);
 
     public void completeBind() {
         selectedAngleOfShooter.onChange(this::selectTrajectory);
@@ -99,6 +105,10 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                 getSubsystemKey() + "Flywheel/EffFactor",
                 CONSTANTS.TRACTION_EFF_SHOOTER,
                 (val) -> tractionEffShooter = val);
+        SmartDashboard.putData(
+                "Reset Field Pose",
+                Commands.runOnce(
+                        () -> LocalizationSubsystem.getInstance().resetPoseEstimator(startPose)));
     }
 
     @Override
@@ -111,6 +121,14 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
             system_state_ = ShooterStates.REDUCED_SPEED;
         } else if (wanted == ShooterStates.AUTO_SHOOT) {
             system_state_ = ShooterStates.AUTO_SHOOT;
+        } else if (wanted == ShooterStates.FORCE_SHOOT) {
+            system_state_ = ShooterStates.FORCE_SHOOT;
+        } else if (wanted == ShooterStates.FORCE_SHOOT_SPINUP) {
+            system_state_ = ShooterStates.FORCE_SHOOT_SPINUP;
+        } else if (wanted == ShooterStates.AUTO_SHOOT_SET_SPEED) {
+            system_state_ = ShooterStates.AUTO_SHOOT_SET_SPEED;
+        } else if (wanted == ShooterStates.AUTO_SHOOT_SET_SPINUP) {
+            system_state_ = ShooterStates.AUTO_SHOOT_SET_SPINUP;
         } else if (wanted == ShooterStates.MANUAL) {
             system_state_ = ShooterStates.MANUAL;
         } else if (wanted == ShooterStates.PROFILE) {
@@ -192,6 +210,22 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
                 SwerveSubsystem.getInstance()
                         .setWantedState(SwerveStates.FIELD_CENTRIC_ROTATION_LOCK);
                 break;
+            case FORCE_SHOOT:
+                flywheel_.setTargetVelocity(CONSTANTS.SHOOTER_SPEED_FORCE);
+                indexer_.setTargetVelocity(CONSTANTS.INDEXER_SHOOT_SPEED);
+                break;
+            case FORCE_SHOOT_SPINUP:
+                flywheel_.setTargetVelocity(CONSTANTS.SHOOTER_SPEED_FORCE);
+                indexer_.setTargetVelocity(CONSTANTS.INDEXER_LOAD_SPEED);
+                break;
+            case AUTO_SHOOT_SET_SPEED:
+                flywheel_.setTargetVelocity(CONSTANTS.SHOOTER_SPEED_AUTO_SPEED);
+                indexer_.setTargetVelocity(CONSTANTS.INDEXER_SHOOT_SPEED);
+                break;
+            case AUTO_SHOOT_SET_SPINUP:
+                flywheel_.setTargetVelocity(CONSTANTS.SHOOTER_SPEED_AUTO_SPEED);
+                indexer_.setTargetVelocity(CONSTANTS.INDEXER_LOAD_SPEED);
+                break;
             case PROFILE:
                 break; // does nothing
         }
@@ -256,6 +290,7 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
         leftPassTarget = AllianceFlipUtil.apply(leftPassTarget);
         rightPassTarget = AllianceFlipUtil.apply(rightPassTarget);
         hubTarget = AllianceFlipUtil.apply(hubTarget);
+        startPose = AllianceFlipUtil.apply(startPose);
     }
 
     // gets launch velocity

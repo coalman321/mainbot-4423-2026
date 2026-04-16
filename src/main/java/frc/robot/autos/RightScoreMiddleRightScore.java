@@ -3,31 +3,25 @@ package frc.robot.autos;
 import com.marswars.auto.Auto;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.WaitCommand;
-import frc.robot.subsystems.climber.ClimberCommands;
-import frc.robot.subsystems.intake.IntakeCommands;
+import frc.robot.subsystems.Pickup.PickupCommands;
 import frc.robot.subsystems.shooter.ShooterCommands;
 import frc.robot.subsystems.shooter.ShooterConstants.ShooterStates;
 import frc.robot.subsystems.shooter.ShooterSubsystem;
 import frc.robot.subsystems.swerve.SwerveConstants.SwerveStates;
 import frc.robot.subsystems.swerve.SwerveSubsystem;
 
-public class RightScoreDepotClimb extends Auto {
+public class RightScoreMiddleRightScore extends Auto {
+    public RightScoreMiddleRightScore() {
 
-    public RightScoreDepotClimb() {
-        // Register trajectories first
-        // These should be loaded in the order they will be used to ensure correct start
-        // poses
         loadTrajectory(ChoreoTraj.RightScore.name());
-        loadTrajectory(ChoreoTraj.RightScoreDepot.name());
-        loadTrajectory(ChoreoTraj.DepotScore.name());
-        loadTrajectory(ChoreoTraj.DepotScoreClimb1.name());
+        loadTrajectory(ChoreoTraj.RightScoreMiddle.name());
+        loadTrajectory(ChoreoTraj.MiddlePickupRightScore.name());
 
-        // Add commands here to execute during the auto
         addCommands(
 
                 // goes into scoring begging spot
-                ShooterCommands.setSpinup(),
-                IntakeCommands.setIntakeStatePickup(),
+                ShooterCommands.setSpinup().withTimeout(0.1),
+                PickupCommands.setPickupStatesPickup().withTimeout(0.1),
                 Commands.runOnce(
                         () ->
                                 SwerveSubsystem.getInstance()
@@ -41,7 +35,7 @@ public class RightScoreDepotClimb extends Auto {
                                         SwerveSubsystem.getInstance()
                                                 .setWantedState(SwerveStates.FIELD_CENTRIC))
                         .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
-                        .withTimeout(2),
+                        .withTimeout(3),
 
                 // scores after pullout
                 Commands.runOnce(
@@ -51,13 +45,16 @@ public class RightScoreDepotClimb extends Auto {
                 // scores after pullout
                 new WaitCommand(2),
                 Commands.runOnce(
-                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP)),
+                                () ->
+                                        ShooterSubsystem.getInstance()
+                                                .setWantedState(ShooterStates.SPIN_UP))
+                        .withTimeout(0.1),
                 // moves to outpost
                 Commands.runOnce(
                         () ->
                                 SwerveSubsystem.getInstance()
                                         .setDesiredChoreoTrajectory(
-                                                getTrajectory(ChoreoTraj.RightScoreDepot.name()))),
+                                                getTrajectory(ChoreoTraj.RightScoreMiddle.name()))),
                 Commands.startEnd(
                                 () ->
                                         SwerveSubsystem.getInstance()
@@ -66,16 +63,13 @@ public class RightScoreDepotClimb extends Auto {
                                         SwerveSubsystem.getInstance()
                                                 .setWantedState(SwerveStates.FIELD_CENTRIC))
                         .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
-                        .withTimeout(2),
-                new WaitCommand(1),
-
-                // moves to outpost scoring
-
+                        .withTimeout(5),
                 Commands.runOnce(
                         () ->
                                 SwerveSubsystem.getInstance()
                                         .setDesiredChoreoTrajectory(
-                                                getTrajectory(ChoreoTraj.DepotScore.name()))),
+                                                getTrajectory(
+                                                        ChoreoTraj.MiddlePickupRightScore.name()))),
                 Commands.startEnd(
                                 () ->
                                         SwerveSubsystem.getInstance()
@@ -84,33 +78,10 @@ public class RightScoreDepotClimb extends Auto {
                                         SwerveSubsystem.getInstance()
                                                 .setWantedState(SwerveStates.FIELD_CENTRIC))
                         .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
-                        .withTimeout(3),
-
-                // scores in outpost scoring
+                        .withTimeout(7),
                 Commands.runOnce(
                         () ->
                                 ShooterSubsystem.getInstance()
-                                        .setWantedState(ShooterStates.AUTO_SHOOT)),
-                new WaitCommand(2.5),
-                Commands.runOnce(
-                        () -> ShooterSubsystem.getInstance().setWantedState(ShooterStates.SPIN_UP)),
-                Commands.runOnce(
-                        () ->
-                                SwerveSubsystem.getInstance()
-                                        .setDesiredChoreoTrajectory(
-                                                getTrajectory(ChoreoTraj.DepotScoreClimb1.name()))),
-                Commands.startEnd(
-                                () ->
-                                        SwerveSubsystem.getInstance()
-                                                .setWantedState(SwerveStates.CHOREO_PATH),
-                                () ->
-                                        SwerveSubsystem.getInstance()
-                                                .setWantedState(SwerveStates.FIELD_CENTRIC))
-                        .until(SwerveSubsystem.getInstance()::isAtChoreoSetpoint)
-                        .withTimeout(3),
-                ClimberCommands.toggleClimb());
-
-        // NEED TO ADD CLIMB COMMAND
-
+                                        .setWantedState(ShooterStates.AUTO_SHOOT)));
     }
 }
